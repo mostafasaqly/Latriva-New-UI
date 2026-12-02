@@ -3,6 +3,7 @@ import { Chapter, LibraryBook, QuizDraft } from '../quiz.models';
 const book = (id: string, title: string, chapters: [string, boolean?][]): LibraryBook => ({
   id,
   title,
+  subject: title.replace(/ Grade \d+$/, ''),
   chapters: chapters.map(([name, weak], i): Chapter => ({
     id: `${id}-${i + 1}`,
     number: i + 1,

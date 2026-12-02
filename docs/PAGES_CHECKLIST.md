@@ -1,4 +1,4 @@
-# Latriva — Pages checklist (Stitch → Angular)
+ ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |# Latriva — Pages checklist (Stitch → Angular)
 
 Source of truth: Stitch project **Smart Learning Platform** (`8485651331029543323`).
 Pages are built in this exact order; the next page starts only when the current row is fully checked.
@@ -25,11 +25,11 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 |---|------|---------------|-------|:-----:|:------:|:----------:|:---:|:-------:|
 | 1 | Student Dashboard | Student Dashboard | `/student/dashboard` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | AI Chat with Books | AI Chat with Books | `/student/chat` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 3 | Quiz Setup: Step 1 | Quiz Setup: Step 1 Books | `/student/quiz` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 4 | Quiz Setup: Step 2 | Quiz Setup: Step 2 Chapters | `/student/quiz` (step 2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 5 | Quiz Setup: Step 3 | Quiz Setup: Step 3 Difficulty | `/student/quiz` (step 3) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 6 | Quiz Setup: Step 4 | Quiz Setup: Step 4 Questions | `/student/quiz` (step 4) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 7 | Take Quiz | Take Quiz (Question 3 of 5) | `/student/quiz/take` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 3 | Quiz Setup: Step 1 | Quiz Setup: Step 1 Books | `/student/quiz` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 4 | Quiz Setup: Step 2 | Quiz Setup: Step 2 Chapters | `/student/quiz` (step 2) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 5 | Quiz Setup: Step 3 | Quiz Setup: Step 3 Difficulty | `/student/quiz` (step 3) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 6 | Quiz Setup: Step 4 | Quiz Setup: Step 4 Questions | `/student/quiz` (step 4) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 7 | Take Quiz | Take Quiz (Question 3 of 5) | `/student/quiz/take` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 8 | Quiz Results | Quiz Results | `/student/quiz/results` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 9 | Last Night Review | Last Night Review | `/student/last-night-review` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 10 | Daily Review – Flashcards | Daily Review · Flashcards | `/student/daily-review` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -98,6 +98,15 @@ Recorded here so later pages reuse them instead of rebuilding.
 | `roleRoutes(..., { fullscreen })` (role page without the shell) | student chat |
 | `ChatService` + `core/data/mock/chat.mock.ts` | student chat |
 | Chat pieces: `ChatHistory`, `ChatContext`, `ChatComposer`, `AnswerMessage`, `QuizMessage`, `SourceChip` (`features/student/chat`) | student chat (SourceChip reusable for book references) |
+| `app-stepper` (wizard progress, finished steps clickable, compact on narrow widths) | quiz setup, any later wizard |
+| Global `.option-card` (selectable tile around a checkbox/radio, `.is-selected`) | quiz setup steps, future pickers |
+| `Button` variant `warning` (amber soft) | “Select weak chapters”, weak chapters page |
+| `injectPlural()` (`shared/utils/plural.ts`, Intl.PluralRules → `one/few/many…` keys; i18n check accepts per-language plural keys) | counts in every language |
+| `QuizService` + `core/data/mock/library.mock.ts` (books with chapters, quiz draft, limits) | quiz setup, take quiz, weak chapters |
+| `app-confirm-dialog` (native `<dialog>`, `[(open)]`, danger variant) | take quiz (exit / finish), admin deletes later |
+| `roleRoutes(..., { focus })` (full-screen pages outside the sidebar) | take quiz, flashcards |
+| `AnswerOption` (`label[appAnswerOption]`, radio answer row) | take quiz, quiz review |
+| Quiz session in `QuizService` (`start/answer/goTo/finish/discard`, kept in sessionStorage) + `mock/questions.mock.ts` | take quiz, quiz results |
 | Global form classes `.label` `.input` `.checkbox` `.field-error` `.link` (`styles/_forms.scss`) | every form |
 
 ## Notes / differences kept on purpose
@@ -116,3 +125,12 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **AI Chat — fonts/brand:** the Stitch screen uses Inter and a round logo; we keep Plus Jakarta Sans and the standard logo/language pill for consistency with every other page.
 - **AI Chat — behaviour (not drawn in Stitch):** working new chat, search, rename (inline), delete, book picker, General Knowledge toggle (hint text switches On/Off), Attach PDF, Enter to send / Shift+Enter new line, “thinking” dots, in-chat quiz with right/wrong feedback, Copy and Helpful toggles, “Make a quiz” → quiz setup. Replies are placeholders until the AI API exists.
 - **AI Chat — mixed languages:** message text uses `dir="auto"` / `<bdi>` so English content reads correctly inside the Arabic UI.
+- **Quiz Setup — one page, four steps:** the step is `?step=1..4` (browser Back walks the steps; a step whose earlier choices are missing falls back to the first unfinished one). Finished steps in the stepper are clickable. Focus moves to the step title on each change.
+- **Quiz Setup — small Stitch inconsistencies unified:** the four screens differ slightly (“STEP 1 OF 4” uppercase vs “Step 2 of 4”, title 20–24px, summary labels uppercase on step 1 only, stepper with or without a Next on step 4). We use one style for all: “Step n of 4”, 24px title, sentence-case labels, no Next on the last step (Start Quiz is in the summary).
+- **Quiz Setup — rules (not drawn in Stitch):** Next is disabled with a hint until a book / a chapter is chosen; removing a book drops its chapters; max questions = chapters × 5, capped at 20 (Free plan), min 5; presets above the max are hidden; estimated time = 1.2 min per question; with no chapters the summary shows “—” and Start Quiz is disabled. “Select weak chapters” adds the weak ones to the selection and hides itself when the chosen books have none.
+- **Quiz Setup — responsive:** summary goes below the step card when the content is narrower than 900px; book/chapter grids 2→1 columns, difficulty 3→1; on narrow widths the stepper keeps only the current step's label. The Stitch top bar shows a “Dashboard › Start Quiz” breadcrumb; we keep the shared top bar (search) like every other shell page.
+- **Quiz Setup — Start Quiz** always builds a fresh quiz from the current choices (an unfinished one is replaced) and opens `/student/quiz/take`.
+- **Take Quiz — full screen** at `/student/quiz/take`, as in Stitch (own top bar: subjects · level, language, Exit quiz). The language pill is the shared one (slightly smaller than in this Stitch screen) for consistency.
+- **Take Quiz — behaviour (not drawn in Stitch):** answers are radios (arrow keys work); Previous / Next and the numbered bubbles move between questions; on the last question Next becomes “Finish quiz”, and with unanswered questions a dialog asks first. “Exit quiz” asks before throwing away answers. The quiz survives a page reload (sessionStorage); opening the page directly starts a quiz from the current setup.
+- **Take Quiz — progress** is the position (question 3 of 5 = 60%), as in Stitch. Questions are mock data in English (written ones for the Stitch chapters, generic placeholders for the rest) until the AI API exists.
+- **Take Quiz — mobile:** the Exit button shows only its icon below 520px (with an accessible name); the bubbles wrap for long quizzes.

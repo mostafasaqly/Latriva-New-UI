@@ -160,5 +160,44 @@
       "minutes": "≈ {{ count }} min",
       "none": "None yet"
     }
+  },
+  "quizTake": {
+    "quizOn": "Quiz on",
+    "level": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "exit": "Exit quiz",
+    "questionOf": "Question {{ n }} of {{ total }}",
+    "progress": "Quiz progress",
+    "chapter": "Chapter {{ n }}:",
+    "chooseOne": "Choose one answer",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish quiz",
+    "questions": "Questions",
+    "bubble": "Question {{ n }}",
+    "bubbleAnswered": "Question {{ n }}, answered",
+    "answered": "{{ answered }} of {{ total }} answered",
+    "unanswered": {
+      "one": "{{ count }} question unanswered",
+      "other": "{{ count }} questions unanswered"
+    },
+    "exitDialog": {
+      "title": "Exit this quiz?",
+      "text": "Your answers will not be saved and you will not get results.",
+      "confirm": "Exit quiz",
+      "cancel": "Keep going"
+    },
+    "finishDialog": {
+      "title": "Finish the quiz?",
+      "text": {
+        "one": "{{ count }} question is still unanswered. It will count as wrong.",
+        "other": "{{ count }} questions are still unanswered. They will count as wrong."
+      },
+      "confirm": "Finish anyway",
+      "cancel": "Keep answering"
+    }
   }
 }

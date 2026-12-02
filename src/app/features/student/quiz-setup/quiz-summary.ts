@@ -46,14 +46,18 @@ import { LEVEL_LOOK } from './step-difficulty';
           <span class="icon-tile tone-primary"><app-icon name="help-circle" [size]="18" /></span>
           <div>
             <p class="row__label">{{ t('summary.questions') }}</p>
-            <p class="row__value">{{ quiz.questions() }} / {{ quiz.maxQuestions() }}</p>
+            <p class="row__value">
+              {{ quiz.ready() ? quiz.questions() + ' / ' + quiz.maxQuestions() : '—' }}
+            </p>
           </div>
         </li>
         <li class="row">
           <span class="icon-tile tone-neutral"><app-icon name="clock" [size]="18" /></span>
           <div>
             <p class="row__label">{{ t('summary.time') }}</p>
-            <p class="row__value">{{ t('summary.minutes', { count: quiz.minutes() }) }}</p>
+            <p class="row__value">
+              {{ quiz.ready() ? t('summary.minutes', { count: quiz.minutes() }) : '—' }}
+            </p>
           </div>
         </li>
       </ul>

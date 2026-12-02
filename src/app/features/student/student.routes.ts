@@ -13,5 +13,13 @@ export default roleRoutes(
   {
     // Stitch draws the AI chat full screen, with its own history column.
     fullscreen: { chat: () => import('./chat/chat').then((m) => m.Chat) },
+    // Focus screens without the sidebar (Stitch draws them full screen).
+    focus: [
+      {
+        path: 'quiz/take',
+        data: { titleKey: 'nav.quiz' },
+        loadComponent: () => import('./quiz-take/take-quiz').then((m) => m.TakeQuiz),
+      },
+    ],
   },
 );

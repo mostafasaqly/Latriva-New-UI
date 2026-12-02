@@ -16,17 +16,25 @@ const placeholder: PageLoader = () =>
  * @param options.extra Routes inside the shell that are not in the sidebar (details pages, wizard steps…).
  * @param options.fullscreen Nav pages drawn without the shell (Stitch gives them their own frame,
  *   e.g. the AI chat). They keep the role guard of the parent route.
+ * @param options.focus Other pages without the shell that are not in the sidebar (taking a quiz,
+ *   flashcards). Give each `data.titleKey`.
  */
 export function roleRoutes(
   role: Role,
   pages: Readonly<Record<string, PageLoader>> = {},
-  options: { extra?: Routes; fullscreen?: Readonly<Record<string, PageLoader>> } = {},
+  options: {
+    extra?: Routes;
+    fullscreen?: Readonly<Record<string, PageLoader>>;
+    focus?: Routes;
+  } = {},
 ): Routes {
-  const { extra = [], fullscreen = {} } = options;
+  const { extra = [], fullscreen = {}, focus = [] } = options;
   const nav = NAV_BY_ROLE[role];
   const home = nav[0].path;
 
   return [
+    // Listed before the shell so "quiz/take" is not taken for the shell's "quiz" page.
+    ...focus.map((route) => ({ ...route, data: { role, ...route.data } })),
     ...nav
       .filter((item) => fullscreen[item.path])
       .map((item) => ({

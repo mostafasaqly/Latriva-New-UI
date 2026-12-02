@@ -1,6 +1,10 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { LIBRARY_MOCK, QUIZ_DRAFT_MOCK } from './mock/library.mock';
-import { Difficulty, LibraryBook, QuizDraft } from './quiz.models';
+import { chapterQuestions } from './mock/questions.mock';
+import { Difficulty, LibraryBook, QuizDraft, QuizQuestion, QuizSession } from './quiz.models';
+
+/** The quiz in progress survives a page reload (same tab only). */
+const SESSION_KEY = 'latriva.quiz';
 
 /** Quiz size rules (Free plan). */
 export const QUIZ_LIMITS = {
@@ -17,9 +21,12 @@ export const QUIZ_LIMITS = {
 @Injectable({ providedIn: 'root' })
 export class QuizService {
   private readonly _draft = signal<QuizDraft>(QUIZ_DRAFT_MOCK);
+  private readonly _session = signal<QuizSession | null>(readSession());
 
   readonly library = signal<readonly LibraryBook[]>(LIBRARY_MOCK).asReadonly();
   readonly draft = this._draft.asReadonly();
+  /** The quiz being taken, or the last finished one (for its results). */
+  readonly session = this._session.asReadonly();
 
   /** Selected books, in library order. */
   readonly books = computed(() => {
@@ -87,5 +94,101 @@ export class QuizService {
   setQuestions(count: number): void {
     const questions = Math.min(Math.max(Math.round(count), QUIZ_LIMITS.min), this.maxQuestions());
     this._draft.update((draft) => ({ ...draft, questions }));
+  }
+
+  /* ---------- taking the quiz ---------- */
+
+  /** Builds a quiz from the current choices: questions spread evenly over the chapters. */
+  start(): void {
+    const chapters = this.chapters();
+    if (!chapters.length) return;
+    const total = this.questions();
+    const perChapter = Math.ceil(total / chapters.length);
+    const pools = chapters.map((chapter) => {
+      const book = this.books().find((b) => chapter.id.startsWith(b.id + '-'))!;
+      return chapterQuestions(book, chapter, perChapter).map(
+        ([text, options, correctIndex, explanation], i): QuizQuestion => ({
+          id: `${chapter.id}-q${i + 1}`,
+          text,
+          options,
+          correctIndex,
+          explanation,
+          bookId: book.id,
+          chapterId: chapter.id,
+        }),
+      );
+    });
+    // Round robin: one question from each chapter in turn.
+    const questions = Array.from({ length: perChapter }, (_, i) => pools.map((pool) => pool[i]))
+      .flat()
+      .slice(0, total);
+
+    this.saveSession({
+      id: crypto.randomUUID(),
+      bookIds: this._draft().bookIds,
+      difficulty: this._draft().difficulty,
+      questions,
+      answers: questions.map(() => null),
+      current: 0,
+      startedAt: new Date().toISOString(),
+    });
+  }
+
+  /** Makes sure a quiz is running (e.g. the quiz page was opened directly). */
+  ensureSession(): void {
+    const session = this._session();
+    if (!session || session.finishedAt) this.start();
+  }
+
+  answer(option: number): void {
+    this.updateSession((s) => ({
+      ...s,
+      answers: s.answers.map((a, i) => (i === s.current ? option : a)),
+    }));
+  }
+
+  goTo(index: number): void {
+    this.updateSession((s) => ({
+      ...s,
+      current: Math.min(Math.max(index, 0), s.questions.length - 1),
+    }));
+  }
+
+  finish(): void {
+    this.updateSession((s) => ({ ...s, finishedAt: new Date().toISOString() }));
+  }
+
+  /** Leaves the quiz without results. */
+  discard(): void {
+    this.saveSession(null);
+  }
+
+  /** Library entry of a book or chapter id. */
+  bookOf(id: string): LibraryBook | undefined {
+    return this.library().find((b) => id === b.id || id.startsWith(b.id + '-'));
+  }
+
+  private updateSession(change: (session: QuizSession) => QuizSession): void {
+    const session = this._session();
+    if (session && !session.finishedAt) this.saveSession(change(session));
+  }
+
+  private saveSession(session: QuizSession | null): void {
+    this._session.set(session);
+    try {
+      if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch {
+      // Storage full or blocked: the quiz still works, it just won't survive a reload.
+    }
+  }
+}
+
+function readSession(): QuizSession | null {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    return raw ? (JSON.parse(raw) as QuizSession) : null;
+  } catch {
+    return null;
   }
 }

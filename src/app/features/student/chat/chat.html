@@ -30,7 +30,9 @@
           <app-icon name="menu" />
         </button>
         <div class="head__titles">
-          <h1 class="head__title"><bdi>{{ active()?.title ?? t('untitled') }}</bdi></h1>
+          <h1 class="head__title">
+            <bdi>{{ active()?.title ?? t('untitled') }}</bdi>
+          </h1>
           <p class="head__subtitle">{{ t('answeringFrom', { book: bookTitle() }) }}</p>
         </div>
         <app-language-switch />

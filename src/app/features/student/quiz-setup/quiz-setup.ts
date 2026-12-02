@@ -88,6 +88,8 @@ export class QuizSetup {
 
   protected start(): void {
     if (!this.quiz.ready()) return;
+    // Always a fresh quiz from the current choices (an unfinished one is replaced).
+    this.quiz.start();
     void this.router.navigate(['take'], { relativeTo: this.route });
   }
 }

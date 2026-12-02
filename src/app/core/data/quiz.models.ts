@@ -15,6 +15,8 @@ export interface Chapter {
 export interface LibraryBook {
   readonly id: string;
   readonly title: string;
+  /** Short subject name ("Biology"), for compact titles. */
+  readonly subject: string;
   readonly chapters: readonly Chapter[];
 }
 
@@ -25,4 +27,30 @@ export interface QuizDraft {
   readonly difficulty: Difficulty;
   /** Requested count; the effective count is clamped to what the chapters allow. */
   readonly questions: number;
+}
+
+/** One multiple-choice question of a quiz. */
+export interface QuizQuestion {
+  readonly id: string;
+  readonly text: string;
+  readonly options: readonly string[];
+  readonly correctIndex: number;
+  readonly bookId: string;
+  readonly chapterId: string;
+  /** Why the right answer is right (shown on the results page). */
+  readonly explanation?: string;
+}
+
+/** A quiz being taken (or just finished). */
+export interface QuizSession {
+  readonly id: string;
+  readonly bookIds: readonly string[];
+  readonly difficulty: Difficulty;
+  readonly questions: readonly QuizQuestion[];
+  /** Picked option per question, `null` while unanswered. */
+  readonly answers: readonly (number | null)[];
+  /** Index of the question on screen. */
+  readonly current: number;
+  readonly startedAt: string;
+  readonly finishedAt?: string;
 }

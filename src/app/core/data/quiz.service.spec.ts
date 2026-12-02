@@ -5,6 +5,7 @@ describe('QuizService', () => {
   let quiz: QuizService;
 
   beforeEach(() => {
+    sessionStorage.clear();
     quiz = TestBed.inject(QuizService);
   });
 
@@ -42,5 +43,38 @@ describe('QuizService', () => {
   it('is not ready without chapters', () => {
     quiz.setChapters([]);
     expect(quiz.ready()).toBe(false);
+  });
+
+  it('starts a quiz with questions spread over the chapters', () => {
+    quiz.start();
+    const session = quiz.session()!;
+    expect(session.questions.length).toBe(10);
+    expect(session.questions.slice(0, 3).map((q) => q.chapterId)).toEqual([
+      'biology-10-2',
+      'biology-10-4',
+      'physics-10-2',
+    ]);
+    expect(session.questions[2].text).toContain('2 kg object');
+    expect(session.answers.every((a) => a === null)).toBe(true);
+  });
+
+  it('records answers, moves between questions and keeps them after finishing', () => {
+    quiz.start();
+    quiz.answer(2);
+    quiz.goTo(1);
+    quiz.answer(0);
+    quiz.goTo(99);
+    expect(quiz.session()!.current).toBe(9);
+    expect(quiz.session()!.answers.slice(0, 2)).toEqual([2, 0]);
+
+    quiz.finish();
+    quiz.answer(1); // ignored once finished
+    expect(quiz.session()!.answers[9]).toBeNull();
+    expect(JSON.parse(sessionStorage.getItem('latriva.quiz')!).finishedAt).toBeTruthy();
+
+    quiz.ensureSession(); // a finished quiz is replaced by a new one
+    expect(quiz.session()!.finishedAt).toBeUndefined();
+    quiz.discard();
+    expect(quiz.session()).toBeNull();
   });
 });

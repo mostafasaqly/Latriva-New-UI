@@ -122,7 +122,12 @@ import { Icon } from '../icon/icon';
       color: var(--color-text-inverse);
     }
 
-    @container (width < 640px) {
+    @container (width < 560px) {
+      // Steps size to their content so the current label never runs into the next dot.
+      .step {
+        flex: 1 1 auto;
+      }
+
       .step:not(.is-current) .step__label {
         display: none;
       }

@@ -1,0 +1,254 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1152px;
+  container: page / inline-size;
+}
+
+.intro__title {
+  @include mx.type(3xl, bold);
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+
+  @container page (width < 640px) {
+    @include mx.type(2xl, bold);
+  }
+}
+
+.intro__text {
+  @include mx.type(sm);
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- status + export ---------- */
+.status,
+.status__tags,
+.status__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status__tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  @include mx.type(xs, medium);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+
+  &--state {
+    border-color: var(--color-success-soft-border);
+    background: var(--color-success-soft);
+    font-weight: var(--weight-semibold);
+    color: var(--color-success-text);
+  }
+
+  &--state.is-busy {
+    border-color: var(--color-primary-soft-border);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+}
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------- outline + sheet ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  align-items: start;
+  gap: 24px;
+
+  @container page (width < 900px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.layout__toc {
+  position: sticky;
+  top: calc(var(--app-topbar-height) + 24px);
+
+  @container page (width < 900px) {
+    position: static;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+
+  &.is-busy {
+    opacity: 0.55;
+  }
+}
+
+/* Concept and definition cards (2 columns). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @container page (width < 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  &--def {
+    gap: 4px;
+  }
+}
+
+.item__num {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  color: var(--color-text-inverse);
+  print-color-adjust: exact;
+}
+
+.item__title {
+  @include mx.type(xs, bold);
+  padding-top: 2px;
+  color: var(--color-text);
+}
+
+.item__term {
+  @include mx.type(xs, bold);
+  color: var(--color-primary-hover);
+}
+
+.item__text {
+  @include mx.type(xs);
+  margin: 0;
+  line-height: 1.625;
+  color: var(--color-text-secondary);
+}
+
+/* Important facts. */
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: -4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface-muted) 70%, transparent);
+}
+
+.fact__check {
+  @include mx.icon-tile(16px, 50%);
+  background: var(--color-success-soft-border);
+  color: var(--color-success-text);
+}
+
+.fact__text {
+  @include mx.type(xs);
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-body);
+}
+
+.fact__tag {
+  flex: none;
+  margin-inline-start: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-2xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.recap {
+  @include mx.type(sm);
+  font-size: 13px;
+  line-height: 1.625;
+}
+
+/* ---------- print / Save as PDF: the sheet only ---------- */
+@media print {
+  .layout {
+    display: block;
+  }
+
+  .sheet {
+    gap: 16px;
+  }
+
+  [appReviewSection],
+  .item,
+  .fact {
+    break-inside: avoid;
+  }
+}

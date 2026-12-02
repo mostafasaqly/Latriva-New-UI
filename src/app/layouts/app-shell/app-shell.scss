@@ -283,3 +283,18 @@
     padding: 20px 16px;
   }
 }
+
+/* Print only the page content. */
+@media print {
+  .skip-link,
+  .sidebar,
+  .backdrop,
+  .topbar {
+    display: none;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+  }
+}

@@ -199,5 +199,92 @@
       "confirm": "Finish anyway",
       "cancel": "Keep answering"
     }
+  },
+  "quizResults": {
+    "title": "Quiz results",
+    "level": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "questionCount": {
+      "one": "{{ count }} question",
+      "other": "{{ count }} questions"
+    },
+    "ringLabel": "{{ correct }} of {{ total }} correct",
+    "correctShort": "correct",
+    "verdict": {
+      "excellent": "Excellent work!",
+      "great": "Great job!",
+      "good": "Good effort!",
+      "keepGoing": "Keep practising!"
+    },
+    "mistakes": {
+      "one": "Review your {{ count }} mistake to lock this topic in.",
+      "other": "Review your {{ count }} mistakes to lock these topics in."
+    },
+    "noMistakes": "No mistakes — every answer was right.",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "accuracy": "Accuracy",
+    "reviewMistakes": "Review Mistakes",
+    "tryAgain": "Try Again",
+    "backToDashboard": "Back to Dashboard",
+    "focusNext": "Focus next on",
+    "chapter": "Chapter {{ n }}:",
+    "breakdown": "Question breakdown",
+    "filterLabel": "Show questions",
+    "filter": {
+      "all": "All ({{ count }})",
+      "incorrect": "Incorrect ({{ count }})",
+      "correct": "Correct ({{ count }})"
+    },
+    "emptyFilter": "No questions here.",
+    "yourAnswer": "Your answer",
+    "correctAnswer": "Correct answer",
+    "notAnswered": "Not answered",
+    "askAi": "Ask AI about this",
+    "emptyTitle": "No results yet",
+    "emptyText": "Finish a quiz to see your score and review every answer here.",
+    "startQuiz": "Start a quiz"
+  },
+  "lastNightReview": {
+    "title": "Last Night Review",
+    "subtitle": "Turn your chapters into a calm, organized revision sheet for tonight.",
+    "book": "Book or course",
+    "language": "Review language",
+    "languages": {
+      "en": "English",
+      "ar": "العربية"
+    },
+    "chapters": "Chapters",
+    "optional": "· optional",
+    "chaptersHint": "Leave empty to cover the whole book.",
+    "willCover": "Will cover:",
+    "chapterItem": "Ch. {{ n }} · {{ title }}",
+    "chapterShort": "Ch. {{ n }}",
+    "comma": ",",
+    "wholeBook": {
+      "one": "The whole book ({{ count }} chapter)",
+      "other": "The whole book ({{ count }} chapters)"
+    },
+    "allChapters": "All chapters",
+    "regenerate": "Regenerate Review",
+    "generating": "Generating…",
+    "ready": "Review ready",
+    "updating": "Updating review…",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copiedStatus": "Review copied to the clipboard.",
+    "copyFailed": "Could not copy. Select the text and copy it instead.",
+    "savePdf": "Save as PDF",
+    "toc": "In this review",
+    "sections": {
+      "concepts": "Key Concepts",
+      "facts": "Important Facts",
+      "definitions": "Definitions",
+      "recap": "Quick Recap",
+      "flow": "Flowchart Summary"
+    }
   }
 }

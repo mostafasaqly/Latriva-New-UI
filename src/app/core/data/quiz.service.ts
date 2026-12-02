@@ -158,6 +158,21 @@ export class QuizService {
     this.updateSession((s) => ({ ...s, finishedAt: new Date().toISOString() }));
   }
 
+  /** Takes the same questions again, from the start. */
+  retry(): void {
+    const session = this._session();
+    if (!session) return;
+    this.saveSession({
+      id: crypto.randomUUID(),
+      bookIds: session.bookIds,
+      difficulty: session.difficulty,
+      questions: session.questions,
+      answers: session.questions.map(() => null),
+      current: 0,
+      startedAt: new Date().toISOString(),
+    });
+  }
+
   /** Leaves the quiz without results. */
   discard(): void {
     this.saveSession(null);

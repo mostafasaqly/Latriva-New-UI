@@ -91,6 +91,7 @@ export const ICONS = {
     'M10 11v6M14 11v6',
   ],
   'arrow-left': ['M19 12H5', 'M12 19l-7-7 7-7'],
+  'arrow-down': ['M12 5v14', 'M19 12l-7 7-7-7'],
   'chevron-down': ['M6 9l6 6 6-6'],
   file: ['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z', 'M14 2v6h6'],
   copy: ['M9 9h11v11H9z', 'M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'],
@@ -120,6 +121,19 @@ export const ICONS = {
     'M12 17h.01',
   ],
   minus: ['M5 12h14'],
+  refresh: ['M23 4v6h-6', 'M20.5 15a9 9 0 1 1-2.1-9.4L23 10'],
+  bulb: [
+    'M9.7 17h4.6M12 3v1m6.4 1.6-.7.7M21 12h-1M4 12H3m3.3-5.7-.7-.7',
+    'M8.5 15.5a5 5 0 1 1 7 0l-.5.5a3.4 3.4 0 0 0-1 2.5v.5a2 2 0 1 1-4 0v-.5c0-.9-.4-1.8-1-2.4z',
+  ],
+  bullets: ['M8 6h13M8 12h13M8 18h13', 'M3 6h.01M3 12h.01M3 18h.01'],
+  download: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M7 10l5 5 5-5', 'M12 15V3'],
+  // Filled: lightning bolt and a pair of sparkles.
+  bolt: ['M13 2 3 14h9l-1 8 10-12h-9z'],
+  sparkles: [
+    'M9.5 2l1.6 4.9L16 8.5l-4.9 1.6L9.5 15l-1.6-4.9L3 8.5l4.9-1.6z',
+    'M18.5 13l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z',
+  ],
   // The "i" of an info badge (draw it on a filled circle).
   'info-mark': ['M12 11v6', 'M12 7h.01'],
   // Difficulty levels: three bars, use with [filled]="true".

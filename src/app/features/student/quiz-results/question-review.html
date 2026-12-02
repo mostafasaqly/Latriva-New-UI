@@ -1,0 +1,66 @@
+<ng-container *transloco="let t; prefix: 'student.quizResults'">
+  <h3 class="head">
+    <button
+      type="button"
+      class="toggle"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="question().id + '-review'"
+      (click)="toggle.emit()"
+    >
+      <span class="num">{{ number() }}</span>
+      <span class="text" dir="auto">{{ question().text }}</span>
+      <span class="badge">
+        <app-icon [name]="correct() ? 'check' : 'close'" [size]="12" [strokeWidth]="3" />
+        {{ correct() ? t('correct') : t('incorrect') }}
+      </span>
+      <app-icon class="chevron" name="chevron-down" [size]="16" />
+    </button>
+  </h3>
+
+  @if (expanded()) {
+    <div class="body" [id]="question().id + '-review'">
+      <div class="box" [class.box--right]="correct()" [class.box--wrong]="!correct()">
+        <p class="box__label">{{ t('yourAnswer') }}</p>
+        <p class="box__value">
+          @if (picked() !== null) {
+            <bdi>{{ letters[picked()!] }}. {{ question().options[picked()!] }}</bdi>
+          } @else {
+            {{ t('notAnswered') }}
+          }
+        </p>
+      </div>
+      @if (!correct()) {
+        <div class="box box--right">
+          <p class="box__label">{{ t('correctAnswer') }}</p>
+          <p class="box__value">
+            <bdi
+              >{{ letters[question().correctIndex] }}.
+              {{ question().options[question().correctIndex] }}</bdi
+            >
+          </p>
+        </div>
+      }
+      @if (question().explanation) {
+        <p class="explain" dir="auto">{{ question().explanation }}</p>
+      }
+
+      <div class="foot">
+        @if (book(); as book) {
+          <p class="source">
+            <app-icon name="book-open" [size]="14" />
+            <span>
+              <strong
+                ><bdi>{{ book.title }}</bdi></strong
+              >
+              · {{ t('chapter', { n: chapter()?.number }) }} <bdi>{{ chapter()?.title }}</bdi>
+            </span>
+          </p>
+        }
+        <a class="ask" [routerLink]="askLink()">
+          <app-icon name="chat" [size]="16" />
+          {{ t('askAi') }}
+        </a>
+      </div>
+    </div>
+  }
+</ng-container>

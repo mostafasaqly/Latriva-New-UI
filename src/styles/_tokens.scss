@@ -40,6 +40,7 @@
 
   --emerald-50: #ecfdf5;
   --emerald-100: #d1fae5;
+  --emerald-300: #6ee7b7;
   --emerald-400: #34d399;
   --emerald-500: #10b981;
   --emerald-600: #059669;
@@ -111,6 +112,7 @@
   --color-success-ink: var(--emerald-950);
   --color-success-soft: var(--emerald-50);
   --color-success-soft-border: var(--emerald-100);
+  --color-success-border: var(--emerald-300);
 
   --color-warning: var(--amber-500);
   --color-warning-strong: var(--amber-600);
@@ -120,6 +122,7 @@
   --color-highlight: var(--amber-400);
   --color-highlight-soft: var(--amber-100);
   --color-highlight-border: var(--amber-200);
+  --color-highlight-border-strong: var(--amber-300);
   --color-highlight-text: var(--amber-800);
   --color-highlight-ink: var(--amber-950);
 

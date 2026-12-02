@@ -77,4 +77,19 @@ describe('QuizService', () => {
     quiz.discard();
     expect(quiz.session()).toBeNull();
   });
+
+  it('retries the same questions from a clean start', () => {
+    quiz.start();
+    const questions = quiz.session()!.questions;
+    quiz.answer(1);
+    quiz.goTo(3);
+    quiz.finish();
+
+    quiz.retry();
+    const again = quiz.session()!;
+    expect(again.questions).toEqual(questions);
+    expect(again.answers.every((a) => a === null)).toBe(true);
+    expect(again.current).toBe(0);
+    expect(again.finishedAt).toBeUndefined();
+  });
 });

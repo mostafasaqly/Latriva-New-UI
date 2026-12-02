@@ -219,5 +219,104 @@
       "confirm": "تسليم على أي حال",
       "cancel": "متابعة الإجابة"
     }
+  },
+  "quizResults": {
+    "title": "نتيجة الاختبار",
+    "level": {
+      "easy": "سهل",
+      "medium": "متوسط",
+      "hard": "صعب"
+    },
+    "questionCount": {
+      "zero": "لا أسئلة",
+      "one": "سؤال واحد",
+      "two": "سؤالان",
+      "few": "{{ count }} أسئلة",
+      "many": "{{ count }} سؤالًا",
+      "other": "{{ count }} سؤال"
+    },
+    "ringLabel": "{{ correct }} إجابات صحيحة من {{ total }}",
+    "correctShort": "صحيحة",
+    "verdict": {
+      "excellent": "عمل ممتاز!",
+      "great": "أحسنت!",
+      "good": "مجهود جيد!",
+      "keepGoing": "واصل التدريب!"
+    },
+    "mistakes": {
+      "zero": "لا أخطاء.",
+      "one": "راجع خطأك الوحيد لتثبّت هذا الموضوع.",
+      "two": "راجع خطأيك لتثبّت هذه المواضيع.",
+      "few": "راجع أخطاءك الـ {{ count }} لتثبّت هذه المواضيع.",
+      "many": "راجع أخطاءك الـ {{ count }} لتثبّت هذه المواضيع.",
+      "other": "راجع أخطاءك الـ {{ count }} لتثبّت هذه المواضيع."
+    },
+    "noMistakes": "لا أخطاء — كل إجاباتك صحيحة.",
+    "correct": "صحيحة",
+    "incorrect": "خاطئة",
+    "accuracy": "الدقة",
+    "reviewMistakes": "راجع الأخطاء",
+    "tryAgain": "حاول مرة أخرى",
+    "backToDashboard": "العودة للوحة التحكم",
+    "focusNext": "ركّز بعد ذلك على",
+    "chapter": "الفصل {{ n }}:",
+    "breakdown": "تفاصيل الأسئلة",
+    "filterLabel": "عرض الأسئلة",
+    "filter": {
+      "all": "الكل ({{ count }})",
+      "incorrect": "خاطئة ({{ count }})",
+      "correct": "صحيحة ({{ count }})"
+    },
+    "emptyFilter": "لا توجد أسئلة هنا.",
+    "yourAnswer": "إجابتك",
+    "correctAnswer": "الإجابة الصحيحة",
+    "notAnswered": "لم تُجب",
+    "askAi": "اسأل المساعد عن هذا",
+    "emptyTitle": "لا توجد نتائج بعد",
+    "emptyText": "أكمل اختبارًا لترى درجتك وتراجع كل إجابة هنا.",
+    "startQuiz": "ابدأ اختبارًا"
+  },
+  "lastNightReview": {
+    "title": "مراجعة ليلة الامتحان",
+    "subtitle": "حوّل فصولك إلى ورقة مراجعة هادئة ومنظّمة لليلة.",
+    "book": "الكتاب أو المقرر",
+    "language": "لغة المراجعة",
+    "languages": {
+      "en": "English",
+      "ar": "العربية"
+    },
+    "chapters": "الفصول",
+    "optional": "· اختياري",
+    "chaptersHint": "اتركها فارغة لتغطية الكتاب كله.",
+    "willCover": "ستغطي:",
+    "chapterItem": "ف {{ n }} · {{ title }}",
+    "chapterShort": "ف {{ n }}",
+    "comma": "،",
+    "wholeBook": {
+      "zero": "الكتاب كله",
+      "one": "الكتاب كله (فصل واحد)",
+      "two": "الكتاب كله (فصلان)",
+      "few": "الكتاب كله ({{ count }} فصول)",
+      "many": "الكتاب كله ({{ count }} فصلًا)",
+      "other": "الكتاب كله ({{ count }} فصل)"
+    },
+    "allChapters": "كل الفصول",
+    "regenerate": "إعادة إنشاء المراجعة",
+    "generating": "جارٍ الإنشاء…",
+    "ready": "المراجعة جاهزة",
+    "updating": "جارٍ تحديث المراجعة…",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "copiedStatus": "تم نسخ المراجعة.",
+    "copyFailed": "تعذّر النسخ. حدّد النص وانسخه يدويًا.",
+    "savePdf": "حفظ كـ PDF",
+    "toc": "في هذه المراجعة",
+    "sections": {
+      "concepts": "المفاهيم الأساسية",
+      "facts": "حقائق مهمة",
+      "definitions": "التعريفات",
+      "recap": "ملخص سريع",
+      "flow": "المخطط الانسيابي"
+    }
   }
 }

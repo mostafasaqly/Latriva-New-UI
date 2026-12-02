@@ -1,0 +1,87 @@
+<ng-container *transloco="let t; prefix: 'student.lastNightReview'">
+  <div class="row">
+    <div class="field">
+      <label class="label" for="review-book">{{ t('book') }}</label>
+      <div class="select">
+        <select
+          id="review-book"
+          class="input select__control"
+          [value]="review.draft().bookId"
+          (change)="review.setBook($any($event.target).value)"
+        >
+          @for (book of review.library(); track book.id) {
+            <option [value]="book.id" [selected]="book.id === review.draft().bookId">
+              {{ book.title }}
+            </option>
+          }
+        </select>
+        <app-icon class="select__icon" name="chevron-down" [size]="16" />
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="review-language">{{ t('language') }}</span>
+      <app-segmented
+        class="lang"
+        role="group"
+        aria-labelledby="review-language"
+        [items]="languageItems(t)"
+        [value]="review.draft().language"
+        (valueChange)="setLanguage($event)"
+      />
+    </div>
+  </div>
+
+  <fieldset class="chapters">
+    <legend class="chapters__head">
+      <span class="label"
+        >{{ t('chapters') }} <span class="chapters__optional">{{ t('optional') }}</span></span
+      >
+      <span class="chapters__hint">{{ t('chaptersHint') }}</span>
+    </legend>
+    <div class="pills">
+      @for (chapter of review.book()?.chapters; track chapter.id) {
+        @let on = selected().has(chapter.id);
+        <button
+          type="button"
+          class="pill"
+          [class.is-selected]="on"
+          [attr.aria-pressed]="on"
+          (click)="review.toggleChapter(chapter.id)"
+        >
+          <span class="pill__num">{{ chapter.number }}</span>
+          <bdi>{{ chapter.title }}</bdi>
+          @if (on) {
+            <app-icon name="check" [size]="14" [strokeWidth]="2.5" />
+          }
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <div class="foot">
+    <p class="foot__cover">
+      {{ t('willCover') }}
+      <strong>
+        @for (chapter of review.chapters(); track chapter.id; let last = $last) {
+          <bdi>{{ t('chapterItem', { n: chapter.number, title: chapter.title }) }}</bdi
+          >{{ last ? '' : t('comma') }}
+        } @empty {
+          @let count = review.book()?.chapters?.length ?? 0;
+          {{ t('wholeBook.' + plural(count), { count }) }}
+        }
+      </strong>
+    </p>
+    <button
+      appButton
+      size="sm"
+      type="button"
+      [disabled]="review.generating()"
+      [attr.aria-busy]="review.generating()"
+      (click)="regenerate.emit()"
+    >
+      <app-icon name="sparkles" [filled]="true" [size]="16" />
+      {{ review.generating() ? t('generating') : t('regenerate') }}
+    </button>
+  </div>
+</ng-container>

@@ -9,10 +9,20 @@ export default roleRoutes(
   {
     dashboard: () => import('./dashboard/dashboard').then((m) => m.Dashboard),
     quiz: () => import('./quiz-setup/quiz-setup').then((m) => m.QuizSetup),
+    'last-night-review': () =>
+      import('./last-night-review/last-night-review').then((m) => m.LastNightReview),
   },
   {
     // Stitch draws the AI chat full screen, with its own history column.
     fullscreen: { chat: () => import('./chat/chat').then((m) => m.Chat) },
+    // Inside the shell, not in the sidebar ("Start Quiz" stays highlighted).
+    extra: [
+      {
+        path: 'quiz/results',
+        data: { titleKey: 'nav.quiz', labelKey: 'nav.quiz' },
+        loadComponent: () => import('./quiz-results/quiz-results').then((m) => m.QuizResults),
+      },
+    ],
     // Focus screens without the sidebar (Stitch draws them full screen).
     focus: [
       {

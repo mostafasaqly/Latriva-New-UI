@@ -1,0 +1,139 @@
+<ng-container *transloco="let t; prefix: 'student.quizResults'">
+  @if (session(); as session) {
+    <header class="intro">
+      <h1 class="intro__title">{{ t('title') }}</h1>
+      <p class="intro__text">
+        <bdi>{{ subjects() }}</bdi> · {{ t('level.' + session.difficulty) }} ·
+        {{ t('questionCount.' + plural(total()), { count: total() }) }}
+      </p>
+    </header>
+
+    <!-- Score -->
+    <section class="card hero" aria-labelledby="results-verdict">
+      <app-score-ring
+        class="hero__ring"
+        [value]="accuracy()"
+        [label]="t('ringLabel', { correct: correct(), total: total() })"
+      >
+        <span class="hero__score">{{ correct() }}/{{ total() }}</span>
+        <span class="hero__score-label">{{ t('correctShort') }}</span>
+      </app-score-ring>
+
+      <div class="hero__body">
+        <div class="hero__head">
+          <h2 class="hero__title" id="results-verdict">{{ t('verdict.' + verdict()) }}</h2>
+          <p class="hero__text">
+            @if (incorrect()) {
+              {{ t('mistakes.' + plural(incorrect()), { count: incorrect() }) }}
+            } @else {
+              {{ t('noMistakes') }}
+            }
+          </p>
+        </div>
+
+        <ul class="metrics">
+          <li class="metric tone-success">
+            <span class="metric__icon"
+              ><app-icon name="check" [size]="16" [strokeWidth]="2.5"
+            /></span>
+            <span class="metric__label">{{ t('correct') }}</span>
+            <span class="metric__value" dir="ltr"
+              >{{ correct() }} <small>/ {{ total() }}</small></span
+            >
+          </li>
+          <li class="metric tone-danger">
+            <span class="metric__icon"
+              ><app-icon name="close" [size]="16" [strokeWidth]="2.5"
+            /></span>
+            <span class="metric__label">{{ t('incorrect') }}</span>
+            <span class="metric__value" dir="ltr"
+              >{{ incorrect() }} <small>/ {{ total() }}</small></span
+            >
+          </li>
+          <li class="metric tone-primary">
+            <span class="metric__icon"><app-icon name="clock" [size]="16" /></span>
+            <span class="metric__label">{{ t('accuracy') }}</span>
+            <span class="metric__value" dir="ltr">{{ accuracy() }}%</span>
+          </li>
+        </ul>
+
+        <div class="hero__actions">
+          @if (incorrect()) {
+            <button appButton type="button" (click)="reviewMistakes()">
+              <app-icon name="eye" [size]="16" />
+              {{ t('reviewMistakes') }}
+            </button>
+          }
+          <button appButton variant="outline" type="button" (click)="tryAgain()">
+            <app-icon name="refresh" [size]="16" />
+            {{ t('tryAgain') }}
+          </button>
+          <a class="hero__back" [routerLink]="home">
+            <app-icon class="flip-rtl" name="arrow-left" [size]="16" />
+            {{ t('backToDashboard') }}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus next on -->
+    @if (focus().length) {
+      <section class="card focus" aria-labelledby="results-focus">
+        <span class="icon-tile focus__icon"><app-icon name="alert" [size]="20" /></span>
+        <h2 class="focus__title" id="results-focus">{{ t('focusNext') }}</h2>
+        <ul class="focus__list">
+          @for (item of focus(); track item.chapter.id) {
+            <li class="focus__chip">
+              <strong
+                ><bdi>{{ item.book.title }}</bdi></strong
+              >
+              · {{ t('chapter', { n: item.chapter.number }) }} <bdi>{{ item.chapter.title }}</bdi>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- Breakdown -->
+    <section class="card breakdown" aria-labelledby="results-breakdown">
+      <div class="breakdown__head">
+        <h2 class="breakdown__title" id="results-breakdown" tabindex="-1" #breakdown>
+          {{ t('breakdown') }}
+        </h2>
+        <app-segmented
+          size="sm"
+          [items]="filterItems(t)"
+          [value]="filter()"
+          [attr.aria-label]="t('filterLabel')"
+          (valueChange)="setFilter($event)"
+        />
+      </div>
+      <div class="breakdown__list">
+        @for (row of visible(); track row.question.id) {
+          <app-question-review
+            [question]="row.question"
+            [number]="row.number"
+            [picked]="row.picked"
+            [correct]="row.correct"
+            [book]="row.book"
+            [chapter]="row.chapter"
+            [expanded]="expanded().has(row.question.id)"
+            [askLink]="chatLink"
+            (toggle)="toggle(row.question.id)"
+          />
+        } @empty {
+          <p class="breakdown__empty">{{ t('emptyFilter') }}</p>
+        }
+      </div>
+    </section>
+  } @else {
+    <section class="card empty">
+      <span class="icon-tile icon-tile--solid empty__icon"
+        ><app-icon name="play-solid" [filled]="true" [size]="20"
+      /></span>
+      <h1 class="empty__title">{{ t('emptyTitle') }}</h1>
+      <p class="empty__text">{{ t('emptyText') }}</p>
+      <a appButton [routerLink]="[home, 'quiz']">{{ t('startQuiz') }}</a>
+    </section>
+  }
+</ng-container>

@@ -1,0 +1,141 @@
+<ng-container *transloco="let t; prefix: 'student.lastNightReview'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle') }}</p>
+  </header>
+
+  <app-review-config class="no-print" (regenerate)="regenerate()" />
+
+  <!-- What the sheet below covers, and export -->
+  <div class="status">
+    <ul class="status__tags">
+      <li class="tag tag--state" [class.is-busy]="review.generating()" aria-live="polite">
+        @if (review.generating()) {
+          <span class="spinner" aria-hidden="true"></span>
+          {{ t('updating') }}
+        } @else {
+          <app-icon name="check" [size]="14" [strokeWidth]="2.5" />
+          {{ t('ready') }}
+        }
+      </li>
+      <li class="tag">
+        <bdi>{{ book()?.title }}</bdi>
+      </li>
+      <li class="tag">
+        @for (n of chapterNumbers(); track n; let last = $last) {
+          {{ t('chapterShort', { n }) }}{{ last ? '' : t('comma') }}
+        } @empty {
+          {{ t('allChapters') }}
+        }
+      </li>
+      <li class="tag" [attr.lang]="sheet().language">{{ t('languages.' + sheet().language) }}</li>
+    </ul>
+
+    <div class="status__actions no-print">
+      <button appButton variant="outline" size="sm" type="button" (click)="copy()">
+        <app-icon [name]="copyState() === 'copied' ? 'check' : 'copy'" [size]="14" />
+        {{ copyState() === 'copied' ? t('copied') : t('copy') }}
+      </button>
+      <button appButton variant="outline" size="sm" type="button" (click)="print()">
+        <app-icon name="download" [size]="14" />
+        {{ t('savePdf') }}
+      </button>
+      <p class="visually-hidden" aria-live="polite">
+        @switch (copyState()) {
+          @case ('copied') {
+            {{ t('copiedStatus') }}
+          }
+          @case ('failed') {
+            {{ t('copyFailed') }}
+          }
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="layout">
+    <app-review-toc class="layout__toc no-print" [heading]="t('toc')" [items]="tocItems(t)" />
+
+    <div
+      class="sheet"
+      [class.is-busy]="review.generating()"
+      [attr.aria-busy]="review.generating()"
+      [attr.lang]="sheet().language"
+      [attr.dir]="sheet().language === 'ar' ? 'rtl' : 'ltr'"
+    >
+      @if (sheet().concepts.length) {
+        <article appReviewSection [id]="ids.concepts" [heading]="t('sections.concepts')" icon="bulb">
+          <ol class="grid">
+            @for (concept of sheet().concepts; track $index) {
+              <li class="item">
+                <span class="item__num">{{ $index + 1 }}</span>
+                <h4 class="item__title">{{ concept.title }}</h4>
+                <p class="item__text">{{ concept.text }}</p>
+              </li>
+            }
+          </ol>
+        </article>
+      }
+
+      @if (sheet().facts.length) {
+        <article
+          appReviewSection
+          [id]="ids.facts"
+          [heading]="t('sections.facts')"
+          icon="bullets"
+          tint="emerald"
+        >
+          <ul class="facts">
+            @for (fact of sheet().facts; track $index) {
+              <li class="fact">
+                <span class="fact__check"
+                  ><app-icon name="check" [size]="12" [strokeWidth]="2.5"
+                /></span>
+                <span class="fact__text">{{ fact.text }}</span>
+                <span class="fact__tag">{{ t('chapterShort', { n: fact.chapter }) }}</span>
+              </li>
+            }
+          </ul>
+        </article>
+      }
+
+      @if (sheet().definitions.length) {
+        <article
+          appReviewSection
+          [id]="ids.definitions"
+          [heading]="t('sections.definitions')"
+          icon="book"
+          tint="amber"
+        >
+          <dl class="grid">
+            @for (definition of sheet().definitions; track $index) {
+              <div class="item item--def">
+                <dt class="item__term">{{ definition.term }}</dt>
+                <dd class="item__text">{{ definition.text }}</dd>
+              </div>
+            }
+          </dl>
+        </article>
+      }
+
+      @if (sheet().recap) {
+        <article
+          appReviewSection
+          [id]="ids.recap"
+          [heading]="t('sections.recap')"
+          icon="bolt"
+          [filled]="true"
+          tint="brand"
+        >
+          <p class="recap">{{ sheet().recap }}</p>
+        </article>
+      }
+
+      @if (sheet().flow.length) {
+        <article appReviewSection [id]="ids.flow" [heading]="t('sections.flow')" icon="link">
+          <app-review-flow [nodes]="sheet().flow" />
+        </article>
+      }
+    </div>
+  </div>
+</ng-container>

@@ -1,0 +1,170 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  container-type: inline-size;
+
+  @container page (width < 640px) {
+    padding: 16px;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+
+  @container (width < 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* ---------- book select ---------- */
+.select {
+  position: relative;
+}
+
+.select__control {
+  @include mx.type(sm, medium);
+  height: 44px;
+  padding-block: 0;
+  padding-inline: 14px 40px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.select__icon {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  color: var(--color-text-subtle);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.lang {
+  padding: 4px;
+  border: 1px solid var(--color-border-translucent);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- chapters ---------- */
+.chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chapters__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 0;
+  float: inline-start; // lets the legend take part in the fieldset's flex layout
+}
+
+.chapters__optional {
+  font-weight: var(--weight-regular);
+  color: var(--color-text-subtle);
+}
+
+.chapters__hint {
+  @include mx.type(2xs);
+  font-size: 11px;
+  color: var(--color-text-subtle);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  @include mx.type(xs, medium);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-text-body);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-muted);
+  }
+
+  &.is-selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-wash);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+    font-weight: var(--weight-semibold);
+    color: var(--color-primary-hover);
+  }
+}
+
+.pill__num {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-subtle);
+
+  .is-selected & {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--color-text-inverse);
+  }
+}
+
+/* ---------- footer ---------- */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-subtle);
+
+  @container (width < 640px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.foot__cover {
+  @include mx.type(xs);
+  color: var(--color-text-muted);
+
+  strong {
+    font-weight: var(--weight-medium);
+    color: var(--color-text-body);
+  }
+}
+

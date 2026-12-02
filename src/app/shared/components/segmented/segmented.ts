@@ -75,10 +75,26 @@ export interface SegmentedItem {
         cursor: default;
       }
     }
+
+    /* Compact variant (filters inside cards). */
+    :host(.seg--sm) {
+      padding: 4px;
+      border-radius: var(--radius-md);
+
+      .segment {
+        @include mx.type(xs, semibold);
+        flex: none;
+        padding: 6px 14px;
+        white-space: nowrap;
+        border-radius: var(--radius-input);
+      }
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.seg--sm]': "size() === 'sm'" },
 })
 export class Segmented {
+  readonly size = input<'md' | 'sm'>('md');
   readonly items = input.required<readonly SegmentedItem[]>();
   readonly value = input<string>();
   readonly valueChange = output<string>();

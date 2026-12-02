@@ -93,3 +93,14 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Printing (e.g. "Save as PDF"): controls marked `.no-print` are left out. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: var(--color-surface);
+  }
+}

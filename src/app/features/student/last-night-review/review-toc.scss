@@ -1,0 +1,81 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.title {
+  @include mx.type(2xs, bold);
+  font-size: 11px;
+  padding-inline: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  @include mx.type(xs, medium);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-input);
+  color: var(--color-text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+  }
+
+  &.is-active {
+    background: var(--color-primary-wash);
+    font-weight: var(--weight-semibold);
+    color: var(--color-primary);
+  }
+}
+
+.num {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-border);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--color-text-body);
+
+  .is-active & {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+}
+
+/* Narrow screens: the outline becomes a row of pills above the sheet. */
+@container page (width < 900px) {
+  .list {
+    flex-flow: row wrap;
+    gap: 6px;
+  }
+
+  .link {
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+  }
+}

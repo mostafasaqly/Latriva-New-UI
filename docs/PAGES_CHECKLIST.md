@@ -30,8 +30,8 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 | 5 | Quiz Setup: Step 3 | Quiz Setup: Step 3 Difficulty | `/student/quiz` (step 3) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 6 | Quiz Setup: Step 4 | Quiz Setup: Step 4 Questions | `/student/quiz` (step 4) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 7 | Take Quiz | Take Quiz (Question 3 of 5) | `/student/quiz/take` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 8 | Quiz Results | Quiz Results | `/student/quiz/results` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 9 | Last Night Review | Last Night Review | `/student/last-night-review` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 8 | Quiz Results | Quiz Results | `/student/quiz/results` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 9 | Last Night Review | Last Night Review | `/student/last-night-review` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 10 | Daily Review – Flashcards | Daily Review · Flashcards | `/student/daily-review` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 11 | Daily Review – Session Results | Daily Review · Session complete | `/student/daily-review/complete` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 12 | Weak Chapters | Weak Chapters | `/student/weak-chapters` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -107,6 +107,14 @@ Recorded here so later pages reuse them instead of rebuilding.
 | `roleRoutes(..., { focus })` (full-screen pages outside the sidebar) | take quiz, flashcards |
 | `AnswerOption` (`label[appAnswerOption]`, radio answer row) | take quiz, quiz review |
 | Quiz session in `QuizService` (`start/answer/goTo/finish/discard`, kept in sessionStorage) + `mock/questions.mock.ts` | take quiz, quiz results |
+| `app-score-ring` (donut gauge, tone, content inside, RTL-aware) | quiz results, daily review results, analytics |
+| `Segmented` `size="sm"` (compact filter pills) | results breakdown filter, tables |
+| `QuestionReview` (accordion row: your / correct answer, explanation, source, Ask AI) | quiz results, mistakes review |
+| `ReviewService` + `mock/review.mock.ts` (draft book / chapters / language, sheet built on Regenerate, EN + AR content) | last night review |
+| `ReviewToc` (sticky outline, scroll to section, IntersectionObserver highlights the section being read) | last night review, long documents |
+| `article[appReviewSection]` (card with tinted icon tile + title, solid brand variant) | last night review |
+| Global `.no-print` + shell print styles (sidebar / top bar hidden when printing) | Save as PDF, reports |
+| Icons `bulb` `bullets` `download` `arrow-down` `bolt` `sparkles`; tokens `--color-success-border`, `--color-highlight-border-strong` | everywhere |
 | Global form classes `.label` `.input` `.checkbox` `.field-error` `.link` (`styles/_forms.scss`) | every form |
 
 ## Notes / differences kept on purpose
@@ -134,3 +142,12 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Take Quiz — behaviour (not drawn in Stitch):** answers are radios (arrow keys work); Previous / Next and the numbered bubbles move between questions; on the last question Next becomes “Finish quiz”, and with unanswered questions a dialog asks first. “Exit quiz” asks before throwing away answers. The quiz survives a page reload (sessionStorage); opening the page directly starts a quiz from the current setup.
 - **Take Quiz — progress** is the position (question 3 of 5 = 60%), as in Stitch. Questions are mock data in English (written ones for the Stitch chapters, generic placeholders for the rest) until the AI API exists.
 - **Take Quiz — mobile:** the Exit button shows only its icon below 520px (with an accessible name); the bubbles wrap for long quizzes.
+- **Quiz Results — follows the Stitch HTML:** the Stitch screenshot is older than its HTML (no Correct / Incorrect / Accuracy cards, rows without padding because `p-4.5` is not a Tailwind class). We built the HTML version: three metric cards and 18px row padding.
+- **Quiz Results — data:** comes from the quiz just finished (unanswered = wrong). Headline by score: ≥ 90 Excellent, ≥ 70 Great, ≥ 50 Good effort, else Keep practising. “Focus next on” lists the chapters of the wrong answers (max 3, hidden when all are right). The first mistake starts open, as in Stitch.
+- **Quiz Results — behaviour (not drawn in Stitch):** All / Incorrect / Correct filter; rows open and close (several can be open); “Review Mistakes” filters to the mistakes, opens them all and scrolls to the list; “Try Again” retakes the same questions; “Ask AI about this” opens the AI chat. The answer explanation is shown under the answers. With no finished quiz the page shows an empty state with “Start a quiz”.
+- **Quiz Results — shell:** inside the app shell like Stitch, with “Start Quiz” highlighted; the Stitch breadcrumb is replaced by the shared top bar.
+- **Last Night Review — Regenerate:** book, language and chapters are choices; the sheet below changes only on “Regenerate Review” (mock, ~1 s, with a loading state). The tags above the sheet describe the sheet, not the current choices. Changing the book clears its chapters; no chapters = the whole book.
+- **Last Night Review — review language** is separate from the UI language (Arabic sheet in English UI and the other way round); the sheet gets its own `lang`/`dir`. Written content exists for Biology ch. 4–5 (the Stitch chapters) in both languages; other chapters get a generic outline until the AI API exists.
+- **Last Night Review — fact order:** facts are grouped by chapter (Ch. 4 facts, then Ch. 5), so “Stomata…” comes before the Ch. 5 fact; Stitch lists the Ch. 5 fact fourth.
+- **Last Night Review — Copy / Save as PDF:** Copy puts a plain-text version of the sheet on the clipboard (“Copied” for 2.5 s, announced to screen readers); Save as PDF opens the print dialog with print styles that keep only the title and the sheet.
+- **Last Night Review — outline:** links scroll to the section and the section being read is highlighted. Below 900px content width the outline becomes a row of pills above the sheet (not sticky). Language segmented uses the shared control (14px text vs 12px in Stitch). The Stitch breadcrumb is replaced by the shared top bar.

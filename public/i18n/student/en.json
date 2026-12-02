@@ -375,5 +375,197 @@
     "askAiLabel": "Ask AI about {{ title }}",
     "empty": "No weak chapters match these filters.",
     "clearFilters": "Clear filters"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "See how your learning is going and what to do next.",
+    "insight": {
+      "title": "Insight of the week",
+      "text": "Your accuracy rose {{ points }}% this week. Your best scores come from evening study, so keep your longer sessions then."
+    },
+    "kpisLabel": "Key numbers",
+    "kpis": {
+      "quizzes": "Total quizzes",
+      "questions": "Questions answered",
+      "accuracy": "Accuracy rate",
+      "studyTime": "Study time"
+    },
+    "delta": {
+      "quizzes": "+{{ value }} this week",
+      "questions": "+{{ value }} this week",
+      "accuracy": "+{{ value }}% vs last week",
+      "studyTime": "+{{ value }} vs last week"
+    },
+    "duration": "{{ h }}h {{ m }}m",
+    "progress": {
+      "title": "Learning progress",
+      "subtitle": "Weekly accuracy over time",
+      "range": "Time range",
+      "weeks": "{{ count }} weeks",
+      "goal": "Goal {{ value }}%"
+    },
+    "mastery": {
+      "title": "Progress summary",
+      "subtitle": "Mastery by book",
+      "improvement": "Biggest improvement: {{ chapter }}, up {{ points }}% in {{ weeks }} weeks."
+    },
+    "study": {
+      "title": "Weekly study report",
+      "subtitle": "Minutes studied per day, last 7 days",
+      "total": "Total time",
+      "goal": "Daily goal: {{ minutes }} min",
+      "best": "Best day",
+      "bestValue": "{{ day }} · {{ minutes }} min",
+      "goalMet": "Daily goal met",
+      "goalMetValue": "{{ met }} of {{ days }} days",
+      "avgSession": "Avg. session",
+      "minutes": "{{ value }} min"
+    },
+    "weak": {
+      "title": "Weak points",
+      "viewAll": "View all",
+      "chapter": "{{ subject }} · Chapter {{ n }}",
+      "open": "Open Weak Chapters"
+    },
+    "focus": {
+      "title": "Focus areas",
+      "badge": "Focus",
+      "accuracy": "Accuracy {{ value }}%.",
+      "tips": {
+        "biology-10-2": "Review metaphase vs anaphase, then take a 10-question quiz.",
+        "math-10-3": "Practice the discriminant with worked examples.",
+        "chemistry-10-2": "Compare ionic and covalent bonds with flashcards."
+      }
+    },
+    "plan": {
+      "title": "Next week learning plan",
+      "summary": {
+        "one": "1 session · about {{ duration }} in total",
+        "other": "{{ count }} sessions · about {{ duration }} in total"
+      },
+      "duration": "{{ h }}h {{ m }}m",
+      "start": "Start {{ day }}'s session",
+      "markDone": "Mark {{ day }} as done",
+      "titles": {
+        "review": "Daily Review",
+        "quiz": "{{ chapter }} quiz",
+        "askAi": "Ask AI about {{ chapter }}",
+        "flashcards": "{{ chapter }} flashcards",
+        "practice": "{{ chapter }} practice",
+        "checkup": "Weekly check-up quiz"
+      },
+      "kinds": {
+        "review": "Daily Review",
+        "quiz": "Quiz",
+        "chat": "AI Chat",
+        "flashcards": "Flashcards"
+      },
+      "cards": {
+        "one": "1 card",
+        "other": "{{ count }} cards"
+      },
+      "questions": {
+        "one": "1 question",
+        "other": "{{ count }} questions"
+      },
+      "chapterRef": "{{ subject }} Ch. {{ n }}",
+      "minutes": "{{ value }} min"
+    }
+  },
+  "subscription": {
+    "title": "Subscription",
+    "subtitle": "Manage your plan, check your usage and compare what each plan includes.",
+    "active": "Active",
+    "current": "Current plan",
+    "priceLine": "{{ amount }} / month · Billed monthly",
+    "renews": "Renews on {{ date }}",
+    "upgradeTo": "Upgrade to {{ plan }}",
+    "switchTo": "Switch to {{ plan }}",
+    "topPlan": "You have every feature Latriva offers.",
+    "changed": "You are now on {{ plan }}. Your new limits apply right away.",
+    "usage": {
+      "title": "Usage this month",
+      "resets": "Resets on {{ date }}",
+      "quizzes": "Quizzes taken",
+      "chat": "AI chat messages",
+      "books": "Books added",
+      "used": "{{ used }} of {{ limit }} used",
+      "unlimited": "{{ used }} used · unlimited",
+      "near": "Almost at your limit",
+      "full": "Limit reached. Upgrade for more."
+    },
+    "choose": "Choose your plan",
+    "chooseText": "Pick the plan that fits how much you study. You can change it any time.",
+    "billing": {
+      "label": "Billing period",
+      "monthly": "Monthly",
+      "yearly": "Yearly · save {{ percent }}%"
+    },
+    "recommended": "Recommended",
+    "yourPlan": "Your plan",
+    "currentPlan": "Current plan",
+    "perMonth": "/ month",
+    "saveYearly": "Save 20% with yearly billing",
+    "billedYearly": "Billed {{ amount }} a year",
+    "plans": {
+      "basic": {
+        "name": "Basic",
+        "tagline": "For getting started",
+        "highlights": {
+          "quizzes": "30 quizzes per month",
+          "chat": "100 AI chat messages",
+          "books": "Up to 3 books",
+          "flashcards": "Daily flashcard review"
+        }
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "For regular studying",
+        "highlights": {
+          "quizzes": "150 quizzes per month",
+          "chat": "500 AI chat messages",
+          "books": "Up to 10 books",
+          "reviewAnalytics": "Last Night Review and analytics"
+        }
+      },
+      "premium": {
+        "name": "Premium",
+        "tagline": "For the best results",
+        "highlights": {
+          "quizzes": "Unlimited quizzes",
+          "chat": "Unlimited AI chat",
+          "books": "Unlimited books",
+          "supportSharing": "Priority support and sharing"
+        }
+      }
+    },
+    "compare": {
+      "title": "Compare plans",
+      "feature": "Feature",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "unlimited": "Unlimited",
+      "note": "Limits reset on your renewal date. Prices are in US dollars.",
+      "rows": {
+        "quizzes": "Quizzes per month",
+        "chat": "AI chat messages per month",
+        "books": "Books",
+        "flashcards": "Daily flashcard review",
+        "weakChapters": "Weak chapter tracking",
+        "bilingual": "English and Arabic reviews",
+        "lastNightReview": "Last Night Review",
+        "analytics": "Full analytics and weekly report",
+        "pdfUploads": "PDF uploads in chat",
+        "sharing": "Share reports with parents and teachers",
+        "support": "Priority support"
+      }
+    },
+    "dialog": {
+      "title": "Switch to {{ plan }}?",
+      "text": "You will pay {{ price }} a month from today. Your new limits apply right away.",
+      "textYearly": "You will pay {{ price }} a year from today. Your new limits apply right away.",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    }
   }
 }

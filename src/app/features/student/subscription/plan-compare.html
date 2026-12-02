@@ -1,0 +1,48 @@
+<ng-container *transloco="let t; prefix: 'student.subscription'">
+  <h2 class="compare__title" id="compare-title">{{ t('compare.title') }}</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">
+          <span class="visually-hidden">{{ t('compare.feature') }}</span>
+        </th>
+        @for (id of planIds; track id) {
+          <th scope="col" [class.is-featured]="id === 'plus'">
+            {{ t('plans.' + id + '.name') }}
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of subscription.compare; track row.key; let i = $index) {
+        <tr>
+          <th scope="row" [class.is-limit]="i < 3">{{ t('compare.rows.' + row.key) }}</th>
+          @for (id of planIds; track id) {
+            @let value = cell(row.values[id]);
+            <td [class.is-featured]="id === 'plus'">
+              @switch (value) {
+                @case ('yes') {
+                  <span class="tick"
+                    ><app-icon name="check" [size]="10" [strokeWidth]="3.5"
+                  /></span>
+                  <span class="visually-hidden">{{ t('compare.included') }}</span>
+                }
+                @case ('no') {
+                  <span class="dash" aria-hidden="true">—</span>
+                  <span class="visually-hidden">{{ t('compare.notIncluded') }}</span>
+                }
+                @case ('unlimited') {
+                  {{ t('compare.unlimited') }}
+                }
+                @default {
+                  {{ value }}
+                }
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p class="compare__note">{{ t('compare.note') }}</p>
+</ng-container>

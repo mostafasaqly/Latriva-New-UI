@@ -33,7 +33,7 @@
       <div class="upgrade">
         <p class="upgrade__plan">
           <app-icon name="sparkle" [size]="16" />
-          {{ t('shell.freePlan') }}
+          {{ t('shell.plan', { plan: t('shell.plans.' + plan().id) }) }}
         </p>
         <p class="upgrade__text">{{ t('shell.upgradeText') }}</p>
         <a appButton size="sm" [block]="true" [routerLink]="[home, 'subscription']">
@@ -73,7 +73,9 @@
           type="button"
           class="icon-btn bell"
           [attr.aria-label]="
-            unread() ? t('shell.notifications') + ', ' + t('shell.unread', { count: unread() }) : t('shell.notifications')
+            unread()
+              ? t('shell.notifications') + ', ' + t('shell.unread', { count: unread() })
+              : t('shell.notifications')
           "
         >
           <app-icon name="bell" [size]="16" />

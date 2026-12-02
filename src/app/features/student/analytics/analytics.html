@@ -1,0 +1,184 @@
+<ng-container *transloco="let t; prefix: 'student.analytics'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle') }}</p>
+  </header>
+
+  <aside class="insight">
+    <span class="icon-tile icon-tile--solid tone-primary insight__icon">
+      <app-icon name="sparkle-solid" [filled]="true" [size]="16" />
+    </span>
+    <p class="insight__text">
+      <strong class="insight__title">{{ t('insight.title') }}</strong>
+      {{ t('insight.text', { points: accuracyKpi() }) }}
+    </p>
+  </aside>
+
+  <!-- KPIs -->
+  <section class="kpis" [attr.aria-label]="t('kpisLabel')">
+    @for (kpi of data().kpis; track kpi.key) {
+      @let text = kpiText(kpi, t);
+      <app-kpi-card
+        [label]="t('kpis.' + kpi.key)"
+        [value]="text.value"
+        [delta]="text.delta"
+        [trend]="kpi.trend"
+        [long]="kpi.key === 'studyTime'"
+      />
+    }
+  </section>
+
+  <!-- Accuracy over time + mastery by book -->
+  <div class="row row--progress">
+    <section class="card panel" aria-labelledby="progress-title">
+      <header class="card__header panel__head">
+        <div>
+          <h2 class="card__title" id="progress-title">{{ t('progress.title') }}</h2>
+          <p class="card__subtitle panel__text">{{ t('progress.subtitle') }}</p>
+        </div>
+        <app-segmented
+          class="range"
+          size="sm"
+          role="group"
+          [attr.aria-label]="t('progress.range')"
+          [items]="rangeItems(t)"
+          [value]="range()"
+          (valueChange)="setRange($event)"
+        />
+      </header>
+      <app-line-chart
+        [data]="accuracyPoints()"
+        [min]="50"
+        [max]="100"
+        [ticks]="[50, 75, 100]"
+        [goal]="data().accuracyGoal"
+        [goalLabel]="t('progress.goal', { value: data().accuracyGoal })"
+        [ariaLabel]="t('progress.subtitle')"
+      />
+    </section>
+
+    <section class="card panel mastery" aria-labelledby="mastery-title">
+      <h2 class="card__title" id="mastery-title">{{ t('mastery.title') }}</h2>
+      <p class="card__subtitle panel__text">{{ t('mastery.subtitle') }}</p>
+      <ul class="mastery__list">
+        @for (row of mastery(); track row.bookId) {
+          <li>
+            <p class="meter">
+              <bdi>{{ row.subject }}</bdi>
+              <span dir="ltr">{{ row.mastery }}%</span>
+            </p>
+            <app-progress-bar [value]="row.mastery" [label]="row.subject" />
+          </li>
+        }
+      </ul>
+      @let gain = improvement();
+      <p class="gain">
+        <app-icon class="gain__icon flip-rtl" name="trending-up" [size]="16" />
+        <span>
+          {{
+            t('mastery.improvement', {
+              chapter: gain.chapter,
+              points: gain.points,
+              weeks: gain.weeks,
+            })
+          }}
+        </span>
+      </p>
+    </section>
+  </div>
+
+  <!-- Study minutes + weak points -->
+  <div class="row row--study">
+    <section class="card panel" aria-labelledby="study-title">
+      <header class="card__header">
+        <div>
+          <h2 class="card__title" id="study-title">{{ t('study.title') }}</h2>
+          <p class="card__subtitle panel__text">{{ t('study.subtitle') }}</p>
+        </div>
+        <div class="total">
+          <p class="total__value">{{ t('duration', week().total) }}</p>
+          <p class="card__subtitle">{{ t('study.total') }}</p>
+        </div>
+      </header>
+      <app-bar-chart
+        class="study__chart"
+        [data]="weekBars()"
+        [goal]="dailyGoal()"
+        [goalLabel]="t('study.goal', { minutes: dailyGoal() })"
+        [ariaLabel]="t('study.subtitle')"
+      />
+      <dl class="facts">
+        <div class="fact">
+          <dt>{{ t('study.best') }}</dt>
+          <dd>{{ t('study.bestValue', { day: week().bestDay, minutes: week().best.minutes }) }}</dd>
+        </div>
+        <div class="fact">
+          <dt>{{ t('study.goalMet') }}</dt>
+          <dd>{{ t('study.goalMetValue', { met: week().goalMet, days: week().days }) }}</dd>
+        </div>
+        <div class="fact">
+          <dt>{{ t('study.avgSession') }}</dt>
+          <dd>{{ t('study.minutes', { value: week().averageSession }) }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card panel weak" aria-labelledby="weak-title">
+      <header class="card__header weak__head">
+        <h2 class="card__title" id="weak-title">{{ t('weak.title') }}</h2>
+        <a class="card__link" [routerLink]="[home, 'weak-chapters']">{{ t('weak.viewAll') }}</a>
+      </header>
+      <ul class="weak__list">
+        @for (item of weakPoints(); track item.chapterId) {
+          <li>
+            <div class="weak__row">
+              <div>
+                <p class="weak__name">
+                  <bdi>{{ item.chapter.title }}</bdi>
+                </p>
+                <p class="weak__meta">
+                  {{ t('weak.chapter', { subject: item.book.subject, n: item.chapter.number }) }}
+                </p>
+              </div>
+              <span class="weak__score" dir="ltr">{{ item.accuracy }}%</span>
+            </div>
+            <app-progress-bar tone="warning" [value]="item.accuracy" [label]="item.chapter.title" />
+          </li>
+        }
+      </ul>
+      <a
+        appButton
+        variant="warning"
+        [block]="true"
+        class="weak__cta"
+        [routerLink]="[home, 'weak-chapters']"
+      >
+        {{ t('weak.open') }}
+      </a>
+    </section>
+  </div>
+
+  <!-- Focus areas -->
+  <section class="focus" aria-labelledby="focus-title">
+    <h2 class="section-title" id="focus-title">{{ t('focus.title') }}</h2>
+    <ul class="focus__grid">
+      @for (item of focus(); track item.chapterId) {
+        <li class="card focus__card">
+          <span class="focus__badge">
+            <app-icon name="target" [size]="12" />
+            {{ t('focus.badge') }}
+          </span>
+          <h3 class="focus__name">
+            <bdi>{{ item.chapter.title }}</bdi>
+          </h3>
+          <p class="focus__text">
+            {{ t('focus.accuracy', { value: item.accuracy }) }}
+            {{ t('focus.tips.' + item.chapterId) }}
+          </p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <app-study-plan />
+</ng-container>

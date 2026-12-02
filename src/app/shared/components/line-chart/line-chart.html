@@ -1,0 +1,69 @@
+<div class="axis" aria-hidden="true">
+  @for (tick of ticks(); track tick) {
+    <span class="axis__tick" [style.bottom.%]="y(tick)" dir="ltr">{{ tick }}{{ suffix() }}</span>
+  }
+</div>
+
+<div class="plot" aria-hidden="true">
+  @for (tick of ticks(); track tick) {
+    <span class="grid" [style.bottom.%]="y(tick)"></span>
+  }
+  @if (goal(); as goal) {
+    <span class="goal" [style.bottom.%]="y(goal)">
+      @if (goalLabel()) {
+        <span class="goal__start">{{ goalLabel() }}</span>
+      }
+    </span>
+  }
+
+  <div class="points">
+    <svg class="flip-rtl" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs>
+        <linearGradient [attr.id]="gradientId" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" class="stop stop--top" />
+          <stop offset="100%" class="stop" />
+        </linearGradient>
+      </defs>
+      <path class="area" [attr.d]="area()" [attr.fill]="'url(#' + gradientId + ')'" />
+      <path class="line" [attr.d]="line()" />
+    </svg>
+    @for (point of points(); track $index; let last = $last) {
+      <span
+        class="dot"
+        [class.is-last]="last"
+        [style.inset-inline-start.%]="point.x"
+        [style.bottom.%]="point.y"
+      ></span>
+    }
+  </div>
+
+  @if (last(); as last) {
+    <span class="latest" [style.bottom.%]="last.y">
+      @if (goal() && goalLabel()) {
+        <span class="latest__goal">{{ goalLabel() }}</span>
+      }
+      <span class="latest__pill" dir="ltr">{{ last.value }}{{ suffix() }}</span>
+    </span>
+  }
+</div>
+
+<span></span>
+<div class="dates" aria-hidden="true">
+  @for (point of points(); track $index; let count = $count) {
+    @let fromEnd = count - 1 - $index;
+    <span
+      class="dates__label"
+      [class.is-odd]="fromEnd % 2 === 1"
+      [class.is-off4]="fromEnd % 4 !== 0"
+      [style.inset-inline-start.%]="point.x"
+    >
+      <span>{{ point.label }}</span>
+    </span>
+  }
+</div>
+
+<ul class="visually-hidden">
+  @for (point of data(); track $index) {
+    <li>{{ point.label }}: {{ point.value }}{{ suffix() }}</li>
+  }
+</ul>

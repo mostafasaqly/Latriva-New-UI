@@ -35,8 +35,8 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 | 10 | Daily Review – Flashcards | Daily Review · Flashcards | `/student/daily-review` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 11 | Daily Review – Session Results | Daily Review · Session complete | `/student/daily-review/complete` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 12 | Weak Chapters | Weak Chapters | `/student/weak-chapters` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 13 | Analytics | Analytics | `/student/analytics` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 14 | Subscription | Subscription | `/student/subscription` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 13 | Analytics | Analytics | `/student/analytics` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 14 | Subscription | Subscription | `/student/subscription` | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## 3. Teacher (3)
 
@@ -122,6 +122,13 @@ Recorded here so later pages reuse them instead of rebuilding.
 | `StatCard` `layout="inline"` (icon beside label + value) | weak chapters, analytics, admin KPIs |
 | Tones `info` (blue) and `violet` | book tags, stat icons |
 | `QuizService.focusChapter()` (quiz on one chapter) | “Practice this chapter” |
+| `LineChart` (`shared/components/line-chart`: y ticks, dashed goal, soft area, latest-value pill, dates thinned on long/narrow charts, follows RTL, values listed for screen readers) | analytics, parent / admin charts later |
+| `Sparkline` + `utils/smooth-path.ts` (tiny smoothed trend line, follows RTL) | analytics KPIs, admin KPIs later |
+| `AnalyticsService` + `mock/analytics.mock.ts` (KPIs, weekly accuracy, mastery by book, plan; week minutes from `StudentService`) | analytics |
+| Icon `trending-up`; token `--gradient-insight` | analytics |
+| `SubscriptionService` + `mock/subscription.mock.ts` (plans, limits, usage states near/full, yearly −20%, plan change kept in localStorage) | subscription, sidebar plan card, admin subscriptions later |
+| Sidebar plan card names the current plan (“Basic plan” · “See plans”) | every student page |
+| Icons `arrow-up`, `star`; token `--shadow-plan` | subscription |
 | Global form classes `.label` `.input` `.checkbox` `.field-error` `.link` (`styles/_forms.scss`) | every form |
 
 ## Notes / differences kept on purpose
@@ -168,3 +175,10 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Weak Chapters — actions:** “Practice This Chapter” sets up a 5-question quiz on that chapter and opens the last setup step (review + Start Quiz); “Ask AI” opens the AI chat.
 - **Weak Chapters — library aligned with Stitch:** chapter names/numbers now match this screen (Math ch. 3 “Quadratic Equations”, ch. 6 “Trigonometry”, Chemistry ch. 2 “Chemical Bonds”); the “Weak” flags in quiz setup are the three high-priority chapters.
 - **Weak Chapters — badge contrast:** “High priority” uses dark amber text on amber-500 (Stitch: white, about 2:1). Arabic “Ask AI” is “اسأل المساعد” to fit the button. The odd last card spans both columns, as in Stitch.
+- **Analytics — data:** the study-week bars, best day and “goal met” come from the dashboard data (same week, goal 60 min); weak points and focus areas come from `WeakChaptersService` (focus tips are per chapter in the translations). Dates and weekdays are relative to today, so the plan starts tomorrow (Stitch: Thursday).
+- **Analytics — charts:** the learning-progress chart is a real chart (6 / 12 weeks toggle). Stitch puts “Goal 80%” and the 82% pill together at the end; we keep that, and on narrow charts the goal label moves to the start of its line. The study chart reuses `app-bar-chart` (one highlighted bar, today); Stitch also tints Tuesday and its last two bars do not render.
+- **Analytics — plan:** the empty circles tick a session off (crossed out, “Start …” moves to the next open day); “Start Thursday’s session” opens Daily Review, a chapter quiz (last setup step) or the AI chat. Stitch’s “Ask AI about mitosis phases” becomes “Ask AI about Cell Division” (chapter name, translatable). Four days then three on desktop, two columns on tablet, one on phones.
+- **Subscription — prices are not editable here:** Stitch shows “PRICE (EDITABLE)” inputs and “Click a price to edit it” — a design placeholder note. A student cannot set prices, so prices are plain text from `SubscriptionService` (the admin plan pages will edit them). The subtitle and footer note were reworded to match.
+- **Subscription — behaviour:** Monthly / Yearly switches every card (yearly: 20% off per month and “Billed $X a year”). Upgrade / switch buttons ask for confirmation, then the plan, limits, usage bars, “Your plan” badge and the sidebar card update and a confirmation line appears (mock, kept in localStorage). On the top plan the current-plan card says so instead of offering an upgrade. The current-plan card always says “Billed monthly” until billing is real.
+- **Subscription — sidebar card:** Stitch draws it as “Basic plan / See plans” on this screen (other screens: “Free plan / Upgrade to Pro”, a plan that does not exist). It now follows the real plan on every page.
+- **Subscription — layout:** the comparison table fits phones (no inner scroll): narrower cells and wrapped feature names. Plan cards are three across from tablet width.

@@ -175,6 +175,13 @@
     rgb(219 234 254 / 60%) 100%
   );
   --color-brand-section-glow: rgb(28 40 133 / 40%);
+  // Analytics "Insight of the week" callout (indigo → purple → blue wash).
+  --gradient-insight: linear-gradient(
+    90deg,
+    rgb(238 242 255 / 90%) 0%,
+    rgb(250 245 255 / 50%) 50%,
+    rgb(239 246 255 / 50%) 100%
+  );
   --gradient-auth-panel: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 50%, var(--indigo-800) 100%);
   --gradient-auth-glow-1: radial-gradient(circle, rgb(99 102 241 / 45%) 0%, rgb(79 70 229 / 0%) 70%);
   --gradient-auth-glow-2: radial-gradient(circle, rgb(129 140 248 / 35%) 0%, rgb(67 56 202 / 0%) 75%);
@@ -255,6 +262,7 @@
   --shadow-elevated: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%);
   --shadow-brand: 0 4px 6px -1px rgb(99 102 241 / 20%), 0 2px 4px -2px rgb(99 102 241 / 20%);
   --shadow-brand-lg: 0 10px 25px -5px rgb(79 70 229 / 45%);
+  --shadow-plan: 0 10px 25px -5px rgb(79 70 229 / 8%), 0 8px 10px -6px rgb(79 70 229 / 4%); // recommended plan
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   --ring-focus: 0 0 0 3px rgb(99 102 241 / 20%);
 

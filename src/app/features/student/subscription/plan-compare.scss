@@ -1,0 +1,103 @@
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+  padding: 24px;
+
+  @container page (width < 520px) {
+    padding: 20px 12px;
+  }
+}
+
+.compare__title {
+  @include mx.type(lg, bold);
+  margin-bottom: 24px;
+  color: var(--color-text);
+}
+
+.table {
+  @include mx.type(xs);
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  th,
+  td {
+    padding: 14px 16px;
+    text-align: center;
+
+    @container page (width < 520px) {
+      padding: 12px 4px;
+    }
+  }
+
+  thead th {
+    width: 20%;
+    padding-block: 12px;
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+
+    &:first-child {
+      width: 40%;
+
+      @container page (width < 520px) {
+        width: 36%;
+      }
+    }
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  tbody th {
+    font-weight: var(--weight-medium);
+    text-align: start;
+    color: var(--color-text-strong);
+
+    &.is-limit {
+      font-weight: var(--weight-semibold);
+      color: var(--color-text);
+    }
+  }
+
+  td {
+    font-weight: var(--weight-medium);
+    color: var(--color-text-body);
+  }
+
+  .is-featured {
+    background: var(--color-primary-wash);
+  }
+
+  thead .is-featured {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    color: var(--color-primary);
+  }
+
+  tbody tr:last-child .is-featured {
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+  }
+}
+
+.tick {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-success-soft-border);
+  color: var(--color-success-strong);
+  vertical-align: middle;
+}
+
+.dash {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-subtle);
+}
+
+.compare__note {
+  @include mx.type(xs);
+  margin-top: 20px;
+  color: var(--color-text-subtle);
+}

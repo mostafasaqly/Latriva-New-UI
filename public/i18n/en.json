@@ -46,11 +46,16 @@
     "searchPlaceholder": "Search chapters, quizzes, books",
     "notifications": "Notifications",
     "signOut": "Sign out",
-    "freePlan": "Free plan",
-    "upgradeText": "Unlock unlimited quizzes and personalized reviews.",
-    "upgradeCta": "Upgrade to Pro",
+    "upgradeText": "Unlock larger quizzes and personalized reviews.",
+    "upgradeCta": "See plans",
     "unread": "{{ count }} unread",
-    "accountMenu": "Account menu"
+    "accountMenu": "Account menu",
+    "plan": "{{ plan }} plan",
+    "plans": {
+      "basic": "Basic",
+      "plus": "Plus",
+      "premium": "Premium"
+    }
   },
   "placeholder": {
     "text": "This page is not built yet. Its design is in the Stitch project."

@@ -1,0 +1,64 @@
+<ng-container *transloco="let t; prefix: 'student.analytics.plan'">
+  <header class="head">
+    <div>
+      <h2 class="card__title" id="plan-title">{{ t('title') }}</h2>
+      <p class="card__subtitle head__text">
+        {{
+          t('summary.' + plural(sessions().length), {
+            count: sessions().length,
+            duration: t('duration', total()),
+          })
+        }}
+      </p>
+    </div>
+    @if (next(); as next) {
+      <button appButton size="sm" type="button" class="head__cta" (click)="start(next)">
+        {{ t('start', { day: next.day }) }}
+        <app-icon class="flip-rtl" name="arrow-right" [size]="14" />
+      </button>
+    }
+  </header>
+
+  <ol class="days" aria-labelledby="plan-title">
+    @for (s of sessions(); track s.id) {
+      @let isDone = done().has(s.id);
+      <li class="day" [class.is-done]="isDone">
+        <div class="day__top">
+          <span class="day__name">{{ s.day }}</span>
+          <button
+            type="button"
+            class="day__check"
+            [attr.aria-pressed]="isDone"
+            [attr.aria-label]="t('markDone', { day: s.day })"
+            (click)="toggle(s.id)"
+          >
+            @if (isDone) {
+              <app-icon name="check" [size]="10" [strokeWidth]="3.5" />
+            }
+          </button>
+        </div>
+        <div class="day__body">
+          <span class="icon-tile day__icon" [class]="'tone-' + look[s.kind].tone">
+            <app-icon [name]="look[s.kind].icon" [size]="14" />
+          </span>
+          <h3 class="day__title">
+            {{ t('titles.' + s.title, { chapter: s.ref?.chapter?.title }) }}
+          </h3>
+          <p class="day__meta">
+            {{ t('kinds.' + s.kind) }} ·
+            @if (s.count) {
+              {{
+                t((s.kind === 'review' ? 'cards.' : 'questions.') + plural(s.count), {
+                  count: s.count,
+                })
+              }}
+            } @else if (s.ref) {
+              {{ t('chapterRef', { subject: s.ref.book.subject, n: s.ref.chapter.number }) }}
+            }
+            · {{ t('minutes', { value: s.minutes }) }}
+          </p>
+        </div>
+      </li>
+    }
+  </ol>
+</ng-container>

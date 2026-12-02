@@ -12,6 +12,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { filter } from 'rxjs';
 import { AuthService } from '@core/auth/auth.service';
 import { Role, ROLE_HOME } from '@core/auth/role';
+import { SubscriptionService } from '@core/data/subscription.service';
 import { NotificationsService } from '@core/data/notifications.service';
 import { NavBadges } from '@core/navigation/nav-badges';
 import { NAV_BY_ROLE } from '@core/navigation/nav.config';
@@ -54,6 +55,8 @@ export class AppShell {
 
   protected readonly badges = inject(NavBadges);
   protected readonly unread = inject(NotificationsService).unread;
+  /** Plan named on the sidebar card (students only). */
+  protected readonly plan = inject(SubscriptionService).current;
 
   /** Below `md` the sidebar becomes an off-canvas drawer. */
   protected readonly isCompact = injectIsDown('md');

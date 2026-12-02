@@ -1,0 +1,118 @@
+<ng-container *transloco="let t; prefix: 'student.subscription'">
+  @let plan = current();
+  @let planName = t('plans.' + plan.id + '.name');
+
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle') }}</p>
+  </header>
+
+  @if (changed(); as changed) {
+    <p class="notice" role="status">
+      <app-icon name="check-circle" [size]="16" />
+      {{ t('changed', { plan: t('plans.' + changed.id + '.name') }) }}
+    </p>
+  }
+
+  <!-- Current plan + usage -->
+  <div class="overview">
+    <section class="card now" aria-labelledby="now-title">
+      <span class="badge">{{ t('active') }}</span>
+      <p class="now__label" id="now-title">{{ t('current') }}</p>
+      <h2 class="now__name">{{ planName }}</h2>
+      <p class="now__price">
+        {{ t('priceLine', { amount: '$' + currentPrice() }) }}
+      </p>
+      <p class="now__renew">
+        <app-icon name="calendar" [size]="16" />
+        {{ t('renews', { date: renewsOn().full }) }}
+      </p>
+      @if (next(); as next) {
+        <button appButton [block]="true" type="button" class="now__cta" (click)="ask(next)">
+          <app-icon name="arrow-up" [size]="16" />
+          {{ t('upgradeTo', { plan: t('plans.' + next.id + '.name') }) }}
+        </button>
+      } @else {
+        <p class="now__top">{{ t('topPlan') }}</p>
+      }
+    </section>
+
+    <section class="card usage" aria-labelledby="usage-title">
+      <header class="usage__head">
+        <h2 class="card__title usage__title" id="usage-title">{{ t('usage.title') }}</h2>
+        <p class="card__subtitle">{{ t('usage.resets', { date: renewsOn().short }) }}</p>
+      </header>
+      <ul class="meters">
+        @for (m of usage(); track m.key) {
+          <li class="meter" [class]="'is-' + m.state">
+            <p class="meter__row">
+              <span class="meter__name">{{ t('usage.' + m.key) }}</span>
+              <span class="meter__value">
+                @if (m.limit === null) {
+                  {{ t('usage.unlimited', { used: m.used }) }}
+                } @else {
+                  {{ t('usage.used', { used: m.used, limit: m.limit }) }}
+                }
+              </span>
+            </p>
+            <app-progress-bar
+              [tone]="m.state === 'ok' ? 'primary' : 'warning'"
+              [value]="m.percent"
+              [label]="t('usage.' + m.key)"
+            />
+            @if (m.state !== 'ok') {
+              <p class="meter__warn">
+                <app-icon name="alert" [size]="12" [strokeWidth]="2.5" />
+                {{ t(m.state === 'full' ? 'usage.full' : 'usage.near') }}
+              </p>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <!-- Plans -->
+  <section class="plans" aria-labelledby="plans-title">
+    <header class="plans__head">
+      <div>
+        <h2 class="plans__title" id="plans-title">{{ t('choose') }}</h2>
+        <p class="plans__text">{{ t('chooseText') }}</p>
+      </div>
+      <app-segmented
+        size="sm"
+        role="group"
+        [attr.aria-label]="t('billing.label')"
+        [items]="billingItems(t)"
+        [value]="billing()"
+        (valueChange)="setBilling($event)"
+      />
+    </header>
+    <div class="plans__grid">
+      @for (p of subscription.plans; track p.id) {
+        <app-plan-card
+          [plan]="p"
+          [billing]="billing()"
+          [rank]="subscription.rank(p.id)"
+          (choose)="ask(p)"
+        />
+      }
+    </div>
+  </section>
+
+  <app-plan-compare />
+
+  @let target = pending();
+  <app-confirm-dialog
+    [(open)]="dialogOpen"
+    [heading]="target ? t('dialog.title', { plan: t('plans.' + target.id + '.name') }) : ''"
+    [text]="
+      target
+        ? t(billing() === 'yearly' ? 'dialog.textYearly' : 'dialog.text', { price: pendingPrice() })
+        : ''
+    "
+    [confirmLabel]="t('dialog.confirm')"
+    [cancelLabel]="t('dialog.cancel')"
+    (confirm)="confirm()"
+  />
+</ng-container>

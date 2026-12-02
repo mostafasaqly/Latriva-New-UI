@@ -46,11 +46,16 @@
     "searchPlaceholder": "ابحث في الفصول والاختبارات والكتب",
     "notifications": "الإشعارات",
     "signOut": "تسجيل الخروج",
-    "freePlan": "الخطة المجانية",
-    "upgradeText": "احصل على اختبارات غير محدودة ومراجعات مخصصة لك.",
-    "upgradeCta": "الترقية إلى Pro",
+    "upgradeText": "احصل على اختبارات أكبر ومراجعات مخصصة لك.",
+    "upgradeCta": "عرض الخطط",
     "unread": "{{ count }} غير مقروءة",
-    "accountMenu": "قائمة الحساب"
+    "accountMenu": "قائمة الحساب",
+    "plan": "خطة {{ plan }}",
+    "plans": {
+      "basic": "الأساسية",
+      "plus": "بلس",
+      "premium": "بريميوم"
+    }
   },
   "placeholder": {
     "text": "هذه الصفحة لم تُبنَ بعد. تصميمها موجود في مشروع Stitch."

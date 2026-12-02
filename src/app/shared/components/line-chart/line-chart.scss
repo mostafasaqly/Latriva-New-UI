@@ -1,0 +1,179 @@
+@use 'mixins' as mx;
+
+// Room at the end of the plot for the latest-value pill.
+:host {
+  --chart-end: 120px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: var(--chart-height, 208px) auto;
+  column-gap: 12px;
+  container-type: inline-size;
+}
+
+.axis {
+  position: relative;
+  min-width: 32px;
+}
+
+.axis__tick {
+  @include mx.type(2xs, medium);
+  position: absolute;
+  inset-inline-end: 0;
+  font-size: 11px;
+  color: var(--color-text-subtle);
+  transform: translateY(50%);
+}
+
+.plot {
+  position: relative;
+}
+
+.grid,
+.goal {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--color-surface-sunken);
+}
+
+.goal {
+  border-top: 1.5px dashed var(--color-warning);
+}
+
+.goal__start,
+.latest__goal {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  color: var(--color-warning-strong);
+}
+
+// Narrow charts: the goal label moves to the start of its line.
+.goal__start {
+  position: absolute;
+  bottom: 2px;
+  inset-inline-start: 0;
+  display: none;
+}
+
+.points {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0 var(--chart-end);
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stop {
+  stop-color: var(--color-primary);
+  stop-opacity: 0;
+}
+
+.stop--top {
+  stop-opacity: 0.12;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+// Zero-width anchors keep the dots centred on their point in both directions.
+.dot {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  width: 0;
+  transform: translateY(50%);
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border: 2.5px solid var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-surface);
+  }
+
+  &.is-last::before {
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--color-surface);
+    background: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary-soft-border);
+  }
+}
+
+.latest {
+  position: absolute;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translateY(50%);
+}
+
+.latest__pill {
+  @include mx.type(xs, bold);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-xs);
+}
+
+.dates {
+  position: relative;
+  height: 16px;
+  margin-top: 16px;
+  margin-inline-end: var(--chart-end);
+}
+
+.dates__label {
+  @include mx.type(xs, medium);
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  width: 0;
+  white-space: nowrap;
+  color: var(--color-text-subtle);
+}
+
+:host(.is-long) .dates__label.is-odd {
+  display: none;
+}
+
+@container (width < 520px) {
+  .dates__label.is-odd,
+  :host(.is-long) .dates__label.is-off4 {
+    display: none;
+  }
+
+  .plot,
+  .dates {
+    --chart-end: 44px;
+  }
+
+  .latest__goal {
+    display: none;
+  }
+
+  .goal__start {
+    display: block;
+  }
+
+  .dates__label {
+    font-size: 11px;
+  }
+}

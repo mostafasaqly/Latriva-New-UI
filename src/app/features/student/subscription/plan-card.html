@@ -1,0 +1,69 @@
+<ng-container *transloco="let t; prefix: 'student.subscription'">
+  @let p = plan();
+  @if (p.recommended) {
+    <span class="ribbon">
+      <app-icon name="star" [filled]="true" [size]="10" />
+      {{ t('recommended') }}
+    </span>
+  }
+
+  <div class="head">
+    <h3 class="name">{{ t('plans.' + p.id + '.name') }}</h3>
+    @if (rank() === 0) {
+      <span class="mine">{{ t('yourPlan') }}</span>
+    }
+  </div>
+  <p class="tagline">{{ t('plans.' + p.id + '.tagline') }}</p>
+
+  <p class="price">
+    <span class="price__value" dir="ltr">
+      <span class="price__currency">$</span>
+      <span class="price__amount">{{ price().perMonth }}</span>
+    </span>
+    <span class="price__unit">{{ t('perMonth') }}</span>
+  </p>
+  <p class="saving">
+    @if (billing() === 'yearly') {
+      {{ t('billedYearly', { amount: '$' + price().perYear }) }}
+    } @else {
+      {{ t('saveYearly') }}
+    }
+  </p>
+
+  <ul class="list">
+    @for (key of p.highlights; track key) {
+      <li class="item">
+        <span class="tick" aria-hidden="true"
+          ><app-icon name="check" [size]="10" [strokeWidth]="3.5"
+        /></span>
+        {{ t('plans.' + p.id + '.highlights.' + key) }}
+      </li>
+    }
+  </ul>
+
+  @let planName = t('plans.' + p.id + '.name');
+  @if (rank() === 0) {
+    <button
+      appButton
+      size="sm"
+      [block]="true"
+      type="button"
+      class="action action--current"
+      disabled
+    >
+      {{ t('currentPlan') }}
+    </button>
+  } @else {
+    <button
+      appButton
+      size="sm"
+      [block]="true"
+      type="button"
+      class="action"
+      [variant]="p.recommended && rank() > 0 ? 'primary' : 'outline'"
+      (click)="choose.emit()"
+    >
+      {{ t(rank() > 0 ? 'upgradeTo' : 'switchTo', { plan: planName }) }}
+    </button>
+  }
+</ng-container>

@@ -1,0 +1,156 @@
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+  padding: 24px;
+  container-type: inline-size;
+
+  @container page (width < 520px) {
+    padding: 20px 16px;
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 24px;
+}
+
+.head__text {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+}
+
+.head__cta {
+  @include mx.type(xs, semibold);
+  gap: 6px;
+}
+
+// Stitch: four days on the first row, three on the second.
+.days {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+
+  @container (width < 860px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container (width < 440px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 144px;
+  padding: 16px;
+  border: 1px solid var(--color-border-translucent);
+  border-radius: var(--radius-md);
+  grid-column: span 3;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+
+  &:nth-child(n + 5) {
+    grid-column: span 4;
+  }
+
+  &:hover {
+    border-color: var(--color-primary-soft-border);
+  }
+
+  @container (width < 860px) {
+    &,
+    &:nth-child(n + 5) {
+      grid-column: auto;
+    }
+
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (width < 440px) {
+    min-height: 0;
+  }
+}
+
+.day__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.day__name {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.day__check {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-inverse);
+  cursor: pointer;
+
+  // Bigger hit area than the drawn circle.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+  }
+
+  &:hover {
+    border-color: var(--color-success);
+  }
+
+  .is-done & {
+    border-color: var(--color-success-strong);
+    background: var(--color-success-strong);
+  }
+}
+
+.day__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.day__icon {
+  @include mx.icon-tile(24px, var(--radius-sm));
+  margin-bottom: 6px;
+}
+
+.day__title {
+  @include mx.type(xs, bold);
+  color: var(--color-text);
+
+  .is-done & {
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+  }
+}
+
+.day__meta {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--color-text-subtle);
+}

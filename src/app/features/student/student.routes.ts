@@ -10,6 +10,8 @@ export default roleRoutes(
     dashboard: () => import('./dashboard/dashboard').then((m) => m.Dashboard),
     quiz: () => import('./quiz-setup/quiz-setup').then((m) => m.QuizSetup),
     'weak-chapters': () => import('./weak-chapters/weak-chapters').then((m) => m.WeakChapters),
+    analytics: () => import('./analytics/analytics').then((m) => m.Analytics),
+    subscription: () => import('./subscription/subscription').then((m) => m.Subscription),
     'last-night-review': () =>
       import('./last-night-review/last-night-review').then((m) => m.LastNightReview),
   },

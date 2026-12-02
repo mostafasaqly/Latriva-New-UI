@@ -1,0 +1,266 @@
+@use 'breakpoints' as bp;
+
+// Design tokens: the single source of truth for every visual value.
+//
+// Layer 1 (palette): raw colors. Never used by components directly.
+// Layer 2 (semantic): what a value is FOR. Components use only this layer.
+//
+// Values match the Latriva Stitch project (brand indigo #4f46e5, slate neutrals).
+// Adding a color: add it to the palette, then expose a semantic token for its purpose.
+
+:root {
+  /* ================= Layer 1: palette ================= */
+  --white: #fff;
+
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  --indigo-50: #eef2ff;
+  --indigo-100: #e0e7ff;
+  --indigo-200: #c7d2fe;
+  --indigo-300: #a5b4fc;
+  --indigo-400: #818cf8;
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
+  --indigo-800: #3730a3;
+  --indigo-950: #1e1b4b;
+
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-600: #2563eb;
+
+  --emerald-50: #ecfdf5;
+  --emerald-100: #d1fae5;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-700: #047857;
+  --emerald-950: #022c22;
+
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-200: #fde68a;
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --amber-800: #92400e;
+  --amber-950: #451a03;
+
+  --yellow-300: #fde047;
+
+  --teal-50: #f0fdfa;
+  --teal-500: #14b8a6;
+  --teal-600: #0d9488;
+
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+
+  /* ================= Layer 2: semantic ================= */
+
+  /* ---------- Text ---------- */
+  --color-text: var(--slate-900);
+  --color-text-strong: var(--slate-800);
+  --color-text-body: var(--slate-700);
+  --color-text-secondary: var(--slate-600);
+  --color-text-muted: var(--slate-500);
+  --color-text-subtle: var(--slate-400);
+  --color-text-inverse: var(--white);
+  --color-text-inverse-muted: var(--indigo-100);
+
+  /* ---------- Surfaces ---------- */
+  --color-page: var(--slate-50); // app background behind cards
+  --color-surface: var(--white); // cards, header, inputs
+  --color-surface-muted: var(--slate-50); // hover rows, subtle fills
+  --color-surface-sunken: var(--slate-100); // tracks, segmented controls
+  --color-surface-glass: rgb(255 255 255 / 80%);
+  --color-surface-header: rgb(255 255 255 / 95%);
+
+  /* ---------- Borders ---------- */
+  --color-border: var(--slate-200);
+  --color-border-subtle: var(--slate-100);
+  --color-border-strong: var(--slate-300);
+  --color-border-translucent: rgb(226 232 240 / 80%);
+
+  /* ---------- Brand ---------- */
+  --color-primary: var(--indigo-600);
+  --color-primary-hover: var(--indigo-700);
+  --color-primary-accent: var(--indigo-500);
+  --color-primary-soft: var(--indigo-50);
+  --color-primary-soft-border: var(--indigo-100);
+  --color-primary-wash: rgb(238 242 255 / 70%);
+  --color-primary-deep: var(--indigo-950);
+
+  /* ---------- Status ---------- */
+  --color-success: var(--emerald-500);
+  --color-success-strong: var(--emerald-600);
+  --color-success-text: var(--emerald-700);
+  --color-success-ink: var(--emerald-950);
+  --color-success-soft: var(--emerald-50);
+  --color-success-soft-border: var(--emerald-100);
+
+  --color-warning: var(--amber-500);
+  --color-warning-strong: var(--amber-600);
+  --color-warning-text: var(--amber-700);
+  --color-warning-soft: var(--amber-50);
+  --color-warning-soft-border: var(--amber-100);
+  --color-highlight: var(--amber-400);
+  --color-highlight-soft: var(--amber-100);
+  --color-highlight-border: var(--amber-200);
+  --color-highlight-text: var(--amber-800);
+  --color-highlight-ink: var(--amber-950);
+
+  --color-danger: var(--red-500);
+  --color-danger-strong: var(--red-600);
+  --color-danger-text: var(--red-700);
+  --color-danger-soft: var(--red-50);
+  --color-danger-soft-border: var(--red-100);
+
+  --color-info: var(--blue-600);
+  --color-info-soft: var(--blue-50);
+  --color-info-soft-border: var(--blue-100);
+
+  --color-accent: var(--teal-500); // third data color (parents, scores)
+  --color-accent-strong: var(--teal-600);
+  --color-accent-soft: var(--teal-50);
+
+  /* ---------- Icon tints (tile bg + border) ---------- */
+  --tint-indigo-bg: var(--indigo-50);
+  --tint-indigo-border: var(--indigo-100);
+  --tint-amber-bg: var(--amber-50);
+  --tint-amber-border: var(--amber-100);
+  --tint-emerald-bg: var(--emerald-50);
+  --tint-emerald-border: var(--emerald-100);
+  --tint-blue-bg: var(--blue-50);
+  --tint-blue-border: var(--blue-100);
+  --tint-teal-bg: var(--teal-50);
+  --tint-teal-border: var(--emerald-100);
+
+  /* ---------- Roles ---------- */
+  --color-role-student: var(--indigo-600);
+  --color-role-teacher: var(--amber-500);
+  --color-role-parent: var(--teal-500);
+  --color-role-admin: var(--slate-900);
+
+  /* ---------- Gradients ---------- */
+  --gradient-brand-section: linear-gradient(180deg, #3b52d9 0%, #2d42c7 50%, #2334a6 100%);
+  --gradient-brand-card: linear-gradient(
+    180deg,
+    rgb(224 231 255 / 70%) 0%,
+    rgb(238 242 255 / 50%) 50%,
+    rgb(219 234 254 / 60%) 100%
+  );
+  --color-brand-section-glow: rgb(28 40 133 / 40%);
+  --gradient-auth-panel: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 50%, var(--indigo-800) 100%);
+  --gradient-auth-glow-1: radial-gradient(circle, rgb(99 102 241 / 45%) 0%, rgb(79 70 229 / 0%) 70%);
+  --gradient-auth-glow-2: radial-gradient(circle, rgb(129 140 248 / 35%) 0%, rgb(67 56 202 / 0%) 75%);
+
+  /* ---------- Illustrations (decorative art only) ---------- */
+  --art-sparkle: var(--amber-300);
+  --art-sticky: var(--yellow-300);
+  --art-sticky-border: var(--amber-300);
+  --art-sticky-ink: var(--amber-600);
+  --art-leaf: var(--emerald-400);
+  --art-leaf-dark: var(--emerald-500);
+  --art-pot: var(--amber-500);
+  --art-page-line: var(--indigo-200);
+  --art-dot: var(--slate-300);
+  --shadow-art-book: 0 18px 24px rgb(30 27 75 / 28%);
+
+  /* ---------- Typography ---------- */
+  // Self-hosted (@fontsource, see angular.json). Plus Jakarta has no Arabic glyphs, so the browser
+  // takes Arabic characters from Noto Sans Arabic automatically, in either language.
+  --font-sans: 'Plus Jakarta Sans Variable', 'Noto Sans Arabic Variable', system-ui, 'Segoe UI',
+    Tahoma, sans-serif;
+
+  // Type scale: size / line-height pairs. Use via the `type()` mixin.
+  --text-2xs: 10px;
+  --leading-2xs: 15px;
+  --text-xs: 12px;
+  --leading-xs: 16px;
+  --text-sm: 14px;
+  --leading-sm: 20px;
+  --text-base: 16px;
+  --leading-base: 24px;
+  --text-lg: 18px;
+  --leading-lg: 28px;
+  --text-xl: 20px;
+  --leading-xl: 28px;
+  --text-2xl: 24px;
+  --leading-2xl: 32px;
+  --text-3xl: 30px;
+  --leading-3xl: 36px;
+  --text-4xl: 36px;
+  --leading-4xl: 40px;
+  --text-6xl: 60px;
+  --leading-6xl: 60px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-input: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-xs: 0 1px 1px rgb(0 0 0 / 5%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 5%); // also valid inside drop-shadow()
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  --shadow-card: 0 4px 20px -2px rgb(0 0 0 / 5%);
+  --shadow-elevated: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%);
+  --shadow-brand: 0 4px 6px -1px rgb(99 102 241 / 20%), 0 2px 4px -2px rgb(99 102 241 / 20%);
+  --shadow-brand-lg: 0 10px 25px -5px rgb(79 70 229 / 45%);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  --ring-focus: 0 0 0 3px rgb(99 102 241 / 20%);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 0.15s;
+  --duration-base: 0.2s;
+  --ease-standard: ease;
+
+  /* ---------- Layering ---------- */
+  --z-sticky: 50;
+  --z-drawer: 100;
+  --z-overlay: 90;
+
+  /* ---------- Layout ---------- */
+  --header-height: 81px;
+  --app-topbar-height: 80px;
+  --app-sidebar-width: 256px;
+  --container-max: 1280px;
+  --container-padding: 32px;
+  --page-gutter: 80px;
+  --section-padding-block: 112px;
+
+  @include bp.down(lg) {
+    --page-gutter: 40px;
+  }
+
+  @include bp.down(sm) {
+    --page-gutter: 20px;
+    --container-padding: 0px;
+    --section-padding-block: 72px;
+  }
+}
+

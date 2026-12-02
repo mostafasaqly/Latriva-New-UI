@@ -1,0 +1,74 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+}
+
+.features {
+  @include mx.section;
+}
+
+.container {
+  @include mx.container;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+
+  @include bp.down(sm) {
+    gap: 40px;
+  }
+}
+
+.heading {
+  --heading-gap: 14px;
+  --heading-title-offset: 2px;
+  max-width: 672px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  @include bp.down(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.down(xs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  @include mx.card;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+}
+
+.card__icon {
+  @include mx.icon-tile;
+  border: 1px solid var(--tint-border);
+  background: var(--tint-bg);
+
+  @each $tint in ('indigo', 'amber', 'emerald', 'blue') {
+    &[data-tint='#{$tint}'] {
+      --tint-bg: var(--tint-#{$tint}-bg);
+      --tint-border: var(--tint-#{$tint}-border);
+    }
+  }
+}
+
+.card__title {
+  @include mx.type(lg, bold);
+  padding-top: 16px;
+  color: var(--color-text);
+}
+
+.card__text {
+  font-size: var(--text-sm);
+  line-height: 22.75px;
+  color: var(--color-text-secondary);
+}

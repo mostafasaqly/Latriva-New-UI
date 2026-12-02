@@ -1,0 +1,54 @@
+// Shared helpers. Use with `@use 'mixins' as mx;` (and `@use 'breakpoints' as bp;`).
+
+/// Font size + line height from the type scale. Steps: 2xs xs sm base lg xl 2xl 3xl 4xl 6xl.
+/// @example scss - @include mx.type(sm, bold);
+@mixin type($step, $weight: null) {
+  font-size: var(--text-#{$step});
+  line-height: var(--leading-#{$step});
+
+  @if $weight {
+    font-weight: var(--weight-#{$weight});
+  }
+}
+
+/// Centered content column: max 1280px with an inner padding that collapses on phones.
+@mixin container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/// Full-width page section with the page gutter and the standard vertical rhythm.
+@mixin section($block: var(--section-padding-block)) {
+  padding: $block var(--page-gutter);
+  scroll-margin-top: var(--header-height);
+}
+
+/// White rounded card used across the product.
+@mixin card($radius: var(--radius-lg)) {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: $radius;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/// Square icon tile (48px by default) that centers its icon.
+@mixin icon-tile($size: 48px, $radius: var(--radius-md)) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: $size;
+  height: $size;
+  border-radius: $radius;
+}
+
+/// Link color transition used by nav and footer links.
+@mixin interactive-text($color: var(--color-text-secondary), $hover: var(--color-primary)) {
+  color: $color;
+  transition: color var(--duration-fast) ease;
+
+  &:hover {
+    color: $hover;
+  }
+}

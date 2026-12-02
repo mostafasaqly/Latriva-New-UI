@@ -1,0 +1,93 @@
+<ng-container *transloco="let t">
+  <a class="skip-link" href="#main">{{ t('shell.skipToContent') }}</a>
+
+  <aside
+    id="app-sidebar"
+    class="sidebar"
+    [class.is-open]="sidebarOpen()"
+    [attr.inert]="isCompact() && !sidebarOpen() ? '' : null"
+    [attr.aria-label]="t('shell.mainNav')"
+  >
+    <div class="sidebar__top">
+      <app-brand-logo class="sidebar__brand" />
+
+      <nav class="nav">
+        @for (item of nav; track item.path) {
+          <a
+            class="nav__link"
+            [routerLink]="[home, item.path]"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+          >
+            <app-icon [name]="item.icon" />
+            <span class="nav__label">{{ t(item.labelKey) }}</span>
+            @if (item.badge && badges.count(item.badge); as count) {
+              <span class="nav__badge">{{ count }}</span>
+            }
+          </a>
+        }
+      </nav>
+    </div>
+
+    @if (role === 'student') {
+      <div class="upgrade">
+        <p class="upgrade__plan">
+          <app-icon name="sparkle" [size]="16" />
+          {{ t('shell.freePlan') }}
+        </p>
+        <p class="upgrade__text">{{ t('shell.upgradeText') }}</p>
+        <a appButton size="sm" [block]="true" [routerLink]="[home, 'subscription']">
+          {{ t('shell.upgradeCta') }}
+        </a>
+      </div>
+    }
+  </aside>
+
+  @if (sidebarOpen()) {
+    <div class="backdrop" (click)="closeSidebar()" aria-hidden="true"></div>
+  }
+
+  <div class="main">
+    <header class="topbar">
+      <button
+        type="button"
+        class="icon-btn topbar__menu"
+        aria-controls="app-sidebar"
+        [attr.aria-expanded]="sidebarOpen()"
+        [attr.aria-label]="t('shell.openNav')"
+        (click)="toggleSidebar()"
+      >
+        <app-icon [name]="sidebarOpen() ? 'close' : 'menu'" />
+      </button>
+
+      <label class="search">
+        <span class="visually-hidden">{{ t('shell.search') }}</span>
+        <app-icon class="search__icon" name="search" [size]="16" />
+        <input class="search__input" type="search" [placeholder]="t('shell.searchPlaceholder')" />
+      </label>
+
+      <div class="topbar__actions">
+        <app-language-switch class="topbar__lang" />
+
+        <button
+          type="button"
+          class="icon-btn bell"
+          [attr.aria-label]="
+            unread() ? t('shell.notifications') + ', ' + t('shell.unread', { count: unread() }) : t('shell.notifications')
+          "
+        >
+          <app-icon name="bell" [size]="16" />
+          @if (unread()) {
+            <span class="bell__dot"></span>
+          }
+        </button>
+
+        <app-account-menu [role]="role" (signOut)="signOut()" />
+      </div>
+    </header>
+
+    <main id="main" class="content" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</ng-container>

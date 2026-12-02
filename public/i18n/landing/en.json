@@ -1,0 +1,170 @@
+{
+  "nav": {
+    "primary": "Primary",
+    "mobile": "Mobile",
+    "menu": "Menu",
+    "features": "Features",
+    "howItWorks": "How it works",
+    "pricing": "Pricing",
+    "login": "Log in",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "tag": "AI-powered learning for everyone",
+    "title": "Study Smarter",
+    "titleAccent": "with AI",
+    "subtitle": "Turn any textbook into AI quizzes, chat with your books, practice with smart flashcards, and get personalized reviews that focus on what to learn next.",
+    "getStarted": "Get Started",
+    "explore": "Explore Features",
+    "audiencesLabel": "Who Latriva is for",
+    "audiences": {
+      "students": "For students",
+      "teachers": "For teachers",
+      "parents": "For parents"
+    }
+  },
+  "mockup": {
+    "quizLabel": "AI Quiz",
+    "chapter": "Chapter 4 · Photosynthesis",
+    "question": "Which gas do plants absorb during photosynthesis?",
+    "oxygen": "Oxygen",
+    "carbonDioxide": "Carbon dioxide",
+    "nitrogen": "Nitrogen",
+    "chatPrompt": "Explain chlorophyll simply",
+    "chatAnswer": "Chlorophyll is the green pigment that captures sunlight so plants can make food.",
+    "chatSource": "Biology.pdf · p. 82",
+    "flashcard": "Flashcard",
+    "flashcardTerm": "Chlorophyll",
+    "flashcardHint": "Tap to flip",
+    "streak": "5-day streak",
+    "reviewReady": "Review ready · 12 cards"
+  },
+  "features": {
+    "badge": "Features",
+    "title": "Everything you need to learn\nbetter",
+    "subtitle": "Smart tools that work together to make studying easier and more effective.",
+    "items": {
+      "quizzes": {
+        "title": "AI Quizzes",
+        "description": "Generate quizzes from your notes or any chapter in seconds, with instant feedback and clear explanations."
+      },
+      "chat": {
+        "title": "Chat with your books",
+        "description": "Ask questions about your textbooks and get trustworthy answers with page references."
+      },
+      "flashcards": {
+        "title": "Smart Flashcards",
+        "description": "Flashcards are created automatically and scheduled with spaced repetition so key ideas stick."
+      },
+      "reviews": {
+        "title": "Personalized Reviews",
+        "description": "Weekly reviews built around your weak spots, shareable with teachers and parents."
+      },
+      "analytics": {
+        "title": "Weak Topic Analytics",
+        "description": "Visual diagnostic charts tracking your exact knowledge gaps and mastery curve over time."
+      },
+      "lastNight": {
+        "title": "Last Night Review",
+        "description": "Quick high-yield evening recap mode to lock in concepts right before exam day."
+      }
+    }
+  },
+  "audience": {
+    "title": "Built for the whole learning circle",
+    "items": {
+      "student": {
+        "title": "Students",
+        "description": "Learn at your own pace with an AI study partner by your side."
+      },
+      "teacher": {
+        "title": "Teachers",
+        "description": "Create assignments and follow class progress in one place."
+      },
+      "parent": {
+        "title": "Parents",
+        "description": "See how your child is doing and get insights to support them."
+      }
+    }
+  },
+  "how": {
+    "title": "How Latriva works",
+    "subtitle": "Three simple steps from textbook to mastery.",
+    "steps": {
+      "upload": {
+        "title": "Add your material",
+        "description": "Upload a textbook, a PDF, or your class notes."
+      },
+      "learn": {
+        "title": "Learn with AI",
+        "description": "Chat, take quizzes, and flip flashcards made from your own content."
+      },
+      "improve": {
+        "title": "Review and improve",
+        "description": "Get a personalized review plan and track your progress over time."
+      }
+    }
+  },
+  "pricing": {
+    "badge": "Pricing",
+    "title": "Simple plans for every learner",
+    "subtitle": "Pick a plan and change it whenever you need more.",
+    "billingPeriod": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "save": "Save {{ percent }}%",
+    "perMonth": "/ month",
+    "recommended": "Recommended",
+    "billedYearly": "Billed yearly · you save {{ percent }}%",
+    "saveWithYearly": "Save {{ percent }}% with yearly billing",
+    "plans": {
+      "basic": {
+        "name": "Basic",
+        "tagline": "For getting started",
+        "cta": "Get Started",
+        "features": {
+          "quizzes": "30 quizzes per month",
+          "chat": "100 AI chat messages",
+          "books": "Up to 3 books",
+          "extra": "Daily flashcard review"
+        }
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "For regular studying",
+        "cta": "Upgrade to Plus",
+        "features": {
+          "quizzes": "150 quizzes per month",
+          "chat": "500 AI chat messages",
+          "books": "Up to 10 books",
+          "extra": "Last Night Review and analytics"
+        }
+      },
+      "premium": {
+        "name": "Premium",
+        "tagline": "For the best results",
+        "cta": "Get Premium",
+        "features": {
+          "quizzes": "Unlimited quizzes",
+          "chat": "Unlimited AI chat",
+          "books": "Unlimited books",
+          "extra": "Priority support and sharing"
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to study smarter?",
+    "text": "Join Latriva and start learning with AI today.",
+    "button": "Get Started"
+  },
+  "footer": {
+    "tagline": "AI-powered learning for students, teachers and parents.",
+    "product": "Product",
+    "company": "Company",
+    "about": "About Latriva",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "rights": "© {{ year }} Latriva. All rights reserved."
+  }
+}

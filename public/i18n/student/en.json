@@ -1,0 +1,164 @@
+{
+  "dashboard": {
+    "welcome": "Welcome back, {{ name }}",
+    "streakLine": "You are on a {{ days }}-day streak. Keep it going with today’s review.",
+    "startQuiz": "Start Quiz",
+    "statsLabel": "Your progress",
+    "stats": {
+      "streak": "Study streak",
+      "days": "days",
+      "quizzes": "Quizzes completed",
+      "quizzesTrend": "{{ count }} this week",
+      "average": "Average score",
+      "averageTrend": "{{ delta }}% vs last week"
+    },
+    "quickActions": "Quick actions",
+    "actions": {
+      "chat": {
+        "title": "AI Chat",
+        "text": "Ask questions about your books"
+      },
+      "quiz": {
+        "title": "Start Quiz",
+        "text": "Test yourself on any chapter"
+      },
+      "dailyReview": {
+        "title": "Daily Review",
+        "text": "{{ count }} cards are due today"
+      },
+      "lastNight": {
+        "title": "Last Night Review",
+        "text": "Recap what you studied yesterday"
+      }
+    },
+    "weekly": {
+      "title": "Weekly progress",
+      "subtitle": "Minutes studied, last 7 days",
+      "total": "Total time",
+      "duration": "{{ h }}h {{ m }}m",
+      "goal": "Daily goal: {{ minutes }} min"
+    },
+    "weak": {
+      "title": "Weak topics",
+      "viewAll": "View all",
+      "chapter": "{{ subject }} · Chapter {{ chapter }}",
+      "practice": "Practice weak topics"
+    },
+    "activity": {
+      "title": "Recent activity",
+      "quiz": "Completed {{ subject }} quiz",
+      "chat": "Asked {{ count }} questions in {{ subject }}",
+      "flashcards": "Reviewed {{ count }} flashcards",
+      "lastNightReview": "Finished Last Night Review"
+    }
+  },
+  "chat": {
+    "newChat": "New chat",
+    "searchChats": "Search chats",
+    "history": "Chat history",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    },
+    "rename": "Rename chat",
+    "delete": "Delete chat",
+    "noChats": "No chats found.",
+    "backToDashboard": "Back to dashboard",
+    "untitled": "New chat",
+    "answeringFrom": "Answering from {{ book }}",
+    "book": "Book",
+    "generalKnowledge": "Use General Knowledge",
+    "generalKnowledgeOff": "Off: answers come only from the selected book.",
+    "generalKnowledgeOn": "On: answers can add general knowledge beyond the book.",
+    "sources": "Sources",
+    "sourceWhere": "Chapter {{ chapter }} · {{ section }} · p. {{ page }}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "helpful": "Helpful",
+    "makeQuiz": "Make a quiz",
+    "quizRight": "Correct! Nice work.",
+    "quizWrong": "Not quite. The right answer is highlighted.",
+    "message": "Message",
+    "placeholder": "Ask anything about your book...",
+    "attachPdf": "Attach PDF",
+    "send": "Send message",
+    "disclaimer": "Latriva can make mistakes. Check important facts in your book.",
+    "thinking": "Latriva is writing an answer…",
+    "emptyTitle": "Ask anything about {{ book }}",
+    "emptyText": "Answers come from your book, with the chapter and page they are based on."
+  },
+  "quizSetup": {
+    "title": "Set up your quiz",
+    "subtitle": "Four quick steps to a quiz built from your own books.",
+    "progress": "Quiz setup progress",
+    "stepDone": "(done)",
+    "stepOf": "Step {{ n }} of {{ total }}",
+    "back": "Back",
+    "next": "Next",
+    "start": "Start Quiz",
+    "steps": {
+      "books": "Books",
+      "chapters": "Chapters",
+      "difficulty": "Difficulty",
+      "questions": "Questions"
+    },
+    "chapterCount": {
+      "one": "{{ count }} chapter",
+      "other": "{{ count }} chapters"
+    },
+    "levels": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "books": {
+      "title": "Select your books",
+      "text": "Choose one or more books to be quizzed on.",
+      "required": "Pick at least one book."
+    },
+    "chapters": {
+      "title": "Select chapters",
+      "text": "Pick the chapters to include. Weak chapters are marked so you can focus on them.",
+      "required": "Pick at least one chapter.",
+      "selectAll": "Select all",
+      "selectWeak": "Select weak chapters",
+      "clear": "Clear",
+      "weak": "Weak"
+    },
+    "difficulty": {
+      "title": "Choose difficulty",
+      "text": "You can pick a different level for every quiz.",
+      "easy": "Recall key terms and basic facts.",
+      "medium": "Apply ideas and solve typical problems.",
+      "hard": "Think critically with multi-step questions."
+    },
+    "questions": {
+      "title": "Number of questions",
+      "text": "Drag the slider or use the buttons.",
+      "unit": {
+        "one": "question",
+        "other": "questions"
+      },
+      "less": "Fewer questions",
+      "more": "More questions",
+      "presets": "Quick picks",
+      "slider": "Number of questions",
+      "maxTitle": "Maximum allowed: {{ max }}",
+      "maxText": {
+        "one": "Based on {{ count }} chapter selected ({{ per }} questions each), capped at {{ cap }} per quiz on the Free plan.",
+        "other": "Based on {{ count }} chapters selected ({{ per }} questions each), capped at {{ cap }} per quiz on the Free plan."
+      }
+    },
+    "summary": {
+      "title": "Quiz summary",
+      "books": "Books",
+      "chapters": "Chapters",
+      "difficulty": "Difficulty",
+      "questions": "Questions",
+      "time": "Estimated time",
+      "minutes": "≈ {{ count }} min",
+      "none": "None yet"
+    }
+  }
+}

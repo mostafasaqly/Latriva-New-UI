@@ -1,0 +1,44 @@
+@use 'mixins' as mx;
+
+// Stitch "Log in": a little more air than Sign up (fewer fields).
+.intro {
+  margin-bottom: 28px;
+}
+
+.intro__subtitle {
+  margin-top: 8px;
+}
+
+.form {
+  gap: 20px;
+}
+
+.switch {
+  margin-top: 32px;
+}
+
+.switch__link {
+  font-weight: var(--weight-semibold);
+}
+
+/* Development-only quick sign-in (never in production builds). */
+.dev {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.dev__label {
+  @include mx.type(xs, semibold);
+  color: var(--color-text-secondary);
+}
+
+.dev__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

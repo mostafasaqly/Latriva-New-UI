@@ -1,0 +1,8 @@
+<section class="cta" aria-labelledby="cta-title" *transloco="let t; prefix: 'landing.cta'">
+  <h2 id="cta-title" class="cta__title">{{ t('title') }}</h2>
+  <p class="cta__text">{{ t('text') }}</p>
+  <a appButton variant="primary" size="lg" routerLink="/sign-up">
+    {{ t('button') }}
+    <img class="flip-rtl" src="images/landing/cta-arrow.svg" width="16" height="16" alt="" />
+  </a>
+</section>

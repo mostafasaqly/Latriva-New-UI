@@ -1,0 +1,128 @@
+<ng-container *transloco="let t; prefix: 'student.dashboard'">
+  <header class="hero">
+    <div>
+      <h1 class="hero__title">{{ t('welcome', { name: firstName() }) }}</h1>
+      <p class="hero__text">{{ t('streakLine', { days: data().streakDays }) }}</p>
+    </div>
+    <a appButton class="hero__cta" [routerLink]="[home, 'quiz']">
+      {{ t('startQuiz') }}
+      <app-icon class="flip-rtl" name="arrow-right" [size]="16" [strokeWidth]="2.5" />
+    </a>
+  </header>
+
+  <section class="stats" [attr.aria-label]="t('statsLabel')">
+    <app-stat-card
+      icon="flame"
+      [filledIcon]="true"
+      tone="warning"
+      [label]="t('stats.streak')"
+      [value]="data().streakDays"
+      [unit]="t('stats.days')"
+    >
+      <div class="streak" aria-hidden="true">
+        @for (on of streakDots(); track $index) {
+          <span class="streak__dot" [class.is-on]="on"></span>
+        }
+      </div>
+    </app-stat-card>
+    <app-stat-card
+      icon="check-circle"
+      tone="primary"
+      [label]="t('stats.quizzes')"
+      [value]="data().quizzesCompleted"
+      [trend]="t('stats.quizzesTrend', { count: signed(data().quizzesThisWeek) })"
+    />
+    <app-stat-card
+      icon="target"
+      tone="accent"
+      [label]="t('stats.average')"
+      [value]="data().averageScore + '%'"
+      [trend]="t('stats.averageTrend', { delta: signed(data().averageScoreDelta) })"
+      [trendDown]="data().averageScoreDelta < 0"
+    />
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">{{ t('quickActions') }}</h2>
+    <div class="actions">
+      @for (action of quickActions; track action.key) {
+        <app-action-card
+          [icon]="action.icon"
+          [filledIcon]="!!action.filled"
+          [tone]="action.tone"
+          [title]="t('actions.' + action.key + '.title')"
+          [text]="t('actions.' + action.key + '.text', { count: data().dueCards })"
+          [link]="[home, action.path]"
+        />
+      }
+    </div>
+  </section>
+
+  <section class="insights">
+    <article class="card weekly">
+      <header class="card__header">
+        <div>
+          <h2 class="card__title">{{ t('weekly.title') }}</h2>
+          <p class="card__subtitle">{{ t('weekly.subtitle') }}</p>
+        </div>
+        <div class="weekly__total">
+          <p class="weekly__time">{{ t('weekly.duration', weekTotal()) }}</p>
+          <p class="card__subtitle">{{ t('weekly.total') }}</p>
+        </div>
+      </header>
+      <app-bar-chart
+        [data]="weekBars()"
+        [goal]="data().dailyGoalMinutes"
+        [goalLabel]="t('weekly.goal', { minutes: data().dailyGoalMinutes })"
+        [ariaLabel]="t('weekly.subtitle')"
+      />
+    </article>
+
+    <article class="card weak">
+      <header class="card__header weak__header">
+        <h2 class="card__title">{{ t('weak.title') }}</h2>
+        <a class="card__link" [routerLink]="[home, 'weak-chapters']">{{ t('weak.viewAll') }}</a>
+      </header>
+      <ul class="weak__list">
+        @for (topic of data().weakTopics; track topic.id) {
+          <li>
+            <div class="topic__row">
+              <span>{{ topic.name }}</span>
+              <span>{{ topic.score }}%</span>
+            </div>
+            <p class="topic__meta">
+              {{ t('weak.chapter', { subject: topic.subject, chapter: topic.chapter }) }}
+            </p>
+            <app-progress-bar [value]="topic.score" tone="warning" [label]="topic.name" />
+          </li>
+        }
+      </ul>
+      <a appButton variant="soft" class="weak__cta" [block]="true" [routerLink]="[home, 'weak-chapters']">
+        {{ t('weak.practice') }}
+      </a>
+    </article>
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">{{ t('activity.title') }}</h2>
+    <ul class="card activity">
+      @for (item of data().activity; track item.id) {
+        @let look = activityLook[item.kind];
+        <li class="activity__row">
+          <span class="icon-tile" [class]="'tone-' + look.tone">
+            <app-icon [name]="look.icon" [filled]="!!look.filled" [size]="look.size" />
+          </span>
+          <div class="activity__text">
+            <p class="activity__title">
+              {{ t('activity.' + item.kind, { subject: item.subject, count: item.count }) }}
+            </p>
+            <p class="activity__time">{{ item.at | relativeTime }}</p>
+          </div>
+          @if (item.score !== undefined) {
+            <span class="chip tone-success">{{ item.score }}%</span>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+</ng-container>

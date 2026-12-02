@@ -1,0 +1,71 @@
+{
+  "titles": {
+    "landing": "Latriva — ذاكر بذكاء مع الذكاء الاصطناعي",
+    "login": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "notFound": "الصفحة غير موجودة"
+  },
+  "language": {
+    "switchLabel": "English",
+    "switchAria": "Switch language to English"
+  },
+  "brand": {
+    "homeAria": "الصفحة الرئيسية لـ Latriva"
+  },
+  "roles": {
+    "student": "طالب",
+    "teacher": "معلم",
+    "parent": "ولي أمر",
+    "admin": "مسؤول"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "chat": "المحادثة الذكية",
+    "quiz": "ابدأ اختبارًا",
+    "lastNightReview": "مراجعة ليلة الامتحان",
+    "dailyReview": "المراجعة اليومية",
+    "weakChapters": "الفصول الضعيفة",
+    "analytics": "التحليلات",
+    "subscription": "الاشتراك",
+    "settings": "الإعدادات",
+    "overview": "نظرة عامة",
+    "students": "الطلاب",
+    "children": "الأبناء",
+    "linkRequests": "طلبات الربط",
+    "users": "المستخدمون",
+    "books": "الكتب",
+    "courses": "المقررات",
+    "subscriptions": "الاشتراكات",
+    "payments": "المدفوعات"
+  },
+  "shell": {
+    "skipToContent": "انتقل إلى المحتوى",
+    "mainNav": "القائمة الرئيسية",
+    "openNav": "فتح القائمة",
+    "search": "بحث",
+    "searchPlaceholder": "ابحث في الفصول والاختبارات والكتب",
+    "notifications": "الإشعارات",
+    "signOut": "تسجيل الخروج",
+    "freePlan": "الخطة المجانية",
+    "upgradeText": "احصل على اختبارات غير محدودة ومراجعات مخصصة لك.",
+    "upgradeCta": "الترقية إلى Pro",
+    "unread": "{{ count }} غير مقروءة",
+    "accountMenu": "قائمة الحساب"
+  },
+  "placeholder": {
+    "text": "هذه الصفحة لم تُبنَ بعد. تصميمها موجود في مشروع Stitch."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "الصفحة غير موجودة",
+    "text": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+    "back": "العودة إلى الرئيسية"
+  },
+  "form": {
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "required": "هذا الحقل مطلوب.",
+    "email": "أدخل بريدًا إلكترونيًا صحيحًا.",
+    "minLength": "استخدم {{ min }} أحرف على الأقل."
+  }
+}

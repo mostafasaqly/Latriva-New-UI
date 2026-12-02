@@ -1,0 +1,70 @@
+<ng-container *transloco="let t; prefix: 'auth'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('login.title') }}</h1>
+    <p class="intro__subtitle">{{ t('login.subtitle') }}</p>
+  </header>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label class="label" for="email">{{ t('fields.email') }}</label>
+      <input
+        class="input"
+        id="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        formControlName="email"
+        [placeholder]="t('fields.emailPlaceholder')"
+        [class.is-invalid]="showError('email')"
+        [attr.aria-invalid]="showError('email')"
+        [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+      />
+      @if (showError('email')) {
+        <p class="field-error" id="email-error" *transloco="let g">
+          {{ form.controls.email.hasError('required') ? g('form.required') : g('form.email') }}
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <div class="field__top">
+        <label class="label" for="password">{{ t('fields.password') }}</label>
+        <!-- TODO: route to the reset-password flow once it is designed. -->
+        <a class="field__action" href="#" (click)="$event.preventDefault()">{{ t('login.forgot') }}</a>
+      </div>
+      <app-password-input
+        inputId="password"
+        autocomplete="current-password"
+        formControlName="password"
+        [placeholder]="t('login.passwordPlaceholder')"
+        [invalid]="showError('password')"
+        [describedBy]="showError('password') ? 'password-error' : undefined"
+      />
+      @if (showError('password')) {
+        <p class="field-error" id="password-error" *transloco="let g">{{ g('form.required') }}</p>
+      }
+    </div>
+
+    <div class="form__actions">
+      <button appButton type="submit" size="xl" [block]="true">{{ t('login.submit') }}</button>
+    </div>
+  </form>
+
+  <p class="switch">
+    {{ t('login.newHere') }}
+    <a class="switch__link" routerLink="/sign-up" queryParamsHandling="preserve">{{ t('login.createAccount') }}</a>
+  </p>
+
+  @if (devMode) {
+    <div class="dev">
+      <p class="dev__label">{{ t('login.devSignIn') }}</p>
+      <div class="dev__roles" *transloco="let g">
+        @for (role of roles; track role) {
+          <button type="button" appButton variant="outline" size="sm" (click)="signInAs(role)">
+            {{ g('roles.' + role) }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</ng-container>

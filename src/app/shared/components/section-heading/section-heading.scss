@@ -1,0 +1,52 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--heading-gap, 12px);
+  width: 100%;
+  max-width: 576px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.badge {
+  @include mx.type(xs, bold);
+  padding: 4px 14px;
+  border: 1px solid var(--color-primary-soft-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.title {
+  @include mx.type(4xl, bold);
+  padding-top: var(--heading-title-offset, 4px);
+  letter-spacing: -0.9px;
+  color: var(--color-text);
+  white-space: pre-line;
+  text-wrap: balance;
+
+  @include bp.down(sm) {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+.subtitle {
+  @include mx.type(base);
+  color: var(--color-text-secondary);
+}
+
+:host(.on-dark) {
+  .title {
+    padding-top: 0;
+    color: var(--color-text-inverse);
+  }
+
+  .subtitle {
+    color: var(--color-text-inverse-muted);
+  }
+}

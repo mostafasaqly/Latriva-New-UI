@@ -1,0 +1,37 @@
+@use 'sass:map';
+
+// Single source of truth for responsive breakpoints.
+// Desktop-first: the Figma designs are desktop, smaller screens adapt downwards.
+//
+//   down(lg)  ≤ 1100px  small laptops / landscape tablets
+//   down(md)  ≤ 900px   tablets
+//   down(sm)  ≤ 640px   large phones
+//   down(xs)  ≤ 520px   phones
+$breakpoints: (
+  xs: 520px,
+  sm: 640px,
+  md: 900px,
+  lg: 1100px,
+);
+
+@function value($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint `#{$name}`. Expected one of: #{map.keys($breakpoints)}.';
+  }
+
+  @return map.get($breakpoints, $name);
+}
+
+/// Styles for viewports at or below the breakpoint.
+@mixin down($name) {
+  @media (max-width: value($name)) {
+    @content;
+  }
+}
+
+/// Styles for viewports above the breakpoint.
+@mixin up($name) {
+  @media (min-width: value($name) + 1px) {
+    @content;
+  }
+}

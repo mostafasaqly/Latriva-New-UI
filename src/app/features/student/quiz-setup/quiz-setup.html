@@ -1,0 +1,70 @@
+<ng-container *transloco="let t; prefix: 'student.quizSetup'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle') }}</p>
+  </header>
+
+  <nav class="card stepper" [attr.aria-label]="t('progress')">
+    <app-stepper
+      [steps]="[t('steps.books'), t('steps.chapters'), t('steps.difficulty'), t('steps.questions')]"
+      [current]="step()"
+      [doneLabel]="t('stepDone')"
+      (select)="go($event)"
+    />
+  </nav>
+
+  <div class="layout">
+    <section class="card panel" aria-labelledby="quiz-step-title">
+      <header class="panel__head">
+        <p class="panel__step">{{ t('stepOf', { n: step() + 1, total: steps.length }) }}</p>
+        <h2 class="panel__title" id="quiz-step-title" tabindex="-1" #stepTitle>
+          {{ t(key() + '.title') }}
+        </h2>
+        <p class="panel__text">{{ t(key() + '.text') }}</p>
+      </header>
+
+      <div class="panel__body">
+        @switch (key()) {
+          @case ('books') {
+            <app-step-books />
+          }
+          @case ('chapters') {
+            <app-step-chapters />
+          }
+          @case ('difficulty') {
+            <app-step-difficulty />
+          }
+          @case ('questions') {
+            <app-step-questions />
+          }
+        }
+      </div>
+
+      <footer class="panel__foot">
+        <button appButton variant="outline" type="button" (click)="back()">
+          <app-icon class="flip-rtl" name="arrow-left" [size]="16" />
+          {{ t('back') }}
+        </button>
+        @if (!isLast()) {
+          <div class="panel__next">
+            @if (!canNext()) {
+              <p class="panel__hint" id="quiz-next-hint">{{ t(key() + '.required') }}</p>
+            }
+            <button
+              appButton
+              type="button"
+              [disabled]="!canNext()"
+              [attr.aria-describedby]="canNext() ? null : 'quiz-next-hint'"
+              (click)="go(step() + 1)"
+            >
+              {{ t('next') }}
+              <app-icon class="flip-rtl" name="arrow-right" [size]="16" />
+            </button>
+          </div>
+        }
+      </footer>
+    </section>
+
+    <app-quiz-summary class="card summary" (start)="start()" />
+  </div>
+</ng-container>

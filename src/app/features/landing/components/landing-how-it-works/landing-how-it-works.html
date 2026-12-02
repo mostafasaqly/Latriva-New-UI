@@ -1,0 +1,32 @@
+<section
+  id="how-it-works"
+  class="how"
+  aria-labelledby="how-title"
+  *transloco="let t; prefix: 'landing.how'"
+>
+  <span class="blob" aria-hidden="true"></span>
+
+  <div class="container">
+    <app-section-heading
+      headingId="how-title"
+      [title]="t('title')"
+      [subtitle]="t('subtitle')"
+      tone="dark"
+    />
+
+    <ol class="steps">
+      @for (step of steps; track step.key; let i = $index) {
+        <li class="step">
+          <div class="step__top">
+            <span class="step__number" aria-hidden="true">{{ i + 1 }}</span>
+            <img [src]="step.icon" width="20" height="20" alt="" />
+          </div>
+          <div class="step__body">
+            <h3 class="step__title">{{ t('steps.' + step.key + '.title') }}</h3>
+            <p class="step__text">{{ t('steps.' + step.key + '.description') }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

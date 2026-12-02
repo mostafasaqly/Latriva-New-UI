@@ -1,0 +1,206 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  // Columns follow the width the page really gets (the sidebar takes part of the screen).
+  container-type: inline-size;
+}
+
+/* ---------- greeting ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero__title {
+  @include mx.type(2xl, bold);
+  margin-bottom: 4px;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.hero__text {
+  @include mx.type(sm);
+  color: var(--color-text-muted);
+}
+
+.hero__cta {
+  padding: 10px 20px;
+  font-weight: var(--weight-semibold);
+}
+
+/* ---------- KPIs ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  @container (width < 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.streak {
+  display: flex;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.streak__dot {
+  width: 16px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+
+  &.is-on {
+    background: var(--color-warning);
+  }
+}
+
+/* ---------- sections ---------- */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  @container (width < 860px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container (width < 440px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.insights {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px;
+
+  @container (width < 860px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- weekly progress ---------- */
+.weekly {
+  padding: 24px;
+
+  .card__header {
+    margin-bottom: 24px;
+  }
+
+  @container (width < 440px) {
+    padding: 20px 16px;
+
+    app-bar-chart {
+      --bar-gap: 6px;
+    }
+  }
+}
+
+.weekly__total {
+  text-align: end;
+}
+
+.weekly__time {
+  @include mx.type(lg, bold);
+  color: var(--color-text);
+}
+
+/* ---------- weak topics ---------- */
+.weak {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.weak__header {
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.weak__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.topic__row {
+  @include mx.type(xs, bold);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+  color: var(--color-text-strong);
+}
+
+.topic__meta {
+  margin-bottom: 8px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--color-text-subtle);
+}
+
+.weak__cta {
+  @include mx.type(xs, semibold);
+  padding: 12px 16px;
+}
+
+/* ---------- recent activity ---------- */
+.activity {
+  padding: 16px;
+
+  @container (width < 640px) {
+    padding: 8px;
+  }
+}
+
+.activity__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+
+  & + & {
+    border-top: 1px solid var(--color-surface-muted);
+  }
+}
+
+.activity__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity__title {
+  @include mx.type(sm, bold);
+  line-height: 1.375;
+  color: var(--color-text-strong);
+
+  @container (width < 640px) {
+    @include mx.type(xs, bold);
+  }
+}
+
+.activity__time {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--color-text-subtle);
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}

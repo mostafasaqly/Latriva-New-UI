@@ -1,0 +1,47 @@
+<header class="header" *transloco="let t; prefix: 'landing.nav'">
+  <div class="header__inner">
+    <app-brand-logo />
+
+    <nav class="nav" [attr.aria-label]="t('primary')">
+      @for (link of links; track link.fragment) {
+        <a class="nav__link" routerLink="/" [fragment]="link.fragment">{{ t(link.key) }}</a>
+      }
+    </nav>
+
+    <div class="actions">
+      <app-language-switch class="lang--header" />
+      <a class="login login--header" routerLink="/login">{{ t('login') }}</a>
+      <a appButton variant="primary" size="md" class="cta" routerLink="/sign-up">
+        {{ t('getStarted') }}
+      </a>
+
+      <button
+        type="button"
+        class="burger"
+        [class.is-open]="menuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="t('menu')"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="toggleMenu()"
+      >
+        <span class="burger__bar"></span>
+        <span class="burger__bar"></span>
+        <span class="burger__bar"></span>
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <nav id="mobile-menu" class="menu" [attr.aria-label]="t('mobile')">
+      @for (link of links; track link.fragment) {
+        <a class="menu__link" routerLink="/" [fragment]="link.fragment" (click)="closeMenu()">
+          {{ t(link.key) }}
+        </a>
+      }
+      <a class="menu__link menu__link--login" routerLink="/login" (click)="closeMenu()">
+        {{ t('login') }}
+      </a>
+      <app-language-switch class="lang--menu" />
+    </nav>
+  }
+</header>

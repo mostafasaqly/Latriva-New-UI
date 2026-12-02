@@ -1,0 +1,42 @@
+@use 'mixins' as mx;
+
+.field .label--muted {
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+}
+
+.field--role {
+  margin-bottom: 4px; // 20px to the next field, as in Stitch
+}
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 4px;
+
+  .checkbox {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
+
+.terms__label {
+  @include mx.type(xs);
+  color: var(--color-text-muted);
+}
+
+.terms__error {
+  margin-top: -10px;
+}
+
+.divider {
+  margin-top: 20px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+// Stitch: the line sits 20px under the button and the text right under the line.
+.switch {
+  margin-top: 4px;
+}

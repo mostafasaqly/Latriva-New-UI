@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+// Global styles entry point. Partials live in src/styles/.
+@use 'tokens';
+@use 'base';
+@use 'forms';
+@use 'tones';
+@use 'surfaces';

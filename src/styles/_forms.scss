@@ -1,0 +1,70 @@
+@use 'mixins' as mx;
+
+// Global form controls. Every page uses these classes instead of styling its own inputs.
+//   <label class="label" for="x">Email</label>
+//   <input class="input" id="x" />
+//   <p class="field-error">…</p>
+
+.label {
+  @include mx.type(xs, semibold);
+  display: block;
+  color: var(--color-text-body);
+}
+
+.input {
+  @include mx.type(sm);
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &::placeholder {
+    color: var(--color-text-subtle);
+  }
+
+  &:focus {
+    border-color: transparent;
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-primary-accent);
+  }
+
+  &.is-invalid,
+  &.ng-invalid.ng-touched {
+    border-color: var(--color-danger);
+  }
+
+  &:disabled {
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+  }
+}
+
+.checkbox {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.field-error {
+  @include mx.type(xs);
+  margin-top: 6px;
+  color: var(--color-danger-strong);
+}
+
+.link {
+  font-weight: var(--weight-medium);
+  color: var(--color-primary);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

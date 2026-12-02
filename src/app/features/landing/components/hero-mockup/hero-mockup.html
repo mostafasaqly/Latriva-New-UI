@@ -1,0 +1,67 @@
+<ng-container *transloco="let t; prefix: 'landing.mockup'">
+  <div class="mockup">
+    <article class="quiz">
+      <div class="quiz__meta">
+        <span class="quiz__label">
+          <img src="images/landing/quiz-badge.svg" width="14" height="14" alt="" />
+          {{ t('quizLabel') }}
+        </span>
+        <span class="quiz__chapter">{{ t('chapter') }}</span>
+      </div>
+      <h3 class="quiz__question">{{ t('question') }}</h3>
+      <ul class="quiz__options">
+        <li class="option">{{ t('oxygen') }}</li>
+        <li class="option option--correct">
+          {{ t('carbonDioxide') }}
+          <img src="images/landing/option-check.svg" width="16" height="16" alt="" />
+        </li>
+        <li class="option">{{ t('nitrogen') }}</li>
+      </ul>
+    </article>
+
+    <div class="split">
+      <div class="chat">
+        <div class="chat__body">
+          <span class="chat__prompt">{{ t('chatPrompt') }}</span>
+          <p class="chat__answer">{{ t('chatAnswer') }}</p>
+        </div>
+        <span class="chat__source">
+          <span>📖</span>
+          {{ t('chatSource') }}
+        </span>
+      </div>
+
+      <div class="flashcard">
+        <span class="flashcard__eyebrow">{{ t('flashcard') }}</span>
+        <span class="flashcard__term">{{ t('flashcardTerm') }}</span>
+        <span class="flashcard__hint">{{ t('flashcardHint') }}</span>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="books">
+        <span class="books__cap">
+          <img src="images/landing/book-cap.svg" width="16" height="16" alt="" />
+        </span>
+        <span class="book book--indigo"></span>
+        <span class="book book--amber"></span>
+        <span class="book book--green"></span>
+      </div>
+      <div class="stats">
+        <span class="stat stat--streak">
+          <span>🔥</span>
+          {{ t('streak') }}
+        </span>
+        <span class="stat stat--review">
+          <span class="stat__ring"></span>
+          {{ t('reviewReady') }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <span class="ai-badge">
+    <span>✦</span>
+    <img src="images/landing/ai-badge-icon.svg" width="11" height="9" alt="" />
+  </span>
+</ng-container>

@@ -1,0 +1,201 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-inline: 8px;
+  container-type: inline-size;
+}
+
+/* ---------- counter + presets ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  @container (width < 480px) {
+    flex-direction: column;
+  }
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.counter__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+
+  &:not(:disabled):hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-muted);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.counter__value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+}
+
+.counter__num {
+  @include mx.type(4xl, extrabold);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.counter__unit {
+  @include mx.type(xs, medium);
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+.presets {
+  display: flex;
+  gap: 10px;
+}
+
+.preset {
+  @include mx.type(xs, semibold);
+  min-width: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-body);
+
+  &:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  &.is-active {
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary-soft) 35%, var(--color-surface));
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+    color: var(--color-primary);
+  }
+}
+
+/* ---------- slider ---------- */
+.range input {
+  --track: linear-gradient(
+    to right,
+    var(--color-primary) var(--fill),
+    var(--color-border) var(--fill)
+  );
+
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+
+  &:dir(rtl) {
+    --track: linear-gradient(
+      to left,
+      var(--color-primary) var(--fill),
+      var(--color-border) var(--fill)
+    );
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--track);
+  }
+
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--track);
+  }
+
+  &::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+  }
+}
+
+.range__ends {
+  @include mx.type(xs, medium);
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- limit note ---------- */
+.note {
+  @include mx.type(xs);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-inline: -8px;
+  padding: 16px;
+  border: 1px solid var(--color-highlight-border);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  color: var(--color-highlight-text);
+}
+
+.note__icon {
+  @include mx.type(xs, bold);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--color-warning);
+  color: var(--color-text-inverse);
+}
+
+.note__title {
+  font-weight: var(--weight-bold);
+  color: var(--color-highlight-ink);
+}
+
+.note__text {
+  line-height: 1.6;
+}

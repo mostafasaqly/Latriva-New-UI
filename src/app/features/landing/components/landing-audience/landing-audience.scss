@@ -1,0 +1,73 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+}
+
+.audience {
+  padding: 48px var(--page-gutter) 96px;
+}
+
+.container {
+  @include mx.container;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.title {
+  @include mx.type(3xl, bold);
+  text-align: center;
+  color: var(--color-text);
+
+  @include bp.down(sm) {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  @include bp.down(md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  @include mx.card;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+}
+
+.card__icon {
+  @include mx.icon-tile;
+
+  @each $role in ('student', 'teacher', 'parent') {
+    &[data-role='#{$role}'] {
+      background: var(--color-role-#{$role});
+    }
+  }
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card__title {
+  @include mx.type(base, bold);
+  color: var(--color-text);
+}
+
+.card__text {
+  font-size: var(--text-xs);
+  line-height: 19.5px;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,101 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+}
+
+.how {
+  @include mx.section;
+  position: relative;
+  overflow: clip;
+  background: var(--gradient-brand-section);
+}
+
+.blob {
+  position: absolute;
+  bottom: -96px;
+  inset-inline-start: -96px;
+  width: 384px;
+  height: 384px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-section-glow);
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.container {
+  @include mx.container;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+
+  @include bp.down(sm) {
+    gap: 40px;
+  }
+}
+
+.steps {
+  display: flex;
+  gap: 24px;
+
+  @include bp.down(md) {
+    flex-direction: column;
+  }
+}
+
+.step {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  min-height: 190px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevated);
+
+  @include bp.down(md) {
+    flex: none;
+    min-height: 0;
+    gap: 24px;
+  }
+}
+
+.step__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+}
+
+.step__number {
+  @include mx.type(sm, bold);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-warning);
+  color: var(--color-text-inverse);
+}
+
+.step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.step__title {
+  @include mx.type(base, bold);
+  color: var(--color-text);
+}
+
+.step__text {
+  font-size: var(--text-xs);
+  line-height: 19.5px;
+  color: var(--color-text-secondary);
+}

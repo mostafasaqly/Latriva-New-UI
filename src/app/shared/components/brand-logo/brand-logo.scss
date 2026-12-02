@@ -1,0 +1,64 @@
+@use 'mixins' as mx;
+
+:host {
+  display: inline-flex;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-md);
+}
+
+.brand__mark {
+  @include mx.icon-tile(36px);
+  background: var(--color-primary);
+  filter: drop-shadow(var(--shadow-sm));
+}
+
+.brand__name {
+  @include mx.type(xl, bold);
+  font-size: var(--brand-name-size, var(--text-xl));
+  letter-spacing: -0.5px;
+  color: var(--color-text);
+}
+
+/* ---------- sizes ---------- */
+:host(.brand--sm) .brand__mark {
+  width: 32px;
+  height: 32px;
+  filter: none;
+}
+
+:host(.brand--lg) {
+  .brand {
+    gap: 14px;
+  }
+
+  .brand__mark {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-lg);
+  }
+
+  .brand__name {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+  }
+}
+
+/* ---------- tones ---------- */
+:host(.brand--inverse) {
+  .brand__mark {
+    border: 1px solid rgb(255 255 255 / 20%);
+    background: rgb(255 255 255 / 15%);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-md);
+    filter: none;
+  }
+
+  .brand__name {
+    color: var(--color-text-inverse);
+  }
+}

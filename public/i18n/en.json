@@ -1,0 +1,71 @@
+{
+  "titles": {
+    "landing": "Latriva — Study Smarter with AI",
+    "login": "Log in",
+    "signUp": "Sign up",
+    "notFound": "Page not found"
+  },
+  "language": {
+    "switchLabel": "العربية",
+    "switchAria": "تغيير اللغة إلى العربية"
+  },
+  "brand": {
+    "homeAria": "Latriva home"
+  },
+  "roles": {
+    "student": "Student",
+    "teacher": "Teacher",
+    "parent": "Parent",
+    "admin": "Admin"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "chat": "AI Chat",
+    "quiz": "Start Quiz",
+    "lastNightReview": "Last Night Review",
+    "dailyReview": "Daily Review",
+    "weakChapters": "Weak Chapters",
+    "analytics": "Analytics",
+    "subscription": "Subscription",
+    "settings": "Settings",
+    "overview": "Overview",
+    "students": "Students",
+    "children": "Children",
+    "linkRequests": "Link Requests",
+    "users": "Users",
+    "books": "Books",
+    "courses": "Courses",
+    "subscriptions": "Subscriptions",
+    "payments": "Payments"
+  },
+  "shell": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "openNav": "Open navigation",
+    "search": "Search",
+    "searchPlaceholder": "Search chapters, quizzes, books",
+    "notifications": "Notifications",
+    "signOut": "Sign out",
+    "freePlan": "Free plan",
+    "upgradeText": "Unlock unlimited quizzes and personalized reviews.",
+    "upgradeCta": "Upgrade to Pro",
+    "unread": "{{ count }} unread",
+    "accountMenu": "Account menu"
+  },
+  "placeholder": {
+    "text": "This page is not built yet. Its design is in the Stitch project."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "back": "Back to home"
+  },
+  "form": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "minLength": "Use at least {{ min }} characters."
+  }
+}

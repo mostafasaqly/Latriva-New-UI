@@ -1,0 +1,210 @@
+@use 'breakpoints' as bp;
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+}
+
+.pricing {
+  @include mx.section;
+}
+
+.container {
+  @include mx.container;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+
+  @include bp.down(sm) {
+    gap: 48px;
+  }
+}
+
+/* ---------- billing toggle (projected into the section heading) ---------- */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+}
+
+.toggle__option {
+  @include mx.type(xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-secondary);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+
+  &.is-active {
+    background: var(--color-surface);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+    filter: drop-shadow(var(--shadow-sm));
+  }
+}
+
+.toggle__save {
+  @include mx.type(2xs, bold);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-success-soft-border);
+  color: var(--color-success-text);
+}
+
+/* ---------- plans ---------- */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+
+  @include bp.down(lg) {
+    gap: 24px;
+  }
+
+  @include bp.down(md) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    gap: 40px;
+  }
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border: 1px solid var(--color-border-translucent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+
+  @include bp.down(lg) {
+    padding: 24px;
+  }
+
+  @include bp.down(md) {
+    padding: 32px;
+  }
+}
+
+.plan--featured {
+  // A 2px border: drop 1px of padding so content lines up with the other cards.
+  padding: 31px;
+  border: 2px solid var(--color-primary-accent);
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-12px);
+
+  @include bp.down(lg) {
+    padding: 23px;
+  }
+
+  @include bp.down(md) {
+    padding: 31px;
+    transform: none;
+  }
+}
+
+.plan__ribbon {
+  position: absolute;
+  top: -14px;
+  inset-inline-start: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  filter: drop-shadow(var(--shadow-sm));
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--color-highlight-ink);
+}
+
+.plan__main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 32px;
+}
+
+.plan__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plan__name {
+  @include mx.type(xl, bold);
+  color: var(--color-text);
+}
+
+.plan__tagline {
+  @include mx.type(xs);
+  color: var(--color-text-muted);
+}
+
+.plan__price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.plan__amount {
+  @include mx.type(4xl, bold);
+  color: var(--color-text);
+}
+
+.plan__period {
+  @include mx.type(xs);
+  color: var(--color-text-muted);
+}
+
+.plan__save {
+  padding-top: 3px;
+
+  span {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--color-success-soft-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-success-soft);
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--color-success-strong);
+  }
+}
+
+.plan__features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+
+  li {
+    @include mx.type(xs);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-secondary);
+  }
+}
+
+.plan--featured .plan__features li {
+  color: var(--color-text-body);
+}

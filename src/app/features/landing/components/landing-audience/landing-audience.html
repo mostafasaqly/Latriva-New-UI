@@ -1,0 +1,23 @@
+<section
+  class="audience"
+  aria-labelledby="audience-title"
+  *transloco="let t; prefix: 'landing.audience'"
+>
+  <div class="container">
+    <h2 id="audience-title" class="title">{{ t('title') }}</h2>
+
+    <ul class="grid">
+      @for (item of audiences; track item.role) {
+        <li class="card">
+          <span class="card__icon" [attr.data-role]="item.role">
+            <img [src]="item.icon" width="24" height="24" alt="" />
+          </span>
+          <div class="card__body">
+            <h3 class="card__title">{{ t('items.' + item.role + '.title') }}</h3>
+            <p class="card__text">{{ t('items.' + item.role + '.description') }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<footer class="footer" *transloco="let t; prefix: 'landing'">
+  <div class="container">
+    <div class="columns">
+      <div class="brand">
+        <app-brand-logo size="sm" />
+        <p class="brand__text">{{ t('footer.tagline') }}</p>
+      </div>
+
+      <nav class="links links--product" aria-labelledby="footer-product">
+        <h2 id="footer-product" class="links__title">{{ t('footer.product') }}</h2>
+        <ul>
+          @for (link of productLinks; track link.fragment) {
+            <li>
+              <a routerLink="/" [fragment]="link.fragment">{{ t('nav.' + link.key) }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="links links--company" aria-labelledby="footer-company">
+        <h2 id="footer-company" class="links__title">{{ t('footer.company') }}</h2>
+        <ul>
+          @for (link of companyLinks; track link.key) {
+            <li>
+              @if (link.route) {
+                <a [routerLink]="link.route">{{ t('footer.' + link.key) }}</a>
+              } @else {
+                <span class="links__soon">{{ t('footer.' + link.key) }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <p class="copyright">{{ t('footer.rights', { year }) }}</p>
+  </div>
+</footer>

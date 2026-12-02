@@ -1,0 +1,28 @@
+<section
+  id="features"
+  class="features"
+  aria-labelledby="features-title"
+  *transloco="let t; prefix: 'landing.features'"
+>
+  <div class="container">
+    <app-section-heading
+      class="heading"
+      [badge]="t('badge')"
+      headingId="features-title"
+      [title]="t('title')"
+      [subtitle]="t('subtitle')"
+    />
+
+    <ul class="grid">
+      @for (feature of features; track feature.key) {
+        <li class="card">
+          <span class="card__icon" [attr.data-tint]="feature.tint">
+            <img [src]="feature.icon" width="24" height="24" alt="" />
+          </span>
+          <h3 class="card__title">{{ t('items.' + feature.key + '.title') }}</h3>
+          <p class="card__text">{{ t('items.' + feature.key + '.description') }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

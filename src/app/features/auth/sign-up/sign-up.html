@@ -1,0 +1,105 @@
+<ng-container *transloco="let t; prefix: 'auth'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('signUp.title') }}</h1>
+    <p class="intro__subtitle">{{ t('signUp.subtitle') }}</p>
+  </header>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field field--role">
+      <span class="label label--muted" id="role-label">{{ t('signUp.roleLabel') }}</span>
+      <app-choice-group formControlName="role" [choices]="roles()" [ariaLabel]="t('signUp.roleLabel')" />
+    </div>
+
+    <div class="field">
+      <label class="label" for="name">{{ t('signUp.name') }}</label>
+      <input
+        class="input"
+        id="name"
+        type="text"
+        autocomplete="name"
+        formControlName="name"
+        [placeholder]="t('signUp.namePlaceholder')"
+        [class.is-invalid]="showError('name')"
+        [attr.aria-invalid]="showError('name')"
+        [attr.aria-describedby]="showError('name') ? 'name-error' : null"
+      />
+      @if (showError('name')) {
+        <p class="field-error" id="name-error" *transloco="let g">{{ g('form.required') }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label class="label" for="email">{{ t('fields.email') }}</label>
+      <input
+        class="input"
+        id="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        formControlName="email"
+        [placeholder]="t('fields.emailPlaceholder')"
+        [class.is-invalid]="showError('email')"
+        [attr.aria-invalid]="showError('email')"
+        [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+      />
+      @if (showError('email')) {
+        <p class="field-error" id="email-error" *transloco="let g">
+          {{ form.controls.email.hasError('required') ? g('form.required') : g('form.email') }}
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <div class="field__top">
+        <label class="label" for="password">{{ t('fields.password') }}</label>
+        <span class="field__hint" id="password-hint">{{ t('signUp.passwordHint') }}</span>
+      </div>
+      <app-password-input
+        inputId="password"
+        autocomplete="new-password"
+        formControlName="password"
+        [placeholder]="t('signUp.passwordPlaceholder')"
+        [invalid]="showError('password')"
+        [describedBy]="showError('password') ? 'password-hint password-error' : 'password-hint'"
+      />
+      @if (showError('password')) {
+        <p class="field-error" id="password-error" *transloco="let g">
+          {{
+            form.controls.password.hasError('required') ? g('form.required') : g('form.minLength', { min: minLength })
+          }}
+        </p>
+      }
+    </div>
+
+    <div class="terms">
+      <input
+        class="checkbox"
+        id="terms"
+        type="checkbox"
+        formControlName="terms"
+        [attr.aria-invalid]="showError('terms')"
+        [attr.aria-describedby]="showError('terms') ? 'terms-error' : null"
+      />
+      <label class="terms__label" for="terms">
+        {{ t('signUp.termsBefore') }}
+        <a class="link" href="#" (click)="$event.preventDefault()">{{ t('signUp.terms') }}</a>
+        {{ t('signUp.termsAnd') }}
+        <a class="link" href="#" (click)="$event.preventDefault()">{{ t('signUp.privacy') }}</a>.
+      </label>
+    </div>
+    @if (showError('terms')) {
+      <p class="field-error terms__error" id="terms-error">{{ t('signUp.termsRequired') }}</p>
+    }
+
+    <div class="form__actions">
+      <button appButton type="submit" size="xl" [block]="true">{{ t('signUp.submit') }}</button>
+    </div>
+  </form>
+
+  <hr class="divider" />
+
+  <p class="switch">
+    {{ t('signUp.haveAccount') }}
+    <a class="switch__link" routerLink="/login" queryParamsHandling="preserve">{{ t('signUp.logIn') }}</a>
+  </p>
+</ng-container>

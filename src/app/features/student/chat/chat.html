@@ -1,0 +1,130 @@
+<ng-container *transloco="let t; prefix: 'student.chat'">
+  <app-chat-history
+    id="chat-history"
+    class="history"
+    [class.is-open]="historyOpen()"
+    [attr.inert]="isCompact() && !historyOpen() ? '' : null"
+    [conversations]="conversations()"
+    [activeId]="active()?.id"
+    [backLink]="home"
+    (select)="open($event)"
+    (newChat)="newChat()"
+    (rename)="rename($event)"
+    (remove)="remove($event)"
+  />
+  @if (historyOpen()) {
+    <div class="backdrop" aria-hidden="true" (click)="historyOpen.set(false)"></div>
+  }
+
+  <main class="main">
+    <header class="head">
+      <div class="head__row">
+        <button
+          type="button"
+          class="head__menu"
+          aria-controls="chat-history"
+          [attr.aria-expanded]="historyOpen()"
+          [attr.aria-label]="t('history')"
+          (click)="historyOpen.set(!historyOpen())"
+        >
+          <app-icon name="menu" />
+        </button>
+        <div class="head__titles">
+          <h1 class="head__title"><bdi>{{ active()?.title ?? t('untitled') }}</bdi></h1>
+          <p class="head__subtitle">{{ t('answeringFrom', { book: bookTitle() }) }}</p>
+        </div>
+        <app-language-switch />
+      </div>
+
+      @if (active(); as chat) {
+        <app-chat-context
+          [books]="books()"
+          [bookId]="chat.bookId"
+          [generalKnowledge]="useGeneralKnowledge()"
+          (bookChange)="setBook($event)"
+          (generalKnowledgeChange)="useGeneralKnowledge.set($event)"
+        />
+      }
+    </header>
+
+    <div class="thread" #thread>
+      <div class="thread__inner" aria-live="polite">
+        @for (message of active()?.messages ?? []; track message.id) {
+          @switch (message.kind) {
+            @case ('file') {
+              <div class="row row--user">
+                <div class="file">
+                  <span class="file__icon"><app-icon name="file" [size]="16" /></span>
+                  <div>
+                    <p class="file__name" dir="auto">{{ message.name }}</p>
+                    <p class="file__meta">PDF · {{ fileSize(message.size) }}</p>
+                  </div>
+                </div>
+              </div>
+            }
+            @case ('user') {
+              <div class="row row--user">
+                <p class="user-bubble" dir="auto">{{ message.text }}</p>
+              </div>
+            }
+            @case ('answer') {
+              <div class="row row--ai">
+                <span class="avatar" aria-hidden="true"
+                  ><app-icon name="sparkle-solid" [filled]="true" [size]="16"
+                /></span>
+                <app-answer-message
+                  class="row__body"
+                  [message]="message"
+                  [bookTitle]="bookTitle()"
+                  [quizLink]="quizLink"
+                />
+              </div>
+            }
+            @case ('quiz') {
+              <div class="row row--ai">
+                <span class="avatar" aria-hidden="true"
+                  ><app-icon name="sparkle-solid" [filled]="true" [size]="16"
+                /></span>
+                <app-quiz-message
+                  class="row__body"
+                  [message]="message"
+                  [bookTitle]="bookTitle()"
+                  [picked]="quizAnswers()[message.id]"
+                  (pick)="answerQuiz(message.id, $event)"
+                />
+              </div>
+            }
+          }
+        } @empty {
+          <div class="empty">
+            <span class="avatar avatar--lg" aria-hidden="true">
+              <app-icon name="sparkle-solid" [filled]="true" [size]="22" />
+            </span>
+            <p class="empty__title">{{ t('emptyTitle', { book: bookTitle() }) }}</p>
+            <p class="empty__text">{{ t('emptyText') }}</p>
+          </div>
+        }
+
+        @if (thinking()) {
+          <div class="row row--ai">
+            <span class="avatar" aria-hidden="true"
+              ><app-icon name="sparkle-solid" [filled]="true" [size]="16"
+            /></span>
+            <p class="thinking">
+              <span class="visually-hidden">{{ t('thinking') }}</span>
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <app-chat-composer
+      class="composer"
+      [bookTitle]="bookTitle()"
+      [busy]="thinking()"
+      (send)="send($event)"
+      (attach)="attach($event)"
+    />
+  </main>
+</ng-container>

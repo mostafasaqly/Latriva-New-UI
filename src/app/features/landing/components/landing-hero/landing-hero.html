@@ -1,0 +1,47 @@
+<section class="hero" aria-labelledby="hero-title" *transloco="let t; prefix: 'landing.hero'">
+  <span class="blob blob--amber" aria-hidden="true"></span>
+  <span class="blob blob--indigo" aria-hidden="true"></span>
+
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="tag">
+        <span class="tag__star" aria-hidden="true">✦</span>
+        <span class="tag__text">{{ t('tag') }}</span>
+      </p>
+
+      <h1 id="hero-title" class="hero__title">
+        {{ t('title') }}
+        <span class="hero__title-accent">{{ t('titleAccent') }}</span>
+      </h1>
+
+      <p class="hero__subtitle">{{ t('subtitle') }}</p>
+
+      <div class="hero__actions">
+        <a appButton variant="primary" size="lg" routerLink="/sign-up">
+          {{ t('getStarted') }}
+          <img
+            class="flip-rtl"
+            src="images/landing/arrow-right.svg"
+            width="16"
+            height="16"
+            alt=""
+          />
+        </a>
+        <a appButton variant="outline" size="lg" routerLink="/" fragment="features">
+          {{ t('explore') }}
+        </a>
+      </div>
+
+      <ul class="audiences" [attr.aria-label]="t('audiencesLabel')">
+        @for (audience of audiences; track audience) {
+          <li class="audience">
+            <span class="audience__dot" aria-hidden="true"></span>
+            {{ t('audiences.' + audience) }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <app-hero-mockup class="hero__visual" />
+  </div>
+</section>

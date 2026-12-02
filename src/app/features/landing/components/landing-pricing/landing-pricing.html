@@ -1,0 +1,92 @@
+<section
+  id="pricing"
+  class="pricing"
+  aria-labelledby="pricing-title"
+  *transloco="let t; prefix: 'landing.pricing'"
+>
+  <div class="container">
+    <app-section-heading
+      [badge]="t('badge')"
+      headingId="pricing-title"
+      [title]="t('title')"
+      [subtitle]="t('subtitle')"
+    >
+      <div class="toggle" role="group" [attr.aria-label]="t('billingPeriod')">
+        <button
+          type="button"
+          class="toggle__option"
+          [class.is-active]="billing() === 'monthly'"
+          [attr.aria-pressed]="billing() === 'monthly'"
+          (click)="setBilling('monthly')"
+        >
+          {{ t('monthly') }}
+        </button>
+        <button
+          type="button"
+          class="toggle__option"
+          [class.is-active]="billing() === 'yearly'"
+          [attr.aria-pressed]="billing() === 'yearly'"
+          (click)="setBilling('yearly')"
+        >
+          {{ t('yearly') }}
+          <span class="toggle__save">{{ t('save', { percent: discountPercent }) }}</span>
+        </button>
+      </div>
+    </app-section-heading>
+
+    <ul class="plans">
+      @for (plan of plans(); track plan.key) {
+        <li class="plan" [class.plan--featured]="plan.recommended">
+          @if (plan.recommended) {
+            <span class="plan__ribbon"
+              ><span aria-hidden="true">★</span> {{ t('recommended') }}</span
+            >
+          }
+
+          <div class="plan__main">
+            <div class="plan__head">
+              <h3 class="plan__name">{{ t('plans.' + plan.key + '.name') }}</h3>
+              <p class="plan__tagline">{{ t('plans.' + plan.key + '.tagline') }}</p>
+            </div>
+
+            <p class="plan__price">
+              <span class="plan__amount">{{
+                plan.price | currency: 'USD' : 'symbol' : plan.digits
+              }}</span>
+              <span class="plan__period">{{ t('perMonth') }}</span>
+            </p>
+
+            <p class="plan__save">
+              <span>
+                @if (billing() === 'yearly') {
+                  {{ t('billedYearly', { percent: discountPercent }) }}
+                } @else {
+                  {{ t('saveWithYearly', { percent: discountPercent }) }}
+                }
+              </span>
+            </p>
+
+            <ul class="plan__features">
+              @for (feature of plan.features; track feature) {
+                <li>
+                  <img src="images/landing/pricing-check.svg" width="16" height="16" alt="" />
+                  {{ t('plans.' + plan.key + '.features.' + feature) }}
+                </li>
+              }
+            </ul>
+          </div>
+
+          <a
+            appButton
+            size="sm"
+            [variant]="plan.recommended ? 'primary' : 'outline'"
+            [block]="true"
+            routerLink="/sign-up"
+          >
+            {{ t('plans.' + plan.key + '.cta') }}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

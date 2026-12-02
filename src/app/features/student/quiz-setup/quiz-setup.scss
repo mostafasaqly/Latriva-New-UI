@@ -1,0 +1,113 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  container-type: inline-size;
+}
+
+.intro__title {
+  @include mx.type(3xl, extrabold);
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+
+  @container (width < 640px) {
+    @include mx.type(2xl, extrabold);
+  }
+}
+
+.intro__text {
+  @include mx.type(sm);
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+.stepper {
+  padding: 20px 32px;
+
+  @container (width < 640px) {
+    padding: 16px;
+  }
+}
+
+/* ---------- step card + summary ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+
+  @container (width < 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+  padding: 28px;
+
+  @container (width < 640px) {
+    min-height: 0;
+    padding: 20px;
+  }
+}
+
+.panel__head {
+  margin-bottom: 24px;
+}
+
+.panel__step {
+  @include mx.type(xs, semibold);
+  letter-spacing: 0.025em;
+  color: var(--color-primary);
+}
+
+.panel__title {
+  @include mx.type(2xl, bold);
+  margin-top: 4px;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+
+  &:focus {
+    outline: none;
+  }
+
+  @container (width < 640px) {
+    @include mx.type(xl, bold);
+  }
+}
+
+.panel__text {
+  @include mx.type(sm);
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+.panel__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.panel__body {
+  margin-bottom: 32px;
+}
+
+.panel__next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+
+.panel__hint {
+  @include mx.type(xs);
+  color: var(--color-text-muted);
+  text-align: end;
+}

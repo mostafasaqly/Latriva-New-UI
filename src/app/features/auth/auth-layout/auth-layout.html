@@ -1,0 +1,36 @@
+<ng-container *transloco="let t; prefix: 'auth'">
+  <section class="panel" aria-hidden="true">
+    <span class="panel__glow panel__glow--1"></span>
+    <span class="panel__glow panel__glow--2"></span>
+
+    <app-brand-logo class="panel__logo" size="lg" tone="inverse" />
+
+    <div class="panel__center">
+      <app-auth-illustration />
+      <div class="panel__copy">
+        <p class="panel__title" [class.panel__title--narrow]="panel() === 'login'">{{ t('panel.' + panel() + '.title') }}</p>
+        <p class="panel__text">{{ t('panel.' + panel() + '.text') }}</p>
+      </div>
+    </div>
+
+    <ul class="panel__tags">
+      @for (tag of tags; track tag) {
+        <li class="tag">{{ t('panel.tags.' + tag) }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="form-side">
+    <header class="form-side__header">
+      <app-brand-logo size="sm" class="form-side__logo" />
+      <app-language-switch />
+    </header>
+
+    <div class="form-side__body">
+      <app-segmented class="form-side__tabs" [items]="tabs()" [attr.aria-label]="t('tabs.label')" />
+      <router-outlet />
+    </div>
+
+    <footer class="form-side__footer">{{ t('footer', { year }) }}</footer>
+  </section>
+</ng-container>

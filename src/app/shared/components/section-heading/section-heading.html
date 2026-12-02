@@ -1,0 +1,8 @@
+@if (badge(); as badge) {
+  <span class="badge">{{ badge }}</span>
+}
+<h2 class="title" [id]="headingId()">{{ title() }}</h2>
+@if (subtitle(); as subtitle) {
+  <p class="subtitle">{{ subtitle }}</p>
+}
+<ng-content />

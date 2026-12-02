@@ -1,0 +1,25 @@
+// Colour "tones" shared by data widgets (stat cards, icon tiles, badges, progress bars, charts).
+// Put `tone-<name>` on an element; children read `--tone*` instead of naming colours.
+//   --tone        solid colour (bars, dots, filled tiles)
+//   --tone-soft   pale background (soft tiles, chips)
+//   --tone-text   readable text/icon colour on --tone-soft
+//   --tone-ink    text/icon colour on --tone
+
+$tones: (
+  'primary': (var(--color-primary), var(--color-primary-soft), var(--color-primary), var(--color-text-inverse)),
+  'warning': (var(--color-warning), var(--color-warning-soft), var(--color-warning), var(--color-text-inverse)),
+  'success': (var(--color-success-strong), var(--color-success-soft), var(--color-success-strong), var(--color-text-inverse)),
+  'accent': (var(--color-accent-strong), var(--color-accent-soft), var(--color-accent-strong), var(--color-text-inverse)),
+  'deep': (var(--color-primary-deep), var(--color-primary-soft), var(--color-primary-deep), var(--color-text-inverse)),
+  'danger': (var(--color-danger), var(--color-danger-soft), var(--color-danger-strong), var(--color-text-inverse)),
+  'neutral': (var(--color-text-muted), var(--color-surface-sunken), var(--color-text-secondary), var(--color-text-inverse)),
+);
+
+@each $name, $values in $tones {
+  .tone-#{$name} {
+    --tone: #{nth($values, 1)};
+    --tone-soft: #{nth($values, 2)};
+    --tone-text: #{nth($values, 3)};
+    --tone-ink: #{nth($values, 4)};
+  }
+}

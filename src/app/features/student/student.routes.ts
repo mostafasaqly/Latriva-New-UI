@@ -9,6 +9,7 @@ export default roleRoutes(
   {
     dashboard: () => import('./dashboard/dashboard').then((m) => m.Dashboard),
     quiz: () => import('./quiz-setup/quiz-setup').then((m) => m.QuizSetup),
+    'weak-chapters': () => import('./weak-chapters/weak-chapters').then((m) => m.WeakChapters),
     'last-night-review': () =>
       import('./last-night-review/last-night-review').then((m) => m.LastNightReview),
   },
@@ -36,8 +37,7 @@ export default roleRoutes(
       {
         path: 'daily-review/complete',
         data: { titleKey: 'nav.dailyReview' },
-        loadComponent: () =>
-          import('./daily-review/review-complete').then((m) => m.ReviewComplete),
+        loadComponent: () => import('./daily-review/review-complete').then((m) => m.ReviewComplete),
       },
     ],
   },

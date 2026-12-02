@@ -83,6 +83,16 @@ export class QuizService {
     }));
   }
 
+  /** Sets up a quiz on one chapter only (e.g. "Practice this chapter"), keeping the level. */
+  focusChapter(bookId: string, chapterId: string): void {
+    this._draft.update((draft) => ({
+      ...draft,
+      bookIds: [bookId],
+      chapterIds: [chapterId],
+      questions: QUIZ_LIMITS.perChapter,
+    }));
+  }
+
   setChapters(ids: readonly string[]): void {
     this._draft.update((draft) => ({ ...draft, chapterIds: [...ids] }));
   }

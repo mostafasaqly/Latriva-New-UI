@@ -330,5 +330,50 @@
       "emptyText": "Go through today’s cards to see how you did.",
       "start": "Start today’s review"
     }
+  },
+  "weakChapters": {
+    "title": "Weak Chapters",
+    "subtitle": "The chapters where you make the most mistakes, ranked by priority.",
+    "filters": "Filters",
+    "course": "Course",
+    "allCourses": "All courses",
+    "book": "Book",
+    "allBooks": "All books",
+    "priority": "Priority",
+    "all": "All",
+    "priorities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "priorityBadge": {
+      "high": "High priority",
+      "medium": "Medium priority",
+      "low": "Low priority"
+    },
+    "stats": {
+      "weak": "Weak chapters",
+      "accuracy": "Average accuracy",
+      "missed": "Questions missed"
+    },
+    "byBook": "Mistakes by book",
+    "byBookText": "Questions missed in the chapters shown below",
+    "listTitle": "Chapters to practice",
+    "listMeta": {
+      "one": "{{ count }} chapter · lowest accuracy first",
+      "other": "{{ count }} chapters · lowest accuracy first"
+    },
+    "chapter": "Chapter {{ n }}",
+    "accuracy": "accuracy",
+    "mastery": "Mastery",
+    "missedOf": "{{ missed }} of {{ total }} missed",
+    "practiced": "Practiced {{ when }}",
+    "topics": "Most missed topics",
+    "practice": "Practice This Chapter",
+    "askAi": "Ask AI",
+    "practiceLabel": "Practice {{ title }}",
+    "askAiLabel": "Ask AI about {{ title }}",
+    "empty": "No weak chapters match these filters.",
+    "clearFilters": "Clear filters"
   }
 }

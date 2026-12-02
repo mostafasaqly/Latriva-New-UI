@@ -32,8 +32,8 @@ export const LIBRARY_MOCK: readonly LibraryBook[] = [
   ]),
   book('chemistry-10', 'Chemistry Grade 10', [
     ['Atoms and Elements'],
+    ['Chemical Bonds'],
     ['The Periodic Table'],
-    ['Chemical Bonds', true],
     ['Chemical Reactions'],
     ['Acids and Bases'],
     ['Organic Basics'],
@@ -41,10 +41,10 @@ export const LIBRARY_MOCK: readonly LibraryBook[] = [
   book('math-10', 'Math Grade 10', [
     ['Algebra Review'],
     ['Linear Equations'],
-    ['Quadratics', true],
+    ['Quadratic Equations', true],
     ['Functions'],
     ['Geometry'],
-    ['Probability'],
+    ['Trigonometry', true],
   ]),
 ];
 

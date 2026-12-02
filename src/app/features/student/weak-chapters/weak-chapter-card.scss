@@ -1,0 +1,195 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transition: box-shadow var(--duration-base) var(--ease-standard);
+  container-type: inline-size;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.book,
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: var(--leading-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.book {
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--tone) 20%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--tone-soft);
+  color: color-mix(in srgb, var(--tone-text) 80%, var(--color-text));
+}
+
+.priority {
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+
+  // Stitch draws white text on amber-500; dark ink keeps it readable.
+  &--high {
+    background: var(--color-warning);
+    color: var(--color-highlight-ink);
+  }
+
+  &--medium {
+    background: var(--color-highlight-soft);
+    font-weight: var(--weight-medium);
+    color: var(--color-highlight-text);
+  }
+
+  &--low {
+    background: var(--color-info-soft);
+    font-weight: var(--weight-medium);
+    color: var(--color-info-text);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.head__title {
+  min-width: 0;
+}
+
+.head__chapter {
+  @include mx.type(xs, semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.head__name {
+  @include mx.type(base, bold);
+  margin-top: 2px;
+  color: var(--color-text);
+}
+
+.score {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: end;
+}
+
+.score__value {
+  @include mx.type(2xl, extrabold);
+  line-height: 1;
+  color: var(--color-text);
+
+  .is-low & {
+    color: var(--color-warning-strong);
+  }
+}
+
+.score__label {
+  margin-top: 2px;
+  font-size: var(--text-2xs);
+  line-height: var(--leading-2xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-subtle);
+}
+
+.mastery {
+  margin-top: 16px;
+  --progress-height: 6px;
+}
+
+.mastery__row {
+  @include mx.type(xs, semibold);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--color-text-secondary);
+}
+
+.mastery__value {
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+}
+
+.meta {
+  @include mx.type(xs);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 16px;
+  color: var(--color-text-muted);
+}
+
+.topics {
+  margin-top: 16px;
+}
+
+.topics__title {
+  margin-bottom: 8px;
+  font-size: var(--text-2xs);
+  line-height: var(--leading-2xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.topics__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topics__chip {
+  @include mx.type(xs, medium);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-warning-soft);
+  color: var(--color-highlight-text);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+
+  // A wide card (last odd one) keeps "Ask AI" compact, as in Stitch.
+  @container (width > 720px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  @container (width < 340px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.actions__ask-icon {
+  color: var(--color-text-subtle);
+}

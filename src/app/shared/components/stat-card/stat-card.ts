@@ -5,7 +5,7 @@ import { Tone } from '../../utils/tone';
 
 /**
  * KPI card: tinted icon + label, a big value, then an optional trend line or projected extra
- * (e.g. streak dots).
+ * (e.g. streak dots). `layout="inline"`: icon on the side, label above a smaller value.
  *   <app-stat-card icon="target" tone="accent" label="Average score" value="82%" trend="+4%" />
  */
 @Component({
@@ -77,9 +77,45 @@ import { Tone } from '../../utils/tone';
         color: var(--color-danger-strong);
       }
     }
+
+    /* Inline: [icon] label / value, in one row. */
+    :host(.stat--inline) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 16px;
+      row-gap: 2px;
+      padding: 16px;
+
+      .head {
+        display: contents;
+      }
+
+      .icon-tile {
+        grid-row: span 2;
+        width: 44px;
+        height: 44px;
+      }
+
+      .label {
+        align-self: end;
+        font-weight: var(--weight-medium);
+        color: var(--color-text-muted);
+      }
+
+      .value {
+        align-self: start;
+        grid-column: 2;
+        padding-top: 0;
+        font-size: var(--text-2xl);
+        line-height: var(--leading-2xl);
+        font-weight: var(--weight-bold);
+        letter-spacing: normal;
+      }
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'card' },
+  host: { class: 'card', '[class.stat--inline]': "layout() === 'inline'" },
 })
 export class StatCard {
   readonly icon = input.required<IconName>();
@@ -90,4 +126,5 @@ export class StatCard {
   readonly unit = input<string>();
   readonly trend = input<string>();
   readonly trendDown = input(false);
+  readonly layout = input<'stacked' | 'inline'>('stacked');
 }

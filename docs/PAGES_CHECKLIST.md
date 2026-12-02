@@ -34,7 +34,7 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 | 9 | Last Night Review | Last Night Review | `/student/last-night-review` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 10 | Daily Review – Flashcards | Daily Review · Flashcards | `/student/daily-review` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 11 | Daily Review – Session Results | Daily Review · Session complete | `/student/daily-review/complete` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 12 | Weak Chapters | Weak Chapters | `/student/weak-chapters` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 12 | Weak Chapters | Weak Chapters | `/student/weak-chapters` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 13 | Analytics | Analytics | `/student/analytics` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 14 | Subscription | Subscription | `/student/subscription` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
@@ -118,6 +118,10 @@ Recorded here so later pages reuse them instead of rebuilding.
 | `header[appFocusTopbar]` (top bar of full-screen pages: logo + projected title, extras slot, language, Exit; `round` for pill Exit) | take quiz, daily review, session complete |
 | `FlashcardsService` + `mock/flashcards.mock.ts` (due cards, run with flip/rate, sessionStorage, streak +1 once finished, review forgotten) | daily review, session complete, dashboard later |
 | Daily Review pieces: `FlashcardCard` (3D flip), `StreakPill`, `ReviewAmbient` (background shapes), `CelebrationStar` | daily review screens |
+| `WeakChaptersService` + `mock/weak-chapters.mock.ts` (stats joined with library, priority bands, lowest accuracy first) | weak chapters, dashboard / analytics later |
+| `StatCard` `layout="inline"` (icon beside label + value) | weak chapters, analytics, admin KPIs |
+| Tones `info` (blue) and `violet` | book tags, stat icons |
+| `QuizService.focusChapter()` (quiz on one chapter) | “Practice this chapter” |
 | Global form classes `.label` `.input` `.checkbox` `.field-error` `.link` (`styles/_forms.scss`) | every form |
 
 ## Notes / differences kept on purpose
@@ -159,3 +163,8 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Daily Review — rating colours:** Stitch’s muted red/green (#df8585 / #7bb5a2) give white text only 2.3–2.7:1; we use the Stitch hover shades / a slightly darker green (#d67676 / #5f9e89) to reach 3:1 for the large labels. Emoji 🔥 is drawn with our flame icon.
 - **Session complete — data:** counts come from the run just finished; Mastery = knew ÷ cards. The streak goes up by one once a session is finished today (12 → 13, as across the two Stitch screens); the 7 circles tick the last seven streak days. “Review N forgotten cards” starts a run with only those cards (hidden when none were forgotten). With no finished run the page shows an empty state with “Start today’s review”.
 - **Daily Review — cards** are mock (12 due cards in English, card 4 is the Stitch one) until the API exists; the sidebar badge (12) still comes from the dashboard data.
+- **Weak Chapters — data:** priority comes from accuracy (< 60% high, < 70% medium, else low), which gives exactly the Stitch badges; the list is sorted by accuracy. The stats and “Mistakes by book” follow the filters. Bars are scaled to the book with the most misses (Stitch’s bars use an unstated scale). “Practiced …” uses the browser’s relative-time wording (“yesterday”, “5 days ago”, Arabic too).
+- **Weak Chapters — filters:** Stitch’s “Course” and “Book” lists are placeholders (“Grade 10 Biology”, “Textbook A”); we list the subjects as courses and the books of the chosen course. With no match the list shows a message and “Clear filters”.
+- **Weak Chapters — actions:** “Practice This Chapter” sets up a 5-question quiz on that chapter and opens the last setup step (review + Start Quiz); “Ask AI” opens the AI chat.
+- **Weak Chapters — library aligned with Stitch:** chapter names/numbers now match this screen (Math ch. 3 “Quadratic Equations”, ch. 6 “Trigonometry”, Chemistry ch. 2 “Chemical Bonds”); the “Weak” flags in quiz setup are the three high-priority chapters.
+- **Weak Chapters — badge contrast:** “High priority” uses dark amber text on amber-500 (Stitch: white, about 2:1). Arabic “Ask AI” is “اسأل المساعد” to fit the button. The odd last card spans both columns, as in Stitch.

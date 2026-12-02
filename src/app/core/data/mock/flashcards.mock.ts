@@ -22,7 +22,7 @@ export const DUE_CARDS_MOCK: readonly Flashcard[] = [
     'Where does most of cellular respiration happen?',
     'In the mitochondria',
   ),
-  card('fc-5', 'chemistry-10-3', 'What bond forms when atoms share electrons?', 'A covalent bond'),
+  card('fc-5', 'chemistry-10-2', 'What bond forms when atoms share electrons?', 'A covalent bond'),
   card('fc-6', 'physics-10-2', 'What does Newton’s second law say?', 'F = m × a'),
   card('fc-7', 'math-10-3', 'What is the discriminant of ax² + bx + c?', 'b² − 4ac'),
   card('fc-8', 'biology-10-5', 'Which gas does aerobic respiration need?', 'Oxygen (O₂)'),

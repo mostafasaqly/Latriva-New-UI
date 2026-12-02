@@ -37,6 +37,10 @@
   --blue-50: #eff6ff;
   --blue-100: #dbeafe;
   --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+
+  --violet-50: #faf5ff;
+  --violet-500: #a855f7;
 
   --emerald-50: #ecfdf5;
   --emerald-100: #d1fae5;
@@ -135,6 +139,10 @@
   --color-info: var(--blue-600);
   --color-info-soft: var(--blue-50);
   --color-info-soft-border: var(--blue-100);
+  --color-info-text: var(--blue-700);
+
+  --color-violet: var(--violet-500);
+  --color-violet-soft: var(--violet-50);
 
   --color-accent: var(--teal-500); // third data color (parents, scores)
   --color-accent-strong: var(--teal-600);

@@ -1,0 +1,134 @@
+<ng-container *transloco="let t; prefix: 'student.weakChapters'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle') }}</p>
+  </header>
+
+  <!-- Filters -->
+  <section class="card filters" [attr.aria-label]="t('filters')">
+    <div class="filters__selects">
+      <div class="field">
+        <label class="label field__label" for="weak-course">{{ t('course') }}</label>
+        <div class="select">
+          <select
+            id="weak-course"
+            class="input select__control"
+            [value]="course()"
+            (change)="setCourse($any($event.target).value)"
+          >
+            <option value="" [selected]="!course()">{{ t('allCourses') }}</option>
+            @for (subject of courses(); track subject) {
+              <option [value]="subject" [selected]="subject === course()">{{ subject }}</option>
+            }
+          </select>
+          <app-icon class="select__icon" name="chevron-down" [size]="14" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="label field__label" for="weak-book">{{ t('book') }}</label>
+        <div class="select">
+          <select
+            id="weak-book"
+            class="input select__control"
+            [value]="book()"
+            (change)="book.set($any($event.target).value)"
+          >
+            <option value="" [selected]="!book()">{{ t('allBooks') }}</option>
+            @for (item of books(); track item.id) {
+              <option [value]="item.id" [selected]="item.id === book()">{{ item.title }}</option>
+            }
+          </select>
+          <app-icon class="select__icon" name="chevron-down" [size]="14" />
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label field__label" id="weak-priority">{{ t('priority') }}</span>
+      <app-segmented
+        size="sm"
+        role="group"
+        aria-labelledby="weak-priority"
+        [items]="priorityItems(t)"
+        [value]="priority()"
+        (valueChange)="setPriority($event)"
+      />
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="overview">
+    <div class="overview__stats">
+      <app-stat-card
+        layout="inline"
+        icon="alert"
+        tone="warning"
+        [label]="t('stats.weak')"
+        [value]="visible().length"
+      />
+      <app-stat-card
+        layout="inline"
+        icon="target"
+        tone="primary"
+        [label]="t('stats.accuracy')"
+        [value]="averageAccuracy() + '%'"
+      />
+      <app-stat-card
+        layout="inline"
+        icon="help-circle"
+        tone="violet"
+        [label]="t('stats.missed')"
+        [value]="missed()"
+      />
+    </div>
+
+    <section class="card books" aria-labelledby="weak-by-book">
+      <h2 class="books__title" id="weak-by-book">{{ t('byBook') }}</h2>
+      <p class="books__text">{{ t('byBookText') }}</p>
+      <ul class="books__list">
+        @for (row of byBook(); track row.id) {
+          <li class="bar">
+            <span class="bar__name">
+              <bdi>{{ row.title }}</bdi>
+            </span>
+            <span class="bar__track" aria-hidden="true">
+              <span class="bar__fill" [style.inline-size.%]="row.percent"></span>
+            </span>
+            <span class="bar__value">{{ row.missed }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  </section>
+
+  <!-- Chapters -->
+  <section class="list" aria-labelledby="weak-list">
+    <div class="list__head">
+      <h2 class="list__title" id="weak-list">{{ t('listTitle') }}</h2>
+      <p class="list__meta" aria-live="polite">
+        {{ t('listMeta.' + plural(visible().length), { count: visible().length }) }}
+      </p>
+    </div>
+
+    @if (visible().length) {
+      <div class="grid">
+        @for (item of visible(); track item.chapterId; let last = $last; let odd = $odd) {
+          <app-weak-chapter-card
+            [class.is-wide]="last && !odd"
+            [item]="item"
+            [askLink]="chatLink"
+            (practice)="practice(item)"
+          />
+        }
+      </div>
+    } @else {
+      <div class="card empty">
+        <p>{{ t('empty') }}</p>
+        @if (filtered()) {
+          <button type="button" class="empty__clear" (click)="clearFilters()">
+            {{ t('clearFilters') }}
+          </button>
+        }
+      </div>
+    }
+  </section>
+</ng-container>

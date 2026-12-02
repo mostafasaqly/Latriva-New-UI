@@ -1,0 +1,78 @@
+<ng-container *transloco="let t; prefix: 'student.weakChapters'">
+  @let it = item();
+  <div class="top">
+    <span class="book" [class]="'tone-' + bookTone()">
+      <app-icon name="book" [size]="12" />
+      <bdi>{{ it.book.title }}</bdi>
+    </span>
+    <span class="priority" [class]="'priority--' + it.priority">
+      <app-icon
+        [name]="priorityIcon()"
+        [size]="11"
+        [strokeWidth]="it.priority === 'low' ? 3 : 2.5"
+      />
+      {{ t('priorityBadge.' + it.priority) }}
+    </span>
+  </div>
+
+  <div class="head">
+    <div class="head__title">
+      <p class="head__chapter">{{ t('chapter', { n: it.chapter.number }) }}</p>
+      <h3 class="head__name">
+        <bdi>{{ it.chapter.title }}</bdi>
+      </h3>
+    </div>
+    <p class="score" [class.is-low]="it.priority === 'high'">
+      <span class="score__value" dir="ltr">{{ it.accuracy }}%</span>
+      <span class="score__label">{{ t('accuracy') }}</span>
+    </p>
+  </div>
+
+  <div class="mastery">
+    <div class="mastery__row">
+      <span>{{ t('mastery') }}</span>
+      <span class="mastery__value" dir="ltr">{{ it.mastery }}%</span>
+    </div>
+    <app-progress-bar [value]="it.mastery" [label]="t('mastery')" />
+  </div>
+
+  <p class="meta">
+    <span>{{ t('missedOf', { missed: it.missed, total: it.answered }) }}</span>
+    <span>{{ t('practiced', { when: practicedAgo() }) }}</span>
+  </p>
+
+  <div class="topics">
+    <p class="topics__title">{{ t('topics') }}</p>
+    <ul class="topics__list">
+      @for (topic of it.topics; track topic) {
+        <li class="topics__chip">
+          <bdi>{{ topic }}</bdi>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="actions">
+    <button
+      appButton
+      size="sm"
+      type="button"
+      class="actions__main"
+      [attr.aria-label]="t('practiceLabel', { title: it.chapter.title })"
+      (click)="practice.emit()"
+    >
+      <app-icon name="play-solid" [filled]="true" [size]="10" />
+      {{ t('practice') }}
+    </button>
+    <a
+      appButton
+      variant="outline"
+      size="sm"
+      [routerLink]="askLink()"
+      [attr.aria-label]="t('askAiLabel', { title: it.chapter.title })"
+    >
+      <app-icon class="actions__ask-icon" name="chat" [size]="14" />
+      {{ t('askAi') }}
+    </a>
+  </div>
+</ng-container>

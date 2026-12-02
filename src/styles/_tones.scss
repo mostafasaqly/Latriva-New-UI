@@ -12,6 +12,8 @@ $tones: (
   'accent': (var(--color-accent-strong), var(--color-accent-soft), var(--color-accent-strong), var(--color-text-inverse)),
   'deep': (var(--color-primary-deep), var(--color-primary-soft), var(--color-primary-deep), var(--color-text-inverse)),
   'danger': (var(--color-danger), var(--color-danger-soft), var(--color-danger-strong), var(--color-text-inverse)),
+  'info': (var(--color-info), var(--color-info-soft), var(--color-info-text), var(--color-text-inverse)),
+  'violet': (var(--color-violet), var(--color-violet-soft), var(--color-violet), var(--color-text-inverse)),
   'neutral': (var(--color-text-muted), var(--color-surface-sunken), var(--color-text-secondary), var(--color-text-inverse)),
 );
 

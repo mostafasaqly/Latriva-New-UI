@@ -16,7 +16,7 @@ import { QuizService } from '@core/data/quiz.service';
 import { Button } from '@shared/components/button/button';
 import { ConfirmDialog } from '@shared/components/confirm-dialog/confirm-dialog';
 import { Icon } from '@shared/components/icon/icon';
-import { LanguageSwitch } from '@shared/components/language-switch/language-switch';
+import { FocusTopbar } from '@shared/components/focus-topbar/focus-topbar';
 import { ProgressBar } from '@shared/components/progress-bar/progress-bar';
 import { injectPlural } from '@shared/utils/plural';
 import { AnswerOption } from './answer-option';
@@ -35,7 +35,7 @@ const LETTERS = 'ABCDEFGH';
     Button,
     ConfirmDialog,
     Icon,
-    LanguageSwitch,
+    FocusTopbar,
     ProgressBar,
   ],
   providers: [provideTranslocoScope('student')],

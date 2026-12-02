@@ -172,7 +172,20 @@
   --gradient-auth-glow-2: radial-gradient(circle, rgb(129 140 248 / 35%) 0%, rgb(67 56 202 / 0%) 75%);
 
   /* ---------- Illustrations (decorative art only) ---------- */
+  // Daily Review flashcard and rating buttons (muted, as in Stitch, darkened to keep 3:1 with white).
+  --gradient-flashcard: linear-gradient(135deg, #4d42ec 0%, #4035db 100%);
+  --color-flashcard-edge: #3125ab;
+  --shadow-flashcard: 0 25px 60px -15px rgb(79 70 229 / 35%), 0 10px 20px -5px rgb(0 0 0 / 8%);
+  --color-rate-forgot: #d67676;
+  --color-rate-forgot-hover: #c96262;
+  --color-rate-knew: #5f9e89;
+  --color-rate-knew-hover: #56937f;
+  --color-ambient-indigo: rgb(224 231 255 / 65%);
+  --color-ambient-amber: rgb(254 243 199 / 60%);
+
   --art-sparkle: var(--amber-300);
+  --art-confetti-orange: #f97316;
+  --art-star-face: #78350f;
   --art-sticky: var(--yellow-300);
   --art-sticky-border: var(--amber-300);
   --art-sticky-ink: var(--amber-600);

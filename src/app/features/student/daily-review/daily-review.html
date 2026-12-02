@@ -1,0 +1,89 @@
+<ng-container *transloco="let t; prefix: 'student.dailyReview'">
+  <app-review-ambient />
+
+  <header appFocusTopbar [round]="true" [exitLabel]="t('exit')" (exit)="exit()">
+    <h1 class="title">{{ t('title') }}</h1>
+    <app-streak-pill
+      topbarExtra
+      [label]="t('streak.' + plural(cards.streak()), { count: cards.streak() })"
+      [days]="cards.streak()"
+    />
+  </header>
+
+  @if (session(); as session) {
+    @if (card(); as card) {
+      <main class="main">
+        <div class="progress">
+          <div class="progress__row">
+            <p class="progress__count" aria-live="polite">
+              {{ t('cardOf', { n: session.current + 1, total: total() }) }}
+            </p>
+            <p class="tally">
+              <span class="tally__item tally__item--knew">
+                <app-icon name="check" [size]="16" [strokeWidth]="3" />
+                {{ t('knew', { count: cards.knew() }) }}
+              </span>
+              <span class="tally__item tally__item--forgot">
+                <app-icon name="close" [size]="14" [strokeWidth]="3" />
+                {{ t('forgot', { count: cards.forgot() }) }}
+              </span>
+            </p>
+          </div>
+          <ol
+            class="segments"
+            role="img"
+            [attr.aria-label]="
+              t('progressLabel', { knew: cards.knew(), forgot: cards.forgot(), left: left() })
+            "
+          >
+            @for (rating of session.ratings; track $index) {
+              <li
+                class="segment"
+                [class.is-knew]="rating === 'knew'"
+                [class.is-forgot]="rating === 'forgot'"
+                [class.is-current]="$index === session.current"
+              ></li>
+            }
+          </ol>
+        </div>
+
+        <app-flashcard-card
+          [front]="card.front"
+          [back]="card.back"
+          [source]="source() ? t('source', source()!) : ''"
+          [flipped]="session.flipped"
+          [questionLabel]="t('question')"
+          [answerLabel]="t('answer')"
+          [frontFoot]="t('tapToFlip')"
+          [backFoot]="t('howDid')"
+          [flipLabel]="session.flipped ? t('showQuestion') : t('showAnswer')"
+          describedBy="review-keys"
+          (flip)="flip()"
+        />
+
+        <div class="rate">
+          <button
+            type="button"
+            class="rate__btn rate__btn--forgot"
+            [disabled]="!session.flipped"
+            (click)="rate('forgot')"
+          >
+            <app-icon name="close" [size]="20" [strokeWidth]="3" />
+            {{ t('forgotIt') }}
+          </button>
+          <button
+            type="button"
+            class="rate__btn rate__btn--knew"
+            [disabled]="!session.flipped"
+            (click)="rate('knew')"
+          >
+            <app-icon name="check" [size]="20" [strokeWidth]="3" />
+            {{ t('knewIt') }}
+          </button>
+        </div>
+        <p class="hint">{{ t('hint') }}</p>
+        <p class="visually-hidden" id="review-keys">{{ t('keys') }}</p>
+      </main>
+    }
+  }
+</ng-container>

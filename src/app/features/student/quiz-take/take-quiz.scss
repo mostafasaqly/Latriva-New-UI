@@ -9,37 +9,10 @@
   background: var(--color-page);
 }
 
-/* ---------- top bar ---------- */
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px 48px;
-
-  @include bp.down(md) {
-    padding: 16px 24px;
-  }
-
-  @include bp.down(xs) {
-    padding: 12px 16px;
-  }
-}
-
-.top__title {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-.top__logo {
-  width: 40px;
-  height: 40px;
-}
-
+/* ---------- top bar (title only; the bar is FocusTopbar) ---------- */
 .top__text {
   @include mx.type(sm, semibold);
+  min-width: 0;
   overflow: hidden;
   font-size: 15px;
   letter-spacing: -0.01em;
@@ -52,32 +25,6 @@
   margin-inline: 4px;
   font-weight: var(--weight-regular);
   color: var(--color-text-subtle);
-}
-
-.top__actions {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 12px;
-}
-
-.top .top__exit {
-  @include mx.type(sm, medium);
-  padding: 9px 16px;
-
-  @include bp.down(xs) {
-    padding: 9px 11px;
-  }
-}
-
-.top__exit-label {
-  @include bp.down(xs) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }
 
 /* ---------- question ---------- */

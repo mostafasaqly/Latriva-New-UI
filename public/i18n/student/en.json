@@ -286,5 +286,49 @@
       "recap": "Quick Recap",
       "flow": "Flowchart Summary"
     }
+  },
+  "dailyReview": {
+    "title": "Daily Review",
+    "streak": {
+      "one": "{{ count }}-day streak",
+      "other": "{{ count }}-day streak"
+    },
+    "exit": "Exit",
+    "cardOf": "Card {{ n }} of {{ total }}",
+    "knew": "{{ count }} knew",
+    "forgot": "{{ count }} forgot",
+    "progressLabel": "{{ knew }} knew, {{ forgot }} forgot, {{ left }} to go",
+    "source": "{{ subject }} · Ch. {{ n }}",
+    "question": "Question",
+    "answer": "Answer",
+    "tapToFlip": "Tap the card to see the answer",
+    "howDid": "How did you do?",
+    "showAnswer": "Show answer",
+    "showQuestion": "Show question",
+    "forgotIt": "Forgot It",
+    "knewIt": "Knew It",
+    "hint": "Flip the card to see the answer, then tell us how you did.",
+    "keys": "Keyboard: Space flips the card, 1 = Forgot it, 2 = Knew it.",
+    "complete": {
+      "title": "Session complete!",
+      "reviewed": {
+        "one": "You reviewed {{ count }} card today. Nice work!",
+        "other": "You reviewed {{ count }} cards today. Nice work!"
+      },
+      "metrics": "Review results",
+      "knew": "Knew it",
+      "forgot": "Forgot it",
+      "mastery": "Mastery",
+      "week": "Days with a review this week: {{ count }} of 7",
+      "keepGoing": "Come back tomorrow to keep your streak going.",
+      "reviewForgotten": {
+        "one": "Review {{ count }} forgotten card",
+        "other": "Review {{ count }} forgotten cards"
+      },
+      "backToDashboard": "Back to dashboard",
+      "emptyTitle": "No finished review yet",
+      "emptyText": "Go through today’s cards to see how you did.",
+      "start": "Start today’s review"
+    }
   }
 }

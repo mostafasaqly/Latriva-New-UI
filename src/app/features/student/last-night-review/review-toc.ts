@@ -78,7 +78,9 @@ export class ReviewToc {
     event.preventDefault();
     this.active.set(id);
     this.lockedUntil = Date.now() + 800;
-    const reduce = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = this.document.defaultView?.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     target.focus({ preventScroll: true });
   }

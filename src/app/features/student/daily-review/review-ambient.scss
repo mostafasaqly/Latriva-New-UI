@@ -1,0 +1,58 @@
+@use 'breakpoints' as bp;
+
+/* ---------- soft background shapes (decorative) ---------- */
+:host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+
+  &--start {
+    top: -120px;
+    left: -120px;
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, var(--color-ambient-indigo) 0%, transparent 75%);
+  }
+
+  &--end {
+    right: -100px;
+    bottom: -150px;
+    width: 540px;
+    height: 540px;
+    background: radial-gradient(circle, var(--color-ambient-amber) 0%, transparent 70%);
+  }
+}
+
+.chip {
+  position: absolute;
+  top: 38%;
+  right: 8%;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-success-soft-border) 60%, transparent);
+  transform: rotate(12deg);
+}
+
+.dot {
+  position: absolute;
+  top: 58%;
+  left: 5%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint-indigo-border) 80%, transparent);
+}
+
+.chip,
+.dot {
+  @include bp.down(md) {
+    display: none;
+  }
+}

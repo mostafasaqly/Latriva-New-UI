@@ -1,23 +1,11 @@
 <ng-container *transloco="let t; prefix: 'student.quizTake'">
-  <header class="top">
-    <div class="top__title">
-      <span class="icon-tile icon-tile--solid top__logo" aria-hidden="true">
-        <app-icon name="graduation" [size]="20" />
-      </span>
-      <p class="top__text">
-        <span class="visually-hidden">{{ t('quizOn') }}</span>
-        <bdi>{{ subjects() }}</bdi>
-        <span class="top__dot" aria-hidden="true">·</span>
-        {{ t('level.' + session().difficulty) }}
-      </p>
-    </div>
-    <div class="top__actions">
-      <app-language-switch />
-      <button appButton variant="outline" type="button" class="top__exit" (click)="exit()">
-        <app-icon name="close" [size]="14" [strokeWidth]="2.2" />
-        <span class="top__exit-label">{{ t('exit') }}</span>
-      </button>
-    </div>
+  <header appFocusTopbar [exitLabel]="t('exit')" (exit)="exit()">
+    <p class="top__text">
+      <span class="visually-hidden">{{ t('quizOn') }}</span>
+      <bdi>{{ subjects() }}</bdi>
+      <span class="top__dot" aria-hidden="true">·</span>
+      {{ t('level.' + session().difficulty) }}
+    </p>
   </header>
 
   <main class="main">

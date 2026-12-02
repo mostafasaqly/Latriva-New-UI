@@ -109,9 +109,18 @@ export class LastNightReview {
     const block = (key: SectionKey, rows: string[]) => {
       if (rows.length) lines.push('', t('sections.' + key).toUpperCase(), ...rows);
     };
-    block('concepts', sheet.concepts.map((c, i) => `${i + 1}. ${c.title}: ${c.text}`));
-    block('facts', sheet.facts.map((f) => `• ${f.text} (${t('chapterShort', { n: f.chapter })})`));
-    block('definitions', sheet.definitions.map((d) => `• ${d.term}: ${d.text}`));
+    block(
+      'concepts',
+      sheet.concepts.map((c, i) => `${i + 1}. ${c.title}: ${c.text}`),
+    );
+    block(
+      'facts',
+      sheet.facts.map((f) => `• ${f.text} (${t('chapterShort', { n: f.chapter })})`),
+    );
+    block(
+      'definitions',
+      sheet.definitions.map((d) => `• ${d.term}: ${d.text}`),
+    );
     block('recap', sheet.recap ? [sheet.recap] : []);
     block('flow', sheet.flow.length ? [sheet.flow.map((n) => n.label).join(' → ')] : []);
     return lines.join('\n');

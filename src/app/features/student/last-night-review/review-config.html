@@ -64,8 +64,9 @@
       {{ t('willCover') }}
       <strong>
         @for (chapter of review.chapters(); track chapter.id; let last = $last) {
-          <bdi>{{ t('chapterItem', { n: chapter.number, title: chapter.title }) }}</bdi
-          >{{ last ? '' : t('comma') }}
+          <bdi>{{ t('chapterItem', { n: chapter.number, title: chapter.title }) }}</bdi>{{
+            last ? '' : t('comma')
+          }}
         } @empty {
           @let count = review.book()?.chapters?.length ?? 0;
           {{ t('wholeBook.' + plural(count), { count }) }}

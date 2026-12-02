@@ -1,0 +1,81 @@
+<ng-container *transloco="let t; prefix: 'student.dailyReview'">
+  <app-review-ambient />
+
+  <header appFocusTopbar [round]="true" [exitLabel]="t('exit')" (exit)="exit()">
+    <p class="title">{{ t('title') }}</p>
+    <app-streak-pill
+      topbarExtra
+      [label]="t('streak.' + plural(cards.streak()), { count: cards.streak() })"
+      [days]="cards.streak()"
+    />
+  </header>
+
+  <main class="main">
+    @if (session()) {
+      <article class="done" aria-labelledby="complete-title">
+        <app-celebration-star class="done__art" />
+        <h1 class="done__title" id="complete-title">{{ t('complete.title') }}</h1>
+        <p class="done__text">
+          {{ t('complete.reviewed.' + plural(total()), { count: total() }) }}
+        </p>
+
+        <ul class="metrics" [attr.aria-label]="t('complete.metrics')">
+          <li class="metric tone-success">
+            <span class="metric__label">{{ t('complete.knew') }}</span>
+            <span class="metric__value">{{ cards.knew() }}</span>
+          </li>
+          <li class="metric tone-danger">
+            <span class="metric__label">{{ t('complete.forgot') }}</span>
+            <span class="metric__value">{{ cards.forgot() }}</span>
+          </li>
+          <li class="metric tone-primary">
+            <span class="metric__label">{{ t('complete.mastery') }}</span>
+            <span class="metric__value" dir="ltr">{{ mastery() }}%</span>
+          </li>
+        </ul>
+
+        <section class="streak" aria-labelledby="complete-streak">
+          <h2 class="streak__title" id="complete-streak">
+            <app-icon name="flame" [filled]="true" [size]="18" />
+            {{ t('streak.' + plural(cards.streak()), { count: cards.streak() }) }}
+          </h2>
+          <ol
+            class="streak__days"
+            role="img"
+            [attr.aria-label]="t('complete.week', { count: activeDays() })"
+          >
+            @for (on of week(); track $index) {
+              <li class="streak__day" [class.is-on]="on">
+                @if (on) {
+                  <app-icon name="check" [size]="16" [strokeWidth]="3" />
+                }
+              </li>
+            }
+          </ol>
+          <p class="streak__text">{{ t('complete.keepGoing') }}</p>
+        </section>
+
+        <div class="actions">
+          @if (cards.forgot()) {
+            <button appButton size="xl" type="button" (click)="reviewForgotten()">
+              <app-icon name="refresh" [size]="16" [strokeWidth]="2.5" />
+              {{
+                t('complete.reviewForgotten.' + plural(cards.forgot()), { count: cards.forgot() })
+              }}
+            </button>
+          }
+          <a appButton variant="outline" size="xl" [routerLink]="home">
+            <app-icon class="flip-rtl" name="arrow-left" [size]="16" />
+            {{ t('complete.backToDashboard') }}
+          </a>
+        </div>
+      </article>
+    } @else {
+      <article class="done done--empty">
+        <h1 class="done__title">{{ t('complete.emptyTitle') }}</h1>
+        <p class="done__text">{{ t('complete.emptyText') }}</p>
+        <a appButton size="xl" [routerLink]="reviewLink">{{ t('complete.start') }}</a>
+      </article>
+    }
+  </main>
+</ng-container>

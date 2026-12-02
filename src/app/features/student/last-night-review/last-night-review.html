@@ -64,7 +64,12 @@
       [attr.dir]="sheet().language === 'ar' ? 'rtl' : 'ltr'"
     >
       @if (sheet().concepts.length) {
-        <article appReviewSection [id]="ids.concepts" [heading]="t('sections.concepts')" icon="bulb">
+        <article
+          appReviewSection
+          [id]="ids.concepts"
+          [heading]="t('sections.concepts')"
+          icon="bulb"
+        >
           <ol class="grid">
             @for (concept of sheet().concepts; track $index) {
               <li class="item">

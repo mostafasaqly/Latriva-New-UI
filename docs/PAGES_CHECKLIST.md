@@ -32,8 +32,8 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 | 7 | Take Quiz | Take Quiz (Question 3 of 5) | `/student/quiz/take` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 8 | Quiz Results | Quiz Results | `/student/quiz/results` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 9 | Last Night Review | Last Night Review | `/student/last-night-review` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 10 | Daily Review – Flashcards | Daily Review · Flashcards | `/student/daily-review` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 11 | Daily Review – Session Results | Daily Review · Session complete | `/student/daily-review/complete` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 10 | Daily Review – Flashcards | Daily Review · Flashcards | `/student/daily-review` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 11 | Daily Review – Session Results | Daily Review · Session complete | `/student/daily-review/complete` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 12 | Weak Chapters | Weak Chapters | `/student/weak-chapters` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 13 | Analytics | Analytics | `/student/analytics` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | 14 | Subscription | Subscription | `/student/subscription` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -115,6 +115,9 @@ Recorded here so later pages reuse them instead of rebuilding.
 | `article[appReviewSection]` (card with tinted icon tile + title, solid brand variant) | last night review |
 | Global `.no-print` + shell print styles (sidebar / top bar hidden when printing) | Save as PDF, reports |
 | Icons `bulb` `bullets` `download` `arrow-down` `bolt` `sparkles`; tokens `--color-success-border`, `--color-highlight-border-strong` | everywhere |
+| `header[appFocusTopbar]` (top bar of full-screen pages: logo + projected title, extras slot, language, Exit; `round` for pill Exit) | take quiz, daily review, session complete |
+| `FlashcardsService` + `mock/flashcards.mock.ts` (due cards, run with flip/rate, sessionStorage, streak +1 once finished, review forgotten) | daily review, session complete, dashboard later |
+| Daily Review pieces: `FlashcardCard` (3D flip), `StreakPill`, `ReviewAmbient` (background shapes), `CelebrationStar` | daily review screens |
 | Global form classes `.label` `.input` `.checkbox` `.field-error` `.link` (`styles/_forms.scss`) | every form |
 
 ## Notes / differences kept on purpose
@@ -151,3 +154,8 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Last Night Review — fact order:** facts are grouped by chapter (Ch. 4 facts, then Ch. 5), so “Stomata…” comes before the Ch. 5 fact; Stitch lists the Ch. 5 fact fourth.
 - **Last Night Review — Copy / Save as PDF:** Copy puts a plain-text version of the sheet on the clipboard (“Copied” for 2.5 s, announced to screen readers); Save as PDF opens the print dialog with print styles that keep only the title and the sheet.
 - **Last Night Review — outline:** links scroll to the section and the section being read is highlighted. Below 900px content width the outline becomes a row of pills above the sheet (not sticky). Language segmented uses the shared control (14px text vs 12px in Stitch). The Stitch breadcrumb is replaced by the shared top bar.
+- **Daily Review — full screen** like Stitch (no sidebar): the sidebar item opens the flashcards; the summary is `/student/daily-review/complete`. The top bar is the shared FocusTopbar (also used by Take Quiz now), with the language pill and Exit in our standard style. On phones the streak pill shows only “🔥 12” (full text for screen readers).
+- **Daily Review — flow (not drawn in Stitch):** each card starts on its question (“Question” pill, “Tap the card to see the answer”); tapping flips it (3D turn, none with reduced motion). Knew It / Forgot It are disabled until the answer shows. Keys: Space/Enter flip, 1 = forgot, 2 = knew. Exit keeps progress (the run resumes next time, it survives a reload). After the last card the summary opens.
+- **Daily Review — rating colours:** Stitch’s muted red/green (#df8585 / #7bb5a2) give white text only 2.3–2.7:1; we use the Stitch hover shades / a slightly darker green (#d67676 / #5f9e89) to reach 3:1 for the large labels. Emoji 🔥 is drawn with our flame icon.
+- **Session complete — data:** counts come from the run just finished; Mastery = knew ÷ cards. The streak goes up by one once a session is finished today (12 → 13, as across the two Stitch screens); the 7 circles tick the last seven streak days. “Review N forgotten cards” starts a run with only those cards (hidden when none were forgotten). With no finished run the page shows an empty state with “Start today’s review”.
+- **Daily Review — cards** are mock (12 due cards in English, card 4 is the Stitch one) until the API exists; the sidebar badge (12) still comes from the dashboard data.

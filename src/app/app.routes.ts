@@ -27,6 +27,13 @@ export const routes: Routes = [
         data: { titleKey: 'titles.signUp', authPanel: 'signUp' },
         loadComponent: () => import('@features/auth/sign-up/sign-up').then((m) => m.SignUp),
       },
+      {
+        path: 'forgot-password',
+        canMatch: [guestGuard],
+        data: { titleKey: 'titles.forgotPassword', authPanel: 'login', authTabs: false },
+        loadComponent: () =>
+          import('@features/auth/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+      },
     ],
   },
 

@@ -30,6 +30,12 @@ export class AuthService {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
   }
 
+  /** Profile edits from Settings (name, email). TEMPORARY: local only until the API exists. */
+  updateProfile(patch: Pick<AppUser, 'name' | 'email'>): void {
+    const user = this._user();
+    if (user) this.signIn({ ...user, ...patch });
+  }
+
   signOut(): void {
     this._user.set(null);
     localStorage.removeItem(STORAGE_KEY);

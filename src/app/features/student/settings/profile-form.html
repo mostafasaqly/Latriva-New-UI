@@ -1,0 +1,64 @@
+<form
+  *transloco="let t; prefix: 'student.settings.profile'"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  novalidate
+>
+  <div class="fields">
+    <div class="field">
+      <label class="label" for="settings-name">{{ t('name') }}</label>
+      <input
+        id="settings-name"
+        class="input"
+        formControlName="name"
+        autocomplete="name"
+        [attr.aria-invalid]="showError('name')"
+        [attr.aria-describedby]="showError('name') ? 'settings-name-error' : null"
+      />
+      @if (showError('name')) {
+        <p class="field-error" id="settings-name-error" *transloco="let g">
+          {{ g('form.required') }}
+        </p>
+      }
+    </div>
+    <div class="field">
+      <label class="label" for="settings-email">{{ t('email') }}</label>
+      <input
+        id="settings-email"
+        class="input"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        dir="ltr"
+        [attr.aria-invalid]="showError('email')"
+        [attr.aria-describedby]="showError('email') ? 'settings-email-error' : null"
+      />
+      @if (showError('email')) {
+        <p class="field-error" id="settings-email-error" *transloco="let g">
+          {{ g(form.controls.email.hasError('required') ? 'form.required' : 'form.email') }}
+        </p>
+      }
+    </div>
+    <div class="field">
+      <label class="label" for="settings-grade">{{ t('grade') }}</label>
+      <div class="select-field">
+        <select id="settings-grade" class="input" formControlName="grade">
+          @for (grade of grades; track grade) {
+            <option [ngValue]="grade">{{ t('gradeValue', { n: grade }) }}</option>
+          }
+        </select>
+        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button appButton size="sm" type="submit" [disabled]="form.pristine">{{ t('save') }}</button>
+    @if (saved()) {
+      <p class="status" role="status">
+        <app-icon name="check-circle" [size]="16" />
+        {{ t('saved') }}
+      </p>
+    }
+  </div>
+</form>

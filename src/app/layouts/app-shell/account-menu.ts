@@ -1,13 +1,23 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
-import { Role } from '@core/auth/role';
+import { ROLE_HOME, Role } from '@core/auth/role';
 import { Icon } from '@shared/components/icon/icon';
 
-/** Topbar profile (avatar + name, as in Stitch) that opens a small menu with the account and Sign out. */
+/** Topbar profile (avatar + name, as in Stitch) that opens a small menu: the account, Settings and Sign out. */
 @Component({
   selector: 'app-account-menu',
-  imports: [TranslocoDirective, Icon],
+  imports: [TranslocoDirective, RouterLink, Icon],
   template: `
     <ng-container *transloco="let t">
       <button
@@ -29,7 +39,16 @@ import { Icon } from '@shared/components/icon/icon';
             <span class="who__name">{{ user()?.name }}</span>
             <span class="who__meta">{{ user()?.email }} · {{ t('roles.' + role()) }}</span>
           </div>
-          <button type="button" class="item" role="menuitem" (click)="signOut.emit()">
+          <a
+            class="item"
+            role="menuitem"
+            [routerLink]="[home(), 'settings']"
+            (click)="open.set(false)"
+          >
+            <app-icon name="settings" [size]="16" />
+            {{ t('nav.settings') }}
+          </a>
+          <button type="button" class="item item--danger" role="menuitem" (click)="signOut.emit()">
             <app-icon class="flip-rtl" name="logout" [size]="16" />
             {{ t('shell.signOut') }}
           </button>
@@ -148,8 +167,10 @@ export class AccountMenu {
   protected readonly initial = computed(() => this.user()?.name.charAt(0).toUpperCase() ?? '?');
   protected readonly firstName = computed(() => this.user()?.name.split(' ')[0] ?? '');
   protected readonly open = signal(false);
+  protected readonly home = computed(() => ROLE_HOME[this.role()]);
 
   protected closeOnOutsideClick(event: MouseEvent): void {
-    if (this.open() && !this.host.nativeElement.contains(event.target as Node)) this.open.set(false);
+    if (this.open() && !this.host.nativeElement.contains(event.target as Node))
+      this.open.set(false);
   }
 }

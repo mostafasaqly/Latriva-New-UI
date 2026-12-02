@@ -57,5 +57,20 @@
     "haveAccount": "Already have an account?",
     "logIn": "Log in"
   },
-  "footer": "© {{ year }} Latriva Inc. All rights reserved."
+  "footer": "© {{ year }} Latriva Inc. All rights reserved.",
+  "forgot": {
+    "title": "Forgot your password?",
+    "subtitle": "Enter the email you signed up with and we’ll send you a link to reset your password.",
+    "submit": "Send reset link",
+    "remembered": "Remembered it?",
+    "logIn": "Log in",
+    "sentTitle": "Check your email",
+    "sentBefore": "We sent a password reset link to",
+    "sentAfter": ". It may take a minute to arrive.",
+    "back": "Back to log in",
+    "noEmail": "Didn’t get the email?",
+    "resend": "Resend",
+    "change": "Change email",
+    "resent": "We sent the link again."
+  }
 }

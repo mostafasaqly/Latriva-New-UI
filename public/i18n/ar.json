@@ -3,7 +3,8 @@
     "landing": "Latriva — ذاكر بذكاء مع الذكاء الاصطناعي",
     "login": "تسجيل الدخول",
     "signUp": "إنشاء حساب",
-    "notFound": "الصفحة غير موجودة"
+    "notFound": "الصفحة غير موجودة",
+    "forgotPassword": "إعادة تعيين كلمة المرور"
   },
   "language": {
     "switchLabel": "English",
@@ -55,7 +56,14 @@
       "basic": "الأساسية",
       "plus": "بلس",
       "premium": "بريميوم"
-    }
+    },
+    "searchGroups": {
+      "pages": "الصفحات",
+      "books": "الكتب",
+      "chapters": "الفصول"
+    },
+    "searchEmpty": "لا توجد نتائج لـ «{{ query }}»",
+    "searchCount": "النتائج: {{ count }}"
   },
   "placeholder": {
     "text": "هذه الصفحة لم تُبنَ بعد. تصميمها موجود في مشروع Stitch."
@@ -72,5 +80,19 @@
     "required": "هذا الحقل مطلوب.",
     "email": "أدخل بريدًا إلكترونيًا صحيحًا.",
     "minLength": "استخدم {{ min }} أحرف على الأقل."
+  },
+  "notifications": {
+    "markAll": "تعليم الكل كمقروء",
+    "unread": "غير مقروء",
+    "empty": "لا توجد إشعارات جديدة.",
+    "items": {
+      "review": "بطاقات مستحقة للمراجعة اليوم: {{ count }}",
+      "weakChapter": "انخفضت دقتك في {{ chapter }} إلى {{ accuracy }}%",
+      "report": "تقرير تقدمك الأسبوعي جاهز",
+      "usage": "استخدمت {{ used }} من أصل {{ limit }} في حد الاختبارات لهذا الشهر",
+      "linkRequest": "{{ name }} يطلب ربط حسابه بحسابك",
+      "studentAlert": "{{ name }} يواجه صعوبة في {{ chapter }}",
+      "payment": "تم استلام دفعة جديدة: {{ amount }}"
+    }
   }
 }

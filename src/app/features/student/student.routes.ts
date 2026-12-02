@@ -12,6 +12,7 @@ export default roleRoutes(
     'weak-chapters': () => import('./weak-chapters/weak-chapters').then((m) => m.WeakChapters),
     analytics: () => import('./analytics/analytics').then((m) => m.Analytics),
     subscription: () => import('./subscription/subscription').then((m) => m.Subscription),
+    settings: () => import('./settings/settings').then((m) => m.Settings),
     'last-night-review': () =>
       import('./last-night-review/last-night-review').then((m) => m.LastNightReview),
   },

@@ -1,0 +1,72 @@
+<ng-container *transloco="let t">
+  <label class="field">
+    <span class="visually-hidden">{{ t('shell.search') }}</span>
+    <app-icon class="field__icon" name="search" [size]="16" />
+    <input
+      class="field__input"
+      type="search"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      aria-controls="search-results"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-activedescendant]="
+        expanded() && results().length ? 'search-option-' + active() : null
+      "
+      [placeholder]="t('shell.searchPlaceholder')"
+      [value]="query()"
+      (input)="onInput($any($event.target).value)"
+      (focus)="open.set(true)"
+      (keydown)="onKeydown($event)"
+    />
+  </label>
+
+  <div
+    class="panel"
+    id="search-results"
+    role="listbox"
+    [attr.aria-label]="t('shell.search')"
+    [hidden]="!expanded()"
+  >
+    @for (g of groups(); track g.group) {
+      <div class="group" role="group" [attr.aria-labelledby]="'search-group-' + g.group">
+        <p class="group__title" [id]="'search-group-' + g.group" role="presentation">
+          {{ t('shell.searchGroups.' + g.group) }}
+        </p>
+        @for (item of g.items; track item.r.id) {
+          <div
+            class="option"
+            role="option"
+            [id]="'search-option-' + item.i"
+            [class.is-active]="item.i === active()"
+            [attr.aria-selected]="item.i === active()"
+            (mousedown)="$event.preventDefault()"
+            (mouseenter)="active.set(item.i)"
+            (click)="select(item.r)"
+          >
+            <span class="option__icon"><app-icon [name]="item.r.icon" [size]="16" /></span>
+            <span class="option__text">
+              @if (item.r.isolate) {
+                <bdi class="option__label">{{ item.r.label }}</bdi>
+              } @else {
+                <span class="option__label">{{ item.r.label }}</span>
+              }
+              @if (item.r.meta) {
+                <bdi class="option__meta">{{ item.r.meta }}</bdi>
+              }
+            </span>
+          </div>
+        }
+      </div>
+    } @empty {
+      <p class="empty" role="presentation">
+        {{ t('shell.searchEmpty', { query: query().trim() }) }}
+      </p>
+    }
+  </div>
+  <span class="visually-hidden" aria-live="polite">
+    @if (expanded()) {
+      {{ t('shell.searchCount', { count: results().length }) }}
+    }
+  </span>
+</ng-container>

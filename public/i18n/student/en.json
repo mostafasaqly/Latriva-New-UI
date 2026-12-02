@@ -567,5 +567,71 @@
       "confirm": "Confirm",
       "cancel": "Cancel"
     }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile, study preferences, notifications and account.",
+    "profile": {
+      "title": "Profile",
+      "text": "How your name appears to you and to the parents and teachers you are linked with.",
+      "name": "Full name",
+      "email": "Email",
+      "grade": "Grade",
+      "gradeValue": "Grade {{ n }}",
+      "save": "Save changes",
+      "saved": "Changes saved."
+    },
+    "language": {
+      "title": "Language",
+      "text": "Choose the language used across your account."
+    },
+    "study": {
+      "title": "Study preferences",
+      "text": "Your goal shows on the dashboard and in analytics.",
+      "goal": "Daily study goal",
+      "goalHint": "Minutes you aim to study each day.",
+      "minutes": "{{ value }} min",
+      "reminder": "Reminder time",
+      "reminderHint": "When we remind you about your daily review."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "dailyReminder": {
+        "title": "Daily review reminder",
+        "hint": "A reminder when you have flashcards due."
+      },
+      "weeklyReport": {
+        "title": "Weekly progress email",
+        "hint": "A summary of your week every Sunday."
+      },
+      "streak": {
+        "title": "Streak alerts",
+        "hint": "A nudge before your study streak ends."
+      },
+      "updates": {
+        "title": "Product news",
+        "hint": "New features and tips for studying with Latriva."
+      }
+    },
+    "privacy": {
+      "title": "Privacy",
+      "share": "Share progress with linked parents and teachers",
+      "shareHint": "They can see your scores, weak chapters and weekly reports."
+    },
+    "security": {
+      "title": "Account security",
+      "text": "Change your password and sign out on shared devices.",
+      "changePassword": "Change password",
+      "signOut": "Sign out",
+      "changed": "Your password was changed."
+    },
+    "password": {
+      "current": "Current password",
+      "next": "New password",
+      "confirm": "Repeat new password",
+      "mismatch": "The passwords do not match.",
+      "save": "Update password",
+      "cancel": "Cancel"
+    }
   }
 }

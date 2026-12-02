@@ -3,7 +3,8 @@
     "landing": "Latriva — Study Smarter with AI",
     "login": "Log in",
     "signUp": "Sign up",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "forgotPassword": "Reset password"
   },
   "language": {
     "switchLabel": "العربية",
@@ -55,7 +56,14 @@
       "basic": "Basic",
       "plus": "Plus",
       "premium": "Premium"
-    }
+    },
+    "searchGroups": {
+      "pages": "Pages",
+      "books": "Books",
+      "chapters": "Chapters"
+    },
+    "searchEmpty": "No results for “{{ query }}”",
+    "searchCount": "Results: {{ count }}"
   },
   "placeholder": {
     "text": "This page is not built yet. Its design is in the Stitch project."
@@ -72,5 +80,19 @@
     "required": "This field is required.",
     "email": "Enter a valid email address.",
     "minLength": "Use at least {{ min }} characters."
+  },
+  "notifications": {
+    "markAll": "Mark all as read",
+    "unread": "Unread",
+    "empty": "You’re all caught up.",
+    "items": {
+      "review": "Cards due for review today: {{ count }}",
+      "weakChapter": "Your accuracy in {{ chapter }} dropped to {{ accuracy }}%",
+      "report": "Your weekly progress report is ready",
+      "usage": "You’ve used {{ used }} of {{ limit }} quizzes this month",
+      "linkRequest": "{{ name }} wants to link with your account",
+      "studentAlert": "{{ name }} is struggling with {{ chapter }}",
+      "payment": "New payment received: {{ amount }}"
+    }
   }
 }

@@ -68,3 +68,24 @@
     text-decoration: underline;
   }
 }
+
+/// Native select with a chevron. Wrap it: `<div class="select-field"><select class="input">…</select>
+/// <app-icon class="select-field__icon" name="chevron-down" /></div>`.
+.select-field {
+  position: relative;
+
+  > select {
+    padding-inline-end: 40px;
+    appearance: none;
+    cursor: pointer;
+  }
+}
+
+.select-field__icon {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  color: var(--color-text-subtle);
+  transform: translateY(-50%);
+  pointer-events: none;
+}

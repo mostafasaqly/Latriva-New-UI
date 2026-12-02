@@ -1,0 +1,66 @@
+<ng-container *transloco="let t">
+  @let unread = notifications.unread();
+  <button
+    type="button"
+    class="bell"
+    aria-haspopup="true"
+    aria-controls="notifications-panel"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="
+      unread
+        ? t('shell.notifications') + ', ' + t('shell.unread', { count: unread })
+        : t('shell.notifications')
+    "
+    (click)="open.set(!open())"
+  >
+    <app-icon name="bell" [size]="16" />
+    @if (unread) {
+      <span class="bell__dot"></span>
+    }
+  </button>
+
+  @if (open()) {
+    <section class="panel" id="notifications-panel" [attr.aria-label]="t('shell.notifications')">
+      <header class="panel__head">
+        <h2 class="panel__title">{{ t('shell.notifications') }}</h2>
+        @if (unread) {
+          <button type="button" class="panel__action" (click)="notifications.markAllRead()">
+            {{ t('notifications.markAll') }}
+          </button>
+        }
+      </header>
+
+      @if (notifications.items().length) {
+        <ul class="list">
+          @for (item of notifications.items(); track item.id) {
+            <li>
+              <button
+                type="button"
+                class="item"
+                [class.is-unread]="!item.read"
+                (click)="openItem(item)"
+              >
+                <span class="icon-tile item__icon" [class]="'tone-' + look[item.kind].tone">
+                  <app-icon [name]="look[item.kind].icon" [size]="16" />
+                </span>
+                <span class="item__text">
+                  <span class="item__title">
+                    {{ t('notifications.items.' + item.kind, item.params ?? {}) }}
+                  </span>
+                  <span class="item__time">{{ item.at | relativeTime }}</span>
+                </span>
+                @if (!item.read) {
+                  <span class="item__dot">
+                    <span class="visually-hidden">{{ t('notifications.unread') }}</span>
+                  </span>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="empty">{{ t('notifications.empty') }}</p>
+      }
+    </section>
+  }
+</ng-container>

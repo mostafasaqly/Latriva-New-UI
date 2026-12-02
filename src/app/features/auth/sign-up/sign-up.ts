@@ -13,18 +13,24 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, translateSignal } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
 import { homeAfterSignIn, Role } from '@core/auth/role';
+import { PASSWORD_MIN_LENGTH } from '@core/auth/password';
 import { Button } from '@shared/components/button/button';
 import { Choice, ChoiceGroup } from '@shared/components/choice-group/choice-group';
 import { PasswordInput } from '@shared/components/password-input/password-input';
 
 type SignUpRole = Extract<Role, 'student' | 'teacher' | 'parent'>;
 
-export const PASSWORD_MIN_LENGTH = 8;
-
 /** Sign up form (Stitch: "Sign Up"). Rendered inside AuthLayout. */
 @Component({
   selector: 'app-sign-up',
-  imports: [ReactiveFormsModule, RouterLink, TranslocoDirective, Button, ChoiceGroup, PasswordInput],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    TranslocoDirective,
+    Button,
+    ChoiceGroup,
+    PasswordInput,
+  ],
   templateUrl: './sign-up.html',
   styleUrls: ['../auth-form.scss', './sign-up.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -82,5 +88,4 @@ export class SignUp {
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
     void this.router.navigateByUrl(homeAfterSignIn(role, returnUrl));
   }
-
 }

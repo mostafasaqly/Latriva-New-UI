@@ -18,6 +18,7 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 |---|------|---------------|-------|:-----:|:------:|:----------:|:---:|:-------:|
 | 1 | Sign Up | Sign Up (1440px) | `/sign-up` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 2 | Log In | Log in & Sign up (1440px) | `/login` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 3 | Forgot password *(no Stitch screen — follows Log In)* | — | `/forgot-password` | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## 2. Student (14)
 
@@ -37,6 +38,7 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 | 12 | Weak Chapters | Weak Chapters | `/student/weak-chapters` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 13 | Analytics | Analytics | `/student/analytics` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 14 | Subscription | Subscription | `/student/subscription` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 15 | Settings *(no Stitch screen — follows Admin Settings)* | — | `/student/settings` | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## 3. Teacher (3)
 
@@ -129,6 +131,14 @@ Recorded here so later pages reuse them instead of rebuilding.
 | `SubscriptionService` + `mock/subscription.mock.ts` (plans, limits, usage states near/full, yearly −20%, plan change kept in localStorage) | subscription, sidebar plan card, admin subscriptions later |
 | Sidebar plan card names the current plan (“Basic plan” · “See plans”) | every student page |
 | Icons `arrow-up`, `star`; token `--shadow-plan` | subscription |
+| `section[appSettingsSection]` (settings card: title, description, `[sectionAction]` slot), `app-setting-row` (title + hint + control, divided rows), `app-switch` (role="switch", `[(checked)]`) | student settings; teacher / parent / admin settings later |
+| Global `.select-field` + `.select-field__icon` (native select with chevron, `styles/_forms.scss`) | settings, any form with a select |
+| `StudentSettingsService` (grade, daily goal, reminder time, notifications, sharing; localStorage) — the daily goal feeds `StudentService`, so dashboard and analytics follow it | settings, dashboard, analytics |
+| `AuthService.updateProfile()`; `PASSWORD_MIN_LENGTH` moved to `core/auth/password.ts` | settings, sign up |
+| `app-notifications-menu` (bell + panel, unread dot, “Mark all as read”) + `NotificationsService` (demo items per role, each opens a page of that role) | top bar, every role |
+| `app-shell-search` (combobox: role pages, and for students books → quiz step 2, chapters → quiz step 4; arrows / Enter / Escape); `QuizService.focusBook()` | top bar, every role |
+| Account menu: Settings link (neutral) above Sign out (danger) | top bar, every role |
+| Auth layout reads route data `authPanel` / `authTabs` from the deepest route (tabs hidden on side pages) | auth pages |
 | Global form classes `.label` `.input` `.checkbox` `.field-error` `.link` (`styles/_forms.scss`) | every form |
 
 ## Notes / differences kept on purpose
@@ -137,7 +147,7 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Sign Up — validation & a11y** (not drawn in Stitch): errors show after leaving a field or after submit, focus moves to the first invalid field, role pills are a keyboard radio group.
 - **Sign Up — yellow card & plant leaves** are not rotated: Stitch uses `rotate-8`/`rotate-12` classes that Tailwind does not define, so the Stitch render shows them straight.
 - **Log In — shared frame:** the Stitch “Log in” screen is an earlier draft of the same frame (flat `#483de4` panel, different art, grey tabs with the active tab in dark text). Log in and Sign up are one flow switched by the tabs, so both use the newer Sign Up frame; only the page copy differs (panel title/text from the Log in screen, title capped at 384px like Stitch). The form itself follows the Log in screen (spacing 20px, title mb 28, link 32px below).
-- **Log In — no API yet:** any password is accepted and the role comes from the email name (`teacher@…`, `parent@…`, `admin@…`, else student). A safe `returnUrl` (inside the role area only) is followed. “Forgot password?” has no screen in Stitch yet, so it does not navigate.
+- **Log In — no API yet:** any password is accepted and the role comes from the email name (`teacher@…`, `parent@…`, `admin@…`, else student). A safe `returnUrl` (inside the role area only) is followed. “Forgot password?” opens the Forgot password page (no Stitch screen; drawn in the Log In layout without the tabs, email carried over, then a “Check your email” state with Resend / Change email — nothing is sent until the API exists).
 - **Log In — dev quick sign-in** (one button per role) is shown only in development builds.
 - **Student Dashboard — chart to scale:** Stitch bars and the “Daily goal” line are hand-placed (the 60-min line sits below the 60 bar). Our chart draws bars and the goal on one scale, so heights differ a little; the goal label goes on the side with the lower edge bar so it never covers a value.
 - **Student Dashboard — account menu:** Stitch shows only avatar + first name in the topbar; sign-out (not drawn) now lives in a menu that opens from it.
@@ -182,3 +192,6 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Subscription — behaviour:** Monthly / Yearly switches every card (yearly: 20% off per month and “Billed $X a year”). Upgrade / switch buttons ask for confirmation, then the plan, limits, usage bars, “Your plan” badge and the sidebar card update and a confirmation line appears (mock, kept in localStorage). On the top plan the current-plan card says so instead of offering an upgrade. The current-plan card always says “Billed monthly” until billing is real.
 - **Subscription — sidebar card:** Stitch draws it as “Basic plan / See plans” on this screen (other screens: “Free plan / Upgrade to Pro”, a plan that does not exist). It now follows the real plan on every page.
 - **Subscription — layout:** the comparison table fits phones (no inner scroll): narrower cells and wrapped feature names. Plan cards are three across from tablet width.
+- **Student Settings — no Stitch screen:** built on request, in the layout of “Admin Settings” (one card per topic, toggle rows, account actions last). Sections: Profile (name, email, grade), Language, Study preferences (daily goal, reminder time), Notifications, Privacy (share progress with linked parents/teachers), Account security (change password inline, sign out).
+- **Student Settings — behaviour:** profile changes update the name in the top bar; the daily goal changes the goal lines on the dashboard and in analytics; the reminder time is disabled while the daily reminder is off. Everything is kept locally until the API exists; changing the password only validates (current, 8+ characters, matching) and reports success.
+- **Top bar (all roles) — not drawn in Stitch beyond the bar itself:** the bell opens a notifications panel (full width under the bar on phones); the search lists matching pages, books and chapters (Arabic matches page names; book and chapter titles are English). As in Stitch, the search field is hidden on phones.

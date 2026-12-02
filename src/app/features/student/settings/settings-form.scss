@@ -1,0 +1,37 @@
+@use 'mixins' as mx;
+
+// Shared by the profile and password forms.
+:host {
+  display: block;
+  margin-top: 20px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  @container page (width < 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.field .label {
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 20px;
+}
+
+.status {
+  @include mx.type(xs, semibold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-success-strong);
+}

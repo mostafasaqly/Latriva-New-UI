@@ -7,7 +7,11 @@
   <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="field field--role">
       <span class="label label--muted" id="role-label">{{ t('signUp.roleLabel') }}</span>
-      <app-choice-group formControlName="role" [choices]="roles()" [ariaLabel]="t('signUp.roleLabel')" />
+      <app-choice-group
+        formControlName="role"
+        [choices]="roles()"
+        [ariaLabel]="t('signUp.roleLabel')"
+      />
     </div>
 
     <div class="field">
@@ -65,7 +69,9 @@
       @if (showError('password')) {
         <p class="field-error" id="password-error" *transloco="let g">
           {{
-            form.controls.password.hasError('required') ? g('form.required') : g('form.minLength', { min: minLength })
+            form.controls.password.hasError('required')
+              ? g('form.required')
+              : g('form.minLength', { min: minLength })
           }}
         </p>
       }
@@ -100,6 +106,8 @@
 
   <p class="switch">
     {{ t('signUp.haveAccount') }}
-    <a class="switch__link" routerLink="/login" queryParamsHandling="preserve">{{ t('signUp.logIn') }}</a>
+    <a class="switch__link" routerLink="/login" queryParamsHandling="preserve">{{
+      t('signUp.logIn')
+    }}</a>
   </p>
 </ng-container>

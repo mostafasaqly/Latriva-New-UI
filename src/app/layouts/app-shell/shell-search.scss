@@ -1,0 +1,119 @@
+@use 'mixins' as mx;
+
+:host {
+  position: relative;
+  display: block;
+}
+
+.field__icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 14px;
+  color: var(--color-text-subtle);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.field__input {
+  @include mx.type(sm);
+  width: 100%;
+  padding: 8px 16px;
+  padding-inline-start: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-body);
+  font-family: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &::placeholder {
+    color: var(--color-text-subtle);
+  }
+
+  &:focus {
+    border-color: var(--color-primary-accent);
+    outline: none;
+    box-shadow: var(--ring-focus);
+  }
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  z-index: 20;
+  max-height: min(440px, 70vh);
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.group + .group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.group__title {
+  @include mx.type(2xs, semibold);
+  padding: 8px 10px 4px;
+  color: var(--color-text-subtle);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &.is-active {
+    background: var(--color-surface-muted);
+  }
+}
+
+.option__icon {
+  @include mx.icon-tile(32px, var(--radius-input));
+  background: var(--color-primary-wash);
+  color: var(--color-primary);
+}
+
+.option__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.option__label {
+  @include mx.type(sm, medium);
+  overflow: hidden;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.option__meta {
+  @include mx.type(2xs);
+  overflow: hidden;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  @include mx.type(sm);
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--color-text-muted);
+}

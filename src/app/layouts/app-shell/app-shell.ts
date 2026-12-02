@@ -13,7 +13,6 @@ import { filter } from 'rxjs';
 import { AuthService } from '@core/auth/auth.service';
 import { Role, ROLE_HOME } from '@core/auth/role';
 import { SubscriptionService } from '@core/data/subscription.service';
-import { NotificationsService } from '@core/data/notifications.service';
 import { NavBadges } from '@core/navigation/nav-badges';
 import { NAV_BY_ROLE } from '@core/navigation/nav.config';
 import { BrandLogo } from '@shared/components/brand-logo/brand-logo';
@@ -22,6 +21,8 @@ import { Icon } from '@shared/components/icon/icon';
 import { LanguageSwitch } from '@shared/components/language-switch/language-switch';
 import { injectIsDown } from '@shared/utils/media-query';
 import { AccountMenu } from './account-menu';
+import { NotificationsMenu } from './notifications-menu';
+import { ShellSearch } from './shell-search';
 
 /**
  * Signed-in layout shared by every role: sidebar + topbar + page.
@@ -39,6 +40,8 @@ import { AccountMenu } from './account-menu';
     Icon,
     LanguageSwitch,
     AccountMenu,
+    NotificationsMenu,
+    ShellSearch,
   ],
   templateUrl: './app-shell.html',
   styleUrl: './app-shell.scss',
@@ -54,7 +57,6 @@ export class AppShell {
   protected readonly nav = NAV_BY_ROLE[this.role];
 
   protected readonly badges = inject(NavBadges);
-  protected readonly unread = inject(NotificationsService).unread;
   /** Plan named on the sidebar card (students only). */
   protected readonly plan = inject(SubscriptionService).current;
 

@@ -93,6 +93,11 @@ export class QuizService {
     }));
   }
 
+  /** Starts a quiz setup on one book, with its chapters still to pick (e.g. from search). */
+  focusBook(bookId: string): void {
+    this._draft.update((draft) => ({ ...draft, bookIds: [bookId], chapterIds: [] }));
+  }
+
   setChapters(ids: readonly string[]): void {
     this._draft.update((draft) => ({ ...draft, chapterIds: [...ids] }));
   }

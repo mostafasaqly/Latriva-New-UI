@@ -29,8 +29,12 @@
     <div class="field">
       <div class="field__top">
         <label class="label" for="password">{{ t('fields.password') }}</label>
-        <!-- TODO: route to the reset-password flow once it is designed. -->
-        <a class="field__action" href="#" (click)="$event.preventDefault()">{{ t('login.forgot') }}</a>
+        <a
+          class="field__action"
+          routerLink="/forgot-password"
+          [queryParams]="{ email: form.controls.email.value || null }"
+          >{{ t('login.forgot') }}</a
+        >
       </div>
       <app-password-input
         inputId="password"
@@ -52,7 +56,9 @@
 
   <p class="switch">
     {{ t('login.newHere') }}
-    <a class="switch__link" routerLink="/sign-up" queryParamsHandling="preserve">{{ t('login.createAccount') }}</a>
+    <a class="switch__link" routerLink="/sign-up" queryParamsHandling="preserve">{{
+      t('login.createAccount')
+    }}</a>
   </p>
 
   @if (devMode) {

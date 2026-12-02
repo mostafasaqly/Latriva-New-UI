@@ -8,7 +8,9 @@
     <div class="panel__center">
       <app-auth-illustration />
       <div class="panel__copy">
-        <p class="panel__title" [class.panel__title--narrow]="panel() === 'login'">{{ t('panel.' + panel() + '.title') }}</p>
+        <p class="panel__title" [class.panel__title--narrow]="panel() === 'login'">
+          {{ t('panel.' + panel() + '.title') }}
+        </p>
         <p class="panel__text">{{ t('panel.' + panel() + '.text') }}</p>
       </div>
     </div>
@@ -27,7 +29,13 @@
     </header>
 
     <div class="form-side__body">
-      <app-segmented class="form-side__tabs" [items]="tabs()" [attr.aria-label]="t('tabs.label')" />
+      @if (showTabs()) {
+        <app-segmented
+          class="form-side__tabs"
+          [items]="tabs()"
+          [attr.aria-label]="t('tabs.label')"
+        />
+      }
       <router-outlet />
     </div>
 

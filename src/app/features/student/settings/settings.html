@@ -1,0 +1,119 @@
+<ng-container *transloco="let t; prefix: 'student.settings'">
+  @let s = settings();
+
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle') }}</p>
+  </header>
+
+  <section appSettingsSection [heading]="t('profile.title')" [description]="t('profile.text')">
+    <app-profile-form />
+  </section>
+
+  <section appSettingsSection [heading]="t('language.title')" [description]="t('language.text')">
+    <app-segmented
+      sectionAction
+      size="sm"
+      role="group"
+      [attr.aria-label]="t('language.title')"
+      [items]="languages"
+      [value]="languageService.language()"
+      (valueChange)="setLanguage($event)"
+    />
+  </section>
+
+  <section appSettingsSection [heading]="t('study.title')" [description]="t('study.text')">
+    <app-setting-row [heading]="t('study.goal')" [hint]="t('study.goalHint')">
+      <div class="select-field row-select">
+        <select
+          class="input"
+          [attr.aria-label]="t('study.goal')"
+          [value]="s.dailyGoal"
+          (change)="store.update({ dailyGoal: +$any($event.target).value })"
+        >
+          @for (goal of goals; track goal) {
+            <option [value]="goal" [selected]="goal === s.dailyGoal">
+              {{ t('study.minutes', { value: goal }) }}
+            </option>
+          }
+        </select>
+        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+      </div>
+    </app-setting-row>
+    <app-setting-row [heading]="t('study.reminder')" [hint]="t('study.reminderHint')">
+      <div class="select-field row-select">
+        <select
+          class="input"
+          [attr.aria-label]="t('study.reminder')"
+          [value]="s.reminderTime"
+          [disabled]="!s.notifications.dailyReminder"
+          (change)="store.update({ reminderTime: $any($event.target).value })"
+        >
+          @for (time of times; track time) {
+            <option [value]="time" [selected]="time === s.reminderTime">
+              {{ timeLabel(time) }}
+            </option>
+          }
+        </select>
+        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+      </div>
+    </app-setting-row>
+  </section>
+
+  <section appSettingsSection [heading]="t('notifications.title')">
+    @for (key of notificationKeys; track key) {
+      <app-setting-row
+        #row
+        [heading]="t('notifications.' + key + '.title')"
+        [hint]="t('notifications.' + key + '.hint')"
+      >
+        <app-switch
+          [label]="t('notifications.' + key + '.title')"
+          [describedBy]="row.rowId + '-hint'"
+          [checked]="s.notifications[key]"
+          (checkedChange)="store.setNotification(key, $event)"
+        />
+      </app-setting-row>
+    }
+  </section>
+
+  <section appSettingsSection [heading]="t('privacy.title')">
+    <app-setting-row #share [heading]="t('privacy.share')" [hint]="t('privacy.shareHint')">
+      <app-switch
+        [label]="t('privacy.share')"
+        [describedBy]="share.rowId + '-hint'"
+        [checked]="s.shareProgress"
+        (checkedChange)="store.update({ shareProgress: $event })"
+      />
+    </app-setting-row>
+  </section>
+
+  <section appSettingsSection [heading]="t('security.title')" [description]="t('security.text')">
+    <div sectionAction class="security__actions">
+      @if (!passwordOpen()) {
+        <button appButton variant="outline" size="sm" type="button" (click)="openPassword()">
+          {{ t('security.changePassword') }}
+        </button>
+      }
+      <button
+        appButton
+        variant="outline"
+        size="sm"
+        type="button"
+        class="sign-out"
+        (click)="signOut()"
+      >
+        {{ t('security.signOut') }}
+      </button>
+    </div>
+    @if (passwordOpen()) {
+      <app-password-form (done)="closePassword($event)" />
+    }
+    @if (passwordChanged()) {
+      <p class="security__status" role="status">
+        <app-icon name="check-circle" [size]="16" />
+        {{ t('security.changed') }}
+      </p>
+    }
+  </section>
+</ng-container>

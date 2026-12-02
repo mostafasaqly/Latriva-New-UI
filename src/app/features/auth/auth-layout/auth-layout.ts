@@ -18,7 +18,14 @@ export type AuthPanel = 'login' | 'signUp';
  */
 @Component({
   selector: 'app-auth-layout',
-  imports: [RouterOutlet, TranslocoDirective, BrandLogo, LanguageSwitch, Segmented, AuthIllustration],
+  imports: [
+    RouterOutlet,
+    TranslocoDirective,
+    BrandLogo,
+    LanguageSwitch,
+    Segmented,
+    AuthIllustration,
+  ],
   // Texts in public/i18n/auth/<lang>.json.
   providers: [provideTranslocoScope('auth')],
   templateUrl: './auth-layout.html',
@@ -28,14 +35,21 @@ export type AuthPanel = 'login' | 'signUp';
 export class AuthLayout {
   private readonly router = inject(Router);
 
-  protected readonly panel = toSignal(
+  /** Route data of the page in the outlet (authPanel, authTabs). */
+  private readonly page = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       startWith(null),
-      map(() => panelOf(this.router.routerState.snapshot.root)),
+      map(() => deepestData(this.router.routerState.snapshot.root)),
     ),
     { requireSync: true },
   );
+
+  protected readonly panel = computed<AuthPanel>(() =>
+    this.page()['authPanel'] === 'login' ? 'login' : 'signUp',
+  );
+  /** Log in / Sign up tabs; hidden on side pages such as Forgot password (authTabs: false). */
+  protected readonly showTabs = computed(() => this.page()['authTabs'] !== false);
 
   protected readonly tags = ['quizzes', 'chat', 'flashcards', 'reviews'];
   protected readonly year = new Date().getFullYear();
@@ -50,8 +64,8 @@ export class AuthLayout {
   ]);
 }
 
-function panelOf(route: ActivatedRouteSnapshot): AuthPanel {
+function deepestData(route: ActivatedRouteSnapshot): ActivatedRouteSnapshot['data'] {
   let deepest = route;
   while (deepest.firstChild) deepest = deepest.firstChild;
-  return deepest.data['authPanel'] === 'login' ? 'login' : 'signUp';
+  return deepest.data;
 }

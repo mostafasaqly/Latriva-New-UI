@@ -60,29 +60,12 @@
         <app-icon [name]="sidebarOpen() ? 'close' : 'menu'" />
       </button>
 
-      <label class="search">
-        <span class="visually-hidden">{{ t('shell.search') }}</span>
-        <app-icon class="search__icon" name="search" [size]="16" />
-        <input class="search__input" type="search" [placeholder]="t('shell.searchPlaceholder')" />
-      </label>
+      <app-shell-search class="search" [role]="role" />
 
       <div class="topbar__actions">
         <app-language-switch class="topbar__lang" />
 
-        <button
-          type="button"
-          class="icon-btn bell"
-          [attr.aria-label]="
-            unread()
-              ? t('shell.notifications') + ', ' + t('shell.unread', { count: unread() })
-              : t('shell.notifications')
-          "
-        >
-          <app-icon name="bell" [size]="16" />
-          @if (unread()) {
-            <span class="bell__dot"></span>
-          }
-        </button>
+        <app-notifications-menu [role]="role" />
 
         <app-account-menu [role]="role" (signOut)="signOut()" />
       </div>

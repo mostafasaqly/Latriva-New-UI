@@ -64,6 +64,7 @@ describe('ChatService', () => {
         history: [],
       }),
       expect.any(Function),
+      expect.any(AbortSignal),
     );
     const messages = chat.conversation(id)!.messages;
     expect(messages[0]).toEqual(expect.objectContaining({ kind: 'user', text: 'What is shock?' }));
@@ -76,6 +77,25 @@ describe('ChatService', () => {
     );
     expect(chat.busy()).toBeNull();
     expect(chat.error()).toBeNull();
+  });
+
+  it('stops an answer that is arriving and keeps what came', async () => {
+    api.askStream.mockImplementation(
+      (_req: unknown, onEvent: (e: AskStreamEvent) => void, signal: AbortSignal) =>
+        new Promise<void>((resolve) => {
+          onEvent({ type: 'token', token: 'Partial' });
+          signal.addEventListener('abort', () => resolve());
+        }),
+    );
+    const sending = chat.send('a', 'Hello', false);
+    await settle();
+    expect(chat.busy()).toBe('a');
+    chat.stop();
+    await sending;
+    expect(chat.busy()).toBeNull();
+    expect(chat.error()).toBeNull();
+    const last = chat.conversation('a')!.messages.at(-1)!;
+    expect(last.kind === 'answer' && last.intro).toBe('Partial');
   });
 
   it('flags a failed answer', async () => {

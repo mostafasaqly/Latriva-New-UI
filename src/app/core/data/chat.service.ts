@@ -38,6 +38,8 @@ export class ChatService {
   private readonly _loading = signal(false);
   private readonly loaded = new Set<string>();
   private meta: Record<string, LocalMeta> = readMeta();
+  /** Cancels the answer that is arriving. */
+  private controller: AbortController | null = null;
   private nextId = 0;
 
   readonly books = computed<readonly Book[]>(() =>
@@ -66,6 +68,19 @@ export class ChatService {
         this.loaded.clear();
         if (phone) void this.loadConversations();
       });
+    });
+
+    // Chats read before the library arrived have no book yet: give them the first one.
+    effect(() => {
+      const first = this.lib.books()[0]?.id;
+      if (!first) return;
+      untracked(() =>
+        this._conversations.update((list) =>
+          list.some((c) => !c.bookId)
+            ? list.map((c) => (c.bookId ? c : { ...c, bookId: first }))
+            : list,
+        ),
+      );
     });
   }
 
@@ -148,11 +163,23 @@ export class ChatService {
     );
   }
 
+  /** Stops the answer that is arriving; what came so far stays in the chat. */
+  stop(): void {
+    this.controller?.abort();
+  }
+
   /** Sends a question and streams the answer into the chat. */
   async send(id: string, text: string, useGeneralKnowledge: boolean): Promise<void> {
     const clean = text.trim();
     const conversation = this.conversation(id);
     if (!clean || !conversation || this._busy()) return;
+    // The library may have arrived after the chat was read.
+    const bookId = conversation.bookId || this.lib.books()[0]?.id;
+    if (!bookId) {
+      this._error.set(id);
+      return;
+    }
+    if (bookId !== conversation.bookId) this.patch(id, () => ({ bookId }));
 
     const history = conversation.messages.flatMap((m) =>
       m.kind === 'user'
@@ -181,12 +208,14 @@ export class ChatService {
       answer = next;
     };
 
+    const controller = new AbortController();
+    this.controller = controller;
     try {
       const phone = await this.aiUser.ensure();
       await this.api.askStream(
         {
           question: clean,
-          selected_books: [conversation.bookId],
+          selected_books: [bookId],
           history: history.slice(-HISTORY_LIMIT),
           session_id: id,
           use_general_knowledge: useGeneralKnowledge,
@@ -205,11 +234,13 @@ export class ChatService {
             }));
           }
         },
+        controller.signal,
       );
-      if (!answer) throw new Error('Empty answer');
+      if (!answer && !controller.signal.aborted) throw new Error('Empty answer');
     } catch {
       this._error.set(id);
     } finally {
+      if (this.controller === controller) this.controller = null;
       this._thinking.set(null);
       this._busy.set(null);
       this.patch(id, () => ({ updatedAt: new Date().toISOString() }));

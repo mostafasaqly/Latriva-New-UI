@@ -48,6 +48,44 @@ describe('QuizService', () => {
     expect(quiz.maxQuestions()).toBe(QUIZ_LIMITS.perChapter);
   });
 
+  it('keeps the marked answers when finishing half fails, and sends only the rest again', async () => {
+    let down = true;
+    api.evaluate.mockImplementation(async ({ question_id }: { question_id: number }) => {
+      if (question_id === 2 && down) throw new Error('down');
+      return { question_id, is_correct: true, correct_answer: question_id === 1 ? 'B' : 'A' };
+    });
+    quiz.toggleBook('Basic_Surgery');
+    await quiz.start();
+    quiz.answer(1);
+    quiz.goTo(1);
+    quiz.answer(0);
+
+    await expect(quiz.finish()).rejects.toThrow();
+    expect(quiz.session()!.finishedAt).toBeUndefined();
+    expect(quiz.session()!.questions.map((q) => q.marked)).toEqual([true, undefined]);
+    quiz.goTo(0);
+    quiz.answer(3); // already marked: stays
+    expect(quiz.session()!.answers[0]).toBe(1);
+
+    down = false;
+    api.evaluate.mockClear();
+    await quiz.finish();
+    expect(api.evaluate).toHaveBeenCalledTimes(1);
+    expect(api.evaluate).toHaveBeenCalledWith(expect.objectContaining({ question_id: 2 }));
+    expect(quiz.session()!.finishedAt).toBeTruthy();
+    expect(quiz.session()!.questions.map((q) => q.correctIndex)).toEqual([1, 0]);
+  });
+
+  it('asks for the passages of a choice only once', async () => {
+    quiz.toggleBook('Basic_Surgery');
+    await settle();
+    quiz.toggleBook('Basic_Surgery');
+    await settle();
+    quiz.toggleBook('Basic_Surgery');
+    await settle();
+    expect(api.chunkCount).toHaveBeenCalledTimes(1);
+  });
+
   it('warns when the books have fewer passages than questions', async () => {
     api.chunkCount.mockResolvedValue({ book_name: 'Basic_Surgery', available_chunks: 1 });
     quiz.toggleBook('Basic_Surgery');

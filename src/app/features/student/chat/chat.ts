@@ -2,6 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   effect,
   computed,
   ElementRef,
@@ -89,6 +90,8 @@ export class Chat {
   );
 
   constructor() {
+    // An answer still arriving is not wanted once the student leaves the page.
+    inject(DestroyRef).onDestroy(() => this.chat.stop());
     // Messages of a chat are read from the server the first time it is shown.
     effect(() => {
       const id = this.active()?.id;
@@ -139,6 +142,10 @@ export class Chat {
     this.scrollToEnd();
     await sending;
     this.scrollToEnd();
+  }
+
+  protected stop(): void {
+    this.chat.stop();
   }
 
   protected attach(file: File): void {

@@ -39,14 +39,20 @@ import { Icon } from '@shared/components/icon/icon';
               <span class="pill__text">{{ bookTitle() }}</span>
             </span>
           </div>
-          <button
-            type="submit"
-            class="send"
-            [disabled]="!text().trim() || busy()"
-            [attr.aria-label]="t('send')"
-          >
-            <app-icon class="flip-rtl" name="send" [size]="16" />
-          </button>
+          @if (busy()) {
+            <button type="button" class="send" [attr.aria-label]="t('stop')" (click)="stop.emit()">
+              <span class="send__stop" aria-hidden="true"></span>
+            </button>
+          } @else {
+            <button
+              type="submit"
+              class="send"
+              [disabled]="!text().trim()"
+              [attr.aria-label]="t('send')"
+            >
+              <app-icon class="flip-rtl" name="send" [size]="16" />
+            </button>
+          }
         </div>
       </form>
       <p class="note">{{ t('disclaimer') }}</p>
@@ -163,6 +169,13 @@ import { Icon } from '@shared/components/icon/icon';
       }
     }
 
+    .send__stop {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
     .note {
       margin-top: 8px;
       font-size: 11px;
@@ -175,10 +188,11 @@ import { Icon } from '@shared/components/icon/icon';
 })
 export class ChatComposer {
   readonly bookTitle = input.required<string>();
-  /** While the assistant is answering, sending waits. */
+  /** While the assistant is answering, sending waits and Send becomes Stop. */
   readonly busy = input(false);
 
   readonly send = output<string>();
+  readonly stop = output<void>();
   readonly attach = output<File>();
 
   protected readonly text = signal('');

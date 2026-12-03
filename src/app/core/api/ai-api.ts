@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import {
   AiChapters,
   AiChunkCount,
@@ -22,14 +23,16 @@ import {
   WeakPointQuizRequest,
 } from './ai-api.models';
 
-/**
- * Base URL of the AI service. In development `/ai-api` goes through the dev server proxy
- * (proxy.conf.json) because the server sends no CORS headers; in production the same path
- * must be proxied by the web server, or the API must allow the site's origin.
- */
+/** Base URL of the AI service: set per build in `src/environments`. */
 export const AI_API_URL = new InjectionToken<string>('AI_API_URL', {
   providedIn: 'root',
-  factory: () => '/ai-api',
+  factory: () => environment.aiApiUrl,
+});
+
+/** Longest pause between two parts of a streamed answer before it counts as failed. */
+export const AI_STREAM_IDLE_MS = new InjectionToken<number>('AI_STREAM_IDLE_MS', {
+  providedIn: 'root',
+  factory: () => environment.aiStreamIdleMs,
 });
 
 /** Book name the server uses for "every book". */
@@ -40,6 +43,7 @@ export const ALL_BOOKS = 'all_books';
 export class AiApi {
   private readonly http = inject(HttpClient);
   private readonly base = inject(AI_API_URL);
+  private readonly idleMs = inject(AI_STREAM_IDLE_MS);
 
   /* ---------- users and chat sessions ---------- */
   createUser(phone: string, name: string): Promise<AiUser> {
@@ -106,34 +110,63 @@ export class AiApi {
   /**
    * `POST /ask/stream` (server-sent events): first the sources, then the answer token by
    * token. Uses fetch because HttpClient does not hand over a stream as it arrives.
+   * Aborting `signal` stops it quietly (resolves); a server silent for too long rejects.
    */
   async askStream(
     request: AskRequest,
     onEvent: (event: AskStreamEvent) => void,
     signal?: AbortSignal,
   ): Promise<void> {
-    const response = await fetch(this.base + '/ask/stream', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-      body: JSON.stringify(request),
-      signal,
-    });
-    if (!response.ok || !response.body) throw new Error(`ask/stream failed: ${response.status}`);
+    if (signal?.aborted) return;
+    // Our own controller: aborted by the caller's signal, or by a server that goes quiet.
+    const controller = new AbortController();
+    const stop = () => controller.abort();
+    signal?.addEventListener('abort', stop);
+    let stalled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const wait = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        stalled = true;
+        controller.abort();
+      }, this.idleMs);
+    };
 
-    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-    let buffer = '';
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += value;
-      // Events are separated by a blank line; keep an unfinished one for the next chunk.
-      const events = buffer.split(/\r?\n\r?\n/);
-      buffer = events.pop() ?? '';
-      for (const raw of events) {
-        if (parseEvent(raw, onEvent) === 'done') return;
+    try {
+      wait();
+      const response = await fetch(this.base + '/ask/stream', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+        body: JSON.stringify(request),
+        signal: controller.signal,
+      });
+      if (!response.ok || !response.body) {
+        throw new Error(`ask/stream failed: ${response.status}`);
       }
+
+      const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = '';
+      for (;;) {
+        wait();
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += value;
+        // Events are separated by a blank line; keep an unfinished one for the next chunk.
+        const events = buffer.split(/\r?\n\r?\n/);
+        buffer = events.pop() ?? '';
+        for (const raw of events) {
+          if (parseEvent(raw, onEvent) === 'done') return;
+        }
+      }
+      if (buffer.trim()) parseEvent(buffer, onEvent);
+    } catch (error) {
+      if (stalled) throw new Error('ask/stream stalled');
+      if (signal?.aborted) return;
+      throw error;
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', stop);
     }
-    if (buffer.trim()) parseEvent(buffer, onEvent);
   }
 
   /* ---------- quiz ---------- */

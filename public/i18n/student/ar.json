@@ -83,6 +83,7 @@
     "placeholder": "اسأل أي شيء عن كتابك...",
     "attachPdf": "إرفاق PDF",
     "send": "إرسال الرسالة",
+    "stop": "إيقاف الإجابة",
     "disclaimer": "قد يخطئ Latriva. تحقّق من المعلومات المهمة في كتابك.",
     "thinking": "Latriva يكتب الإجابة…",
     "emptyTitle": "اسأل أي شيء عن {{ book }}",

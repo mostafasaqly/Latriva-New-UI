@@ -43,6 +43,8 @@ export interface QuizQuestion {
   readonly chapterId: string;
   /** Why the right answer is right (shown on the results page). */
   readonly explanation?: string;
+  /** The AI service has marked the student's answer (it is not sent again). */
+  readonly marked?: true;
 }
 
 /** A quiz being taken (or just finished). */

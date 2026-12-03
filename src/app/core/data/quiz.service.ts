@@ -44,6 +44,9 @@ export class QuizService {
   /** What the last quiz was made from, so "Start again" asks for the same kind. */
   private mode: 'draft' | 'weak' = 'draft';
   private countRun = 0;
+  private countKey = '';
+  /** Passages per book and chapter list: they do not change, so each is asked once. */
+  private readonly counts = new Map<string, Promise<number>>();
 
   readonly library = this.lib.books;
   readonly libraryState = this.lib.state;
@@ -197,6 +200,9 @@ export class QuizService {
   }
 
   answer(option: number): void {
+    const session = this._session();
+    // Already marked by the AI service (a finish that half failed): the answer is final.
+    if (session?.questions[session.current]?.marked) return;
     this.updateSession((s) => ({
       ...s,
       answers: s.answers.map((a, i) => (i === s.current ? option : a)),
@@ -210,42 +216,53 @@ export class QuizService {
     }));
   }
 
-  /** Sends the answers to be marked, then reads the results. Resolves once they are shown. */
+  /**
+   * Sends the answers to be marked, then reads the results. Resolves once they are shown.
+   * Answers that could not be marked make it reject; the ones that were are kept, so calling
+   * it again sends only the rest (none is marked twice).
+   */
   async finish(): Promise<void> {
     const session = this._session();
     if (!session || session.finishedAt || !session.remoteId) return;
+    const remoteId = session.remoteId;
+    const toMark = (q: QuizQuestion, i: number) =>
+      session.answers[i] !== null && q.remoteId !== undefined && !q.marked;
     this._status.set('finishing');
-    try {
-      const remoteId = session.remoteId;
-      const marked = await Promise.all(
-        session.questions.map((q, i) => {
-          const answer = session.answers[i];
-          return answer === null || q.remoteId === undefined
-            ? null
-            : this.api.evaluate({
-                quiz_session_id: remoteId,
-                question_id: q.remoteId,
-                student_answer: LETTERS[answer],
-              });
-        }),
-      );
-      const results = await this.api.quizResults(remoteId).catch(() => null);
-      const questions = session.questions.map((q, i) => {
-        const fromResults = results?.questions.find((r) => r.id === q.remoteId);
-        const correct = marked[i]?.correct_answer ?? fromResults?.correct_answer;
-        const explanation = marked[i]?.explanation ?? fromResults?.explanation ?? undefined;
-        return {
-          ...q,
-          correctIndex: correct ? optionIndex(correct, q.options) : q.correctIndex,
-          ...(explanation ? { explanation } : {}),
-        };
-      });
-      this.saveSession({ ...session, questions, finishedAt: new Date().toISOString() });
-      this._status.set('idle');
-    } catch (error) {
-      this._status.set('error');
-      throw error;
-    }
+
+    const marked = await Promise.allSettled(
+      session.questions.map((q, i) =>
+        toMark(q, i)
+          ? this.api.evaluate({
+              quiz_session_id: remoteId,
+              question_id: q.remoteId!,
+              student_answer: LETTERS[session.answers[i]!],
+            })
+          : Promise.resolve(null),
+      ),
+    );
+    const results = await this.api.quizResults(remoteId).catch(() => null);
+    const questions = session.questions.map((q, i): QuizQuestion => {
+      const outcome = marked[i];
+      const evaluation = outcome.status === 'fulfilled' ? outcome.value : null;
+      const fromResults = results?.questions.find((r) => r.id === q.remoteId);
+      const correct = evaluation?.correct_answer ?? fromResults?.correct_answer;
+      const explanation =
+        evaluation?.explanation ?? fromResults?.explanation ?? q.explanation ?? undefined;
+      return {
+        ...q,
+        correctIndex: correct ? optionIndex(correct, q.options) : q.correctIndex,
+        ...(explanation ? { explanation } : {}),
+        ...(evaluation || q.marked ? { marked: true as const } : {}),
+      };
+    });
+    const failed = questions.some((q, i) => toMark(q, i));
+    this.saveSession({
+      ...session,
+      questions,
+      ...(failed ? {} : { finishedAt: new Date().toISOString() }),
+    });
+    this._status.set(failed ? 'error' : 'idle');
+    if (failed) throw new Error('Some answers could not be marked');
   }
 
   /** "Try again": a new quiz on the same books, chapters, level and size. */
@@ -314,19 +331,31 @@ export class QuizService {
   private async countPassages(
     parts: readonly { book: string; chapters: readonly number[] }[],
   ): Promise<void> {
+    // The library also changes when chapters load: nothing to do if the choice is the same.
+    const key = parts.map((p) => `${p.book}:${p.chapters.join(',')}`).join('|');
+    if (key === this.countKey) return;
+    this.countKey = key;
     const run = ++this.countRun;
     this._available.set(null);
     if (!parts.length) return;
     try {
-      const counts = await Promise.all(
-        parts.map((p) => this.api.chunkCount(p.book, p.chapters)),
-      );
-      if (run === this.countRun) {
-        this._available.set(counts.reduce((sum, c) => sum + c.available_chunks, 0));
-      }
+      const counts = await Promise.all(parts.map((p) => this.countOf(p.book, p.chapters)));
+      if (run === this.countRun) this._available.set(counts.reduce((sum, n) => sum + n, 0));
     } catch {
-      // Unknown: no warning is shown.
+      // Unknown: no warning is shown, and the next change asks again.
+      if (run === this.countRun) this.countKey = '';
     }
+  }
+
+  private countOf(book: string, chapters: readonly number[]): Promise<number> {
+    const key = `${book}:${chapters.join(',')}`;
+    let pending = this.counts.get(key);
+    if (!pending) {
+      pending = this.api.chunkCount(book, chapters).then((res) => res.available_chunks);
+      pending.catch(() => this.counts.delete(key));
+      this.counts.set(key, pending);
+    }
+    return pending;
   }
 
   private async run(make: (phone: string) => Promise<QuizSession>): Promise<void> {

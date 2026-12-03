@@ -83,6 +83,7 @@
     "placeholder": "Ask anything about your book...",
     "attachPdf": "Attach PDF",
     "send": "Send message",
+    "stop": "Stop the answer",
     "disclaimer": "Latriva can make mistakes. Check important facts in your book.",
     "thinking": "Latriva is writing an answer…",
     "emptyTitle": "Ask anything about {{ book }}",

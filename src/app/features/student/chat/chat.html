@@ -29,6 +29,9 @@
         >
           <app-icon name="menu" />
         </button>
+        <a class="head__back" [routerLink]="home" [attr.aria-label]="t('backToDashboard')">
+          <app-icon class="flip-rtl" name="arrow-left" [size]="18" />
+        </a>
         <div class="head__titles">
           <h1 class="head__title">
             <bdi>{{ active()?.title ?? t('untitled') }}</bdi>

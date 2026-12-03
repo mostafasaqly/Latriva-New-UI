@@ -75,8 +75,11 @@ export class ReviewService {
     }));
   }
 
+  /** Another language remakes the sheet at once: it is the same review, only translated. */
   setLanguage(language: Language): void {
+    if (language === this._draft().language) return;
     this._draft.update((draft) => ({ ...draft, language }));
+    void this.generate();
   }
 
   /** Makes a new sheet from the draft. Resolves once it is shown (or failed). */

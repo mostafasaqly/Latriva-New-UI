@@ -56,6 +56,18 @@ describe('ReviewService', () => {
     expect(service.sheet().recap).toBe('Recap 0');
   });
 
+  it('remakes the sheet in the new language as soon as it is picked', async () => {
+    const service = TestBed.inject(ReviewService);
+    await settle();
+    await settle();
+    service.setLanguage('ar');
+    await settle();
+    await settle();
+    expect(api.reviews).toHaveBeenLastCalledWith('General_Surgery_2021', 'ar');
+    expect(api.bookReview).toHaveBeenLastCalledWith('General_Surgery_2021', 'ar');
+    expect(service.sheet().language).toBe('ar');
+  });
+
   it('flags a sheet that could not be made', async () => {
     api.bookReview.mockRejectedValue(new Error('down'));
     const service = TestBed.inject(ReviewService);

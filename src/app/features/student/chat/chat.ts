@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { provideTranslocoScope, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { map } from 'rxjs';
 import { ROLE_HOME } from '@core/auth/role';
@@ -34,6 +34,7 @@ import { QuizMessage } from './quiz-message';
 @Component({
   selector: 'app-student-chat',
   imports: [
+    RouterLink,
     TranslocoDirective,
     Icon,
     LanguageSwitch,

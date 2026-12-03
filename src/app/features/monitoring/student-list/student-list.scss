@@ -1,0 +1,129 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field--search {
+  flex: 1 1 240px;
+}
+
+.field--grade {
+  flex: 0 1 208px;
+
+  @container page (width < 640px) {
+    flex-grow: 1;
+  }
+}
+
+.field__label {
+  color: var(--color-text-muted);
+}
+
+.search {
+  position: relative;
+}
+
+.search__icon {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  color: var(--color-text-subtle);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search__input,
+.select {
+  @include mx.type(sm);
+  height: 40px;
+  padding-block: 0;
+}
+
+.search__input {
+  padding-inline: 36px 12px;
+}
+
+.select {
+  padding-inline-start: 12px;
+}
+
+.status-filter {
+  // The four pills stay on one line; the bar scrolls on very narrow screens.
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* ---------- linked students ---------- */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.block__count {
+  @include mx.type(xs, medium);
+  color: var(--color-text-muted);
+}
+
+.students {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  // An odd last card takes the whole row (Stitch: parent with three children).
+  > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  @container page (width < 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.empty__title {
+  @include mx.type(sm, bold);
+  color: var(--color-text);
+}
+
+.empty__text {
+  @include mx.type(xs);
+  max-width: 360px;
+  margin-bottom: 8px;
+  color: var(--color-text-muted);
+}

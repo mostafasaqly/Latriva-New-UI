@@ -1,4 +1,4 @@
- ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |# Latriva — Pages checklist (Stitch → Angular)
+# Latriva — Pages checklist (Stitch → Angular)
 
 Source of truth: Stitch project **Smart Learning Platform** (`8485651331029543323`).
 Pages are built in this exact order; the next page starts only when the current row is fully checked.
@@ -40,21 +40,25 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 | 14 | Subscription | Subscription | `/student/subscription` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 15 | Settings *(no Stitch screen — follows Admin Settings)* | — | `/student/settings` | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-## 3. Teacher (3)
+## 3. Teacher (5)
 
 | # | Page | Stitch screen | Route | Built | Visual | Responsive | RTL | Quality |
 |---|------|---------------|-------|:-----:|:------:|:----------:|:---:|:-------:|
-| 1 | Teacher Overview | Teacher Overview & Student Monitoring | `/teacher/overview` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 2 | Teacher Student Details | Teacher Student Details (Ahmed Fawzy) | `/teacher/students/:id` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 3 | Teacher Library | ⚠️ no "Library" screen in Stitch (closest: Teacher Link Requests) | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 1 | Teacher Overview | Teacher Overview & Student Monitoring | `/teacher/overview` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 2 | Teacher Student Details | Teacher Student Details (Ahmed Fawzy) | `/teacher/students/:id` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 3 | Teacher Students *(no Stitch screen — list from the overview)* | — | `/teacher/students` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 4 | Teacher Link Requests | Teacher Link Requests | `/teacher/link-requests` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 5 | Teacher Settings *(no Stitch screen — follows Student Settings)* | — | `/teacher/settings` | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-## 4. Parent (3)
+## 4. Parent (5)
 
 | # | Page | Stitch screen | Route | Built | Visual | Responsive | RTL | Quality |
 |---|------|---------------|-------|:-----:|:------:|:----------:|:---:|:-------:|
-| 1 | Parent Overview | Parent Overview & Student Monitoring | `/parent/overview` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 2 | Parent Student Details | Parent Student Details (Yusuf Hassan) | `/parent/children/:id` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 3 | Parent Library | ⚠️ no "Library" screen in Stitch (closest: Parent Link Requests) | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 1 | Parent Overview | Parent Overview & Student Monitoring | `/parent/overview` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 2 | Parent Student Details | Parent Student Details (Yusuf Hassan) | `/parent/children/:id` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 3 | Parent Children *(no Stitch screen — list from the overview)* | — | `/parent/children` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 4 | Parent Link Requests | Parent Link Requests | `/parent/link-requests` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 5 | Parent Settings *(no Stitch screen — follows Student Settings)* | — | `/parent/settings` | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## 5. Admin (12)
 
@@ -140,6 +144,18 @@ Recorded here so later pages reuse them instead of rebuilding.
 | Account menu: Settings link (neutral) above Sign out (danger) | top bar, every role |
 | Auth layout reads route data `authPanel` / `authTabs` from the deepest route (tabs hidden on side pages) | auth pages |
 | Global form classes `.label` `.input` `.checkbox` `.field-error` `.link` (`styles/_forms.scss`) | every form |
+| `features/monitoring`: `MonitoringOverview` + `StudentDetails` (one page for teacher and parent; role from route data, role texts as `key.teacher` / `key.parent`), `li[appStudentCard]` | teacher + parent overview / details |
+| `MonitoringService` + `mock/monitoring.mock.ts` (students linked to the signed-in role, status bands <60 / 85+, class totals, week sum, quizzes newest first, weak chapters lowest first) | teacher + parent pages |
+| `app-avatar` (tinted initial circle, size input) | monitoring lists; admin users later |
+| `roleRoutes` puts `role` in the data of every shell child (nav and extra routes) | pages shared by several roles |
+| `BarChart` `[solid]` (every bar in brand colour) | totals without a highlighted day |
+| Sidebar link card for teacher / parent (“Link a student” / “Link a child” → Link Requests) | teacher + parent shell |
+| Icons `chevron-right`, `chevron-left`, `info` | links with chevrons, notices |
+| `shared/components/account-forms`: `ProfileForm` (`[withGrade]`), `PasswordForm` (moved from student settings, keys in root `settings.*`) | student / teacher / parent settings |
+| `StudentList` (search, grade, performance filters, empty state) | monitoring overview, Students / Children |
+| `LinkRequestsService` + `mock/link-requests.mock.ts` (send, duplicate check, cancel pending, saved per role) | link requests |
+| `app-request-progress` (Submitted → Admin review → Linked stepper) | link requests |
+| `MonitorSettingsService` (teacher / parent notification switches, saved per role) | teacher + parent settings |
 
 ## Notes / differences kept on purpose
 - **Sign Up — mobile/tablet (≤ 900px):** Stitch stacks the full brand panel above the form, which pushes the form off the first screen. We hide the brand panel at ≤ 900px and show the form first.
@@ -195,3 +211,10 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Student Settings — no Stitch screen:** built on request, in the layout of “Admin Settings” (one card per topic, toggle rows, account actions last). Sections: Profile (name, email, grade), Language, Study preferences (daily goal, reminder time), Notifications, Privacy (share progress with linked parents/teachers), Account security (change password inline, sign out).
 - **Student Settings — behaviour:** profile changes update the name in the top bar; the daily goal changes the goal lines on the dashboard and in analytics; the reminder time is disabled while the daily reminder is off. Everything is kept locally until the API exists; changing the password only validates (current, 8+ characters, matching) and reports success.
 - **Top bar (all roles) — not drawn in Stitch beyond the bar itself:** the bell opens a notifications panel (full width under the bar on phones); the search lists matching pages, books and chapters (Arabic matches page names; book and chapter titles are English). As in Stitch, the search field is hidden on phones.
+- **Teacher / Parent — one implementation:** the four Stitch screens share one layout, so both roles use `features/monitoring`. Copy that only fits one role is split per role (parent: “Children”, “Your children”, “All children” instead of the Stitch “Students” wording).
+- **Teacher / Parent — shell:** the Stitch sidebars list pages that are not planned (Classes, Assignments, Reports / Weekly reports, Quiz results…) and a breadcrumb top bar. We keep our nav (Overview, Students/Children, Link Requests, Settings) and the shared top bar (search, language, notifications, account). The Stitch “Create a class” card becomes “Link a student” (no classes in the product); the parent “Link a child” card follows Stitch. Both open Link Requests.
+- **Teacher / Parent — data:** mock figures add up to the Stitch numbers (74%, 3h 34m / 3h 22m, report averages). Week charts show the last 7 days ending today (weekday labels follow the date), quiz times are relative.
+- **Teacher / Parent — behaviour (not drawn in Stitch):** search / grade / performance filters work together with an empty state and “Clear filters”; an odd last student card spans the row (as on the parent screen); “View report” opens the details page at the report; “Download report” opens print (Save as PDF); “Send report by email” is simulated until the API exists (button turns to “Report sent” with a status line); an unknown or unlinked student id shows “Student not found”.
+- **Teacher / Parent — Students / Children:** no Stitch screen; the page reuses the overview list (filters, cards) with a “Link a student / child” button. Details pages keep that nav item highlighted.
+- **Teacher / Parent — Link Requests:** requests are listed newest first (Stitch shows approved before rejected); a request sent just now reads “This minute” instead of “Just now”. Not drawn in Stitch: form validation (email or student ID like ST-10234), duplicate pending request check, cancel confirm dialog, “Request again” refills the form, “View linked accounts” opens Students / Children. The parent “Class” field becomes “Your relationship”.
+- **Teacher / Parent — Settings:** no Stitch screen; same cards as Student Settings (profile without grade, language, notifications, security).

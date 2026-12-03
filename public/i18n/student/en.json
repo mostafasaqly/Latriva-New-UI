@@ -573,13 +573,7 @@
     "subtitle": "Manage your profile, study preferences, notifications and account.",
     "profile": {
       "title": "Profile",
-      "text": "How your name appears to you and to the parents and teachers you are linked with.",
-      "name": "Full name",
-      "email": "Email",
-      "grade": "Grade",
-      "gradeValue": "Grade {{ n }}",
-      "save": "Save changes",
-      "saved": "Changes saved."
+      "text": "How your name appears to you and to the parents and teachers you are linked with."
     },
     "language": {
       "title": "Language",
@@ -624,14 +618,6 @@
       "changePassword": "Change password",
       "signOut": "Sign out",
       "changed": "Your password was changed."
-    },
-    "password": {
-      "current": "Current password",
-      "next": "New password",
-      "confirm": "Repeat new password",
-      "mismatch": "The passwords do not match.",
-      "save": "Update password",
-      "cancel": "Cancel"
     }
   }
 }

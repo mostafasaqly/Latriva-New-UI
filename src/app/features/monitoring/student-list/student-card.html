@@ -1,0 +1,49 @@
+<ng-container *transloco="let t; prefix: 'monitoring'">
+  @let s = student();
+  <div class="head">
+    <app-avatar [name]="s.name" [tone]="s.tone" [size]="40" />
+    <div class="id">
+      <h3 class="name"><bdi>{{ s.name }}</bdi></h3>
+      <p class="grade">{{ t('grade', { grade: s.grade }) }}</p>
+    </div>
+    <span class="chip" [class]="'tone-' + statusTone[s.status]">
+      {{ t('status.' + s.status) }}
+    </span>
+  </div>
+
+  <div class="meter">
+    <span class="meter__label">{{ t('accuracy') }}</span>
+    <span class="meter__value" dir="ltr">
+      <strong>{{ s.accuracy }}%</strong>
+      <span class="delta" [class.is-down]="s.accuracyDelta < 0">
+        {{ signed(s.accuracyDelta) }}
+      </span>
+    </span>
+  </div>
+  <app-progress-bar
+    [value]="s.accuracy"
+    [tone]="statusTone[s.status]"
+    [label]="t('accuracyOf', { name: s.name })"
+  />
+
+  <dl class="facts">
+    <div class="fact">
+      <dt>{{ t('thisWeek') }}</dt>
+      <dd>{{ t('duration', hm(s.weekMinutes)) }}</dd>
+    </div>
+    <div class="fact">
+      <dt>{{ t('quizzes') }}</dt>
+      <dd>{{ s.quizzes.length }}</dd>
+    </div>
+    <div class="fact">
+      <dt>{{ t('streak') }}</dt>
+      <dd>{{ t('days.' + plural(s.streakDays), { count: s.streakDays }) }}</dd>
+    </div>
+  </dl>
+
+  <a appButton variant="outline" size="sm" class="cta" [block]="true" [routerLink]="link()">
+    {{ t('overview.viewDetails') }}
+    <span class="visually-hidden">: {{ s.name }}</span>
+    <app-icon class="flip-rtl" name="chevron-right" [size]="16" />
+  </a>
+</ng-container>

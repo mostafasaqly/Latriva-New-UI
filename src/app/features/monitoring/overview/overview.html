@@ -1,0 +1,156 @@
+<ng-container *transloco="let t; prefix: 'monitoring'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle.' + role) }}</p>
+  </header>
+
+  <!-- KPIs -->
+  <section class="kpis" [attr.aria-label]="t('overview.kpisLabel')">
+    <app-stat-card
+      layout="inline"
+      icon="users"
+      tone="primary"
+      [label]="t('overview.kpis.students.' + role)"
+      [value]="totals().students"
+    />
+    <app-stat-card
+      layout="inline"
+      icon="trending-up"
+      tone="success"
+      [label]="t('overview.kpis.accuracy')"
+      [value]="totals().averageAccuracy + '%'"
+    />
+    <app-stat-card
+      layout="inline"
+      icon="clock"
+      tone="primary"
+      [label]="t('overview.kpis.studyTime')"
+      [value]="t('duration', hm(totals().averageMinutes))"
+    />
+    <app-stat-card
+      layout="inline"
+      icon="alert"
+      tone="warning"
+      [label]="t('overview.kpis.attention')"
+      [value]="totals().needAttention"
+    />
+  </section>
+
+  <app-student-list />
+
+  <!-- Performance + study activity -->
+  <div class="row">
+    <section class="card panel" aria-labelledby="ranking-title">
+      <h2 class="card__title" id="ranking-title">{{ t('overview.ranking.title') }}</h2>
+      <p class="card__subtitle">{{ t('overview.ranking.subtitle') }}</p>
+      <ul class="ranking">
+        @for (s of ranking(); track s.id) {
+          <li class="ranking__row">
+            <span class="ranking__name"><bdi>{{ s.name }}</bdi></span>
+            <app-progress-bar
+              class="ranking__bar"
+              [value]="s.accuracy"
+              [tone]="statusTone[s.status]"
+              [label]="t('accuracyOf', { name: s.name })"
+            />
+            <span class="ranking__value" dir="ltr">{{ s.accuracy }}%</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="card panel" aria-labelledby="activity-title">
+      <h2 class="card__title" id="activity-title">{{ t('overview.activity.title') }}</h2>
+      <p class="card__subtitle">{{ t('overview.activity.subtitle') }}</p>
+      <app-bar-chart
+        class="activity"
+        [solid]="true"
+        [data]="weekBars()"
+        [ariaLabel]="t('overview.activity.subtitle')"
+      />
+    </section>
+  </div>
+
+  <!-- Recent quizzes + weak chapters -->
+  <div class="row">
+    <section class="card panel" aria-labelledby="quizzes-title">
+      <h2 class="card__title" id="quizzes-title">{{ t('overview.quizzes.title') }}</h2>
+      <ul class="quizzes">
+        @for (quiz of recentQuizzes(); track quiz.id) {
+          <li class="quiz">
+            <app-avatar [name]="quiz.student.name" [tone]="quiz.student.tone" [size]="32" />
+            <div class="quiz__text">
+              <p class="quiz__name"><bdi>{{ quiz.student.name }}</bdi></p>
+              <p class="quiz__meta">
+                <bdi>{{ quiz.subject }}</bdi> · {{ quiz.at | relativeTime }}
+              </p>
+            </div>
+            <span class="chip" [class]="'tone-' + scoreTone(quiz.score)" dir="ltr">
+              {{ quiz.score }}%
+            </span>
+          </li>
+        } @empty {
+          <li class="none">{{ t('overview.quizzes.empty') }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="card panel" aria-labelledby="weak-title">
+      <h2 class="card__title" id="weak-title">{{ t('overview.weak.title') }}</h2>
+      <p class="card__subtitle">{{ t('overview.weak.subtitle') }}</p>
+      <ul class="weak">
+        @for (item of weakChapters(); track item.student.id + item.id) {
+          <li>
+            <p class="weak__row">
+              <span>
+                <bdi class="weak__name">{{ item.title }}</bdi>
+                <span class="weak__who"> · <bdi>{{ firstName(item.student.name) }}</bdi></span>
+              </span>
+              <span class="weak__value" dir="ltr">{{ item.accuracy }}%</span>
+            </p>
+            <app-progress-bar class="weak__bar" tone="warning" [value]="item.accuracy" [label]="item.title" />
+          </li>
+        } @empty {
+          <li class="none">{{ t('overview.weak.empty') }}</li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <!-- Weekly reports -->
+  <section class="card panel reports" aria-labelledby="reports-title">
+    <header class="card__header reports__head">
+      <h2 class="card__title" id="reports-title">{{ t('overview.reports.title') }}</h2>
+      <p class="card__subtitle">{{ reportRange() }}</p>
+    </header>
+    <ul class="reports__list">
+      @for (s of students(); track s.id) {
+        <li class="report">
+          <div class="report__text">
+            <p class="report__name"><bdi>{{ s.name }}</bdi></p>
+            <p class="report__meta">
+              {{
+                t('overview.reports.meta', {
+                  time: t('duration', hm(s.weekMinutes)),
+                  quizzes: t('quizCount.' + plural(s.quizzes.length), { count: s.quizzes.length }),
+                  average: s.quizAverage,
+                })
+              }}
+            </p>
+          </div>
+          <a
+            appButton
+            variant="outline"
+            size="sm"
+            class="report__cta"
+            [routerLink]="[detailsBase, s.id]"
+            fragment="report"
+          >
+            {{ t('overview.reports.view') }}
+            <span class="visually-hidden">: {{ s.name }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+</ng-container>

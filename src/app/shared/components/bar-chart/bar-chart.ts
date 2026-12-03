@@ -102,7 +102,8 @@ export interface BarDatum {
       background: var(--color-primary-soft-border);
     }
 
-    .bar.is-highlighted {
+    .bar.is-highlighted,
+    :host(.bars--solid) .bar {
       background: var(--color-primary);
     }
 
@@ -142,12 +143,14 @@ export interface BarDatum {
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { role: 'figure', '[attr.aria-label]': 'ariaLabel()' },
+  host: { role: 'figure', '[attr.aria-label]': 'ariaLabel()', '[class.bars--solid]': 'solid()' },
 })
 export class BarChart {
   readonly data = input.required<readonly BarDatum[]>();
   /** Index of the emphasised bar (e.g. today). Defaults to the last one. */
   readonly highlight = input<number>();
+  /** Every bar in the solid colour (totals where no single day stands out). */
+  readonly solid = input(false);
   readonly goal = input<number>();
   readonly goalLabel = input<string>();
   readonly ariaLabel = input.required<string>();

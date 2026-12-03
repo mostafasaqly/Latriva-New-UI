@@ -63,7 +63,19 @@
       "chapters": "Chapters"
     },
     "searchEmpty": "No results for “{{ query }}”",
-    "searchCount": "Results: {{ count }}"
+    "searchCount": "Results: {{ count }}",
+    "linkCard": {
+      "teacher": {
+        "title": "Link a student",
+        "text": "Use their email or student ID.",
+        "cta": "Add student"
+      },
+      "parent": {
+        "title": "Link a child",
+        "text": "Use their email or student ID.",
+        "cta": "Add child"
+      }
+    }
   },
   "placeholder": {
     "text": "This page is not built yet. Its design is in the Stitch project."
@@ -93,6 +105,24 @@
       "linkRequest": "{{ name }} wants to link with your account",
       "studentAlert": "{{ name }} is struggling with {{ chapter }}",
       "payment": "New payment received: {{ amount }}"
+    }
+  },
+  "settings": {
+    "profile": {
+      "name": "Full name",
+      "email": "Email",
+      "grade": "Grade",
+      "gradeValue": "Grade {{ n }}",
+      "save": "Save changes",
+      "saved": "Changes saved."
+    },
+    "password": {
+      "current": "Current password",
+      "next": "New password",
+      "confirm": "Repeat new password",
+      "mismatch": "The passwords do not match.",
+      "save": "Update password",
+      "cancel": "Cancel"
     }
   }
 }

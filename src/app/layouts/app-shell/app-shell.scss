@@ -10,7 +10,10 @@
 .skip-link {
   position: absolute;
   inset-inline-start: 16px;
-  top: -48px;
+  top: 0;
+  // Hidden by its own height, so a label that wraps (Arabic) stays off-screen too.
+  transform: translateY(calc(-100% - 8px));
+  white-space: nowrap;
   z-index: calc(var(--z-drawer) + 1);
   padding: 8px 12px;
   border-radius: var(--radius-input);
@@ -19,6 +22,7 @@
 
   &:focus {
     top: 16px;
+    transform: none;
   }
 }
 

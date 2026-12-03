@@ -1,0 +1,68 @@
+<ng-container *transloco="let t; prefix: 'monitoring.settings'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle') }}</p>
+  </header>
+
+  <section appSettingsSection [heading]="t('profile.title')" [description]="t('profile.text.' + role)">
+    <app-profile-form />
+  </section>
+
+  <section appSettingsSection [heading]="t('language.title')" [description]="t('language.text')">
+    <app-segmented
+      sectionAction
+      size="sm"
+      role="group"
+      [attr.aria-label]="t('language.title')"
+      [items]="languages"
+      [value]="languageService.language()"
+      (valueChange)="setLanguage($event)"
+    />
+  </section>
+
+  <section appSettingsSection [heading]="t('notifications.title')">
+    @for (key of notificationKeys; track key) {
+      <app-setting-row
+        #row
+        [heading]="t('notifications.' + key + '.title')"
+        [hint]="t('notifications.' + key + '.hint.' + role)"
+      >
+        <app-switch
+          [label]="t('notifications.' + key + '.title')"
+          [describedBy]="row.rowId + '-hint'"
+          [checked]="notifications()[key]"
+          (checkedChange)="store.set(key, $event)"
+        />
+      </app-setting-row>
+    }
+  </section>
+
+  <section appSettingsSection [heading]="t('security.title')" [description]="t('security.text')">
+    <div sectionAction class="security__actions">
+      @if (!passwordOpen()) {
+        <button appButton variant="outline" size="sm" type="button" (click)="openPassword()">
+          {{ t('security.changePassword') }}
+        </button>
+      }
+      <button
+        appButton
+        variant="outline"
+        size="sm"
+        type="button"
+        class="sign-out"
+        (click)="signOut()"
+      >
+        {{ t('security.signOut') }}
+      </button>
+    </div>
+    @if (passwordOpen()) {
+      <app-password-form (done)="closePassword($event)" />
+    }
+    @if (passwordChanged()) {
+      <p class="security__status" role="status">
+        <app-icon name="check-circle" [size]="16" />
+        {{ t('security.changed') }}
+      </p>
+    }
+  </section>
+</ng-container>

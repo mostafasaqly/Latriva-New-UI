@@ -1,0 +1,102 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.id {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  @include mx.type(base, bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+.grade {
+  @include mx.type(xs);
+  color: var(--color-text-muted);
+}
+
+.meter {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.meter__label {
+  @include mx.type(xs);
+  color: var(--color-text-muted);
+}
+
+.meter__value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+
+  strong {
+    @include mx.type(base, bold);
+    color: var(--color-text);
+  }
+}
+
+.delta {
+  @include mx.type(xs, semibold);
+  color: var(--color-success-strong);
+
+  &.is-down {
+    color: var(--color-danger-strong);
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  text-align: center;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse; // value above its label, as drawn
+  min-width: 0;
+
+  dt {
+    @include mx.type(xs);
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    @include mx.type(sm, bold);
+    margin: 0;
+    color: var(--color-text);
+  }
+}
+
+.cta {
+  gap: 4px;
+  margin-top: auto;
+}

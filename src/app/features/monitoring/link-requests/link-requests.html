@@ -1,0 +1,185 @@
+<ng-container *transloco="let t; prefix: 'monitoring'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('requests.title') }}</h1>
+    <p class="intro__text">{{ t('requests.subtitle.' + role) }}</p>
+  </header>
+
+  <aside class="notice">
+    <app-icon class="notice__icon" name="info" [size]="20" />
+    <p>{{ t('requests.notice.' + role) }}</p>
+  </aside>
+
+  <!-- New request -->
+  <section class="card form-card" id="request-form" aria-labelledby="request-form-title">
+    <h2 class="card__title" id="request-form-title">{{ t('requests.form.title.' + role) }}</h2>
+    <p class="card__subtitle">{{ t('requests.form.subtitle') }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="send()" novalidate>
+      <div class="fields">
+        <div class="field">
+          <label class="label" for="request-name">{{ t('requests.form.name.' + role) }}</label>
+          <input
+            id="request-name"
+            class="input"
+            formControlName="name"
+            autocomplete="off"
+            [placeholder]="t('requests.form.namePlaceholder.' + role)"
+            [attr.aria-invalid]="!!error('name')"
+            [attr.aria-describedby]="error('name') ? 'request-name-error' : null"
+          />
+          @if (error('name')) {
+            <p class="field-error" id="request-name-error">{{ t('requests.form.errors.name') }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="label" for="request-contact">{{ t('requests.form.contact.' + role) }}</label>
+          <input
+            id="request-contact"
+            class="input"
+            formControlName="contact"
+            autocomplete="off"
+            dir="ltr"
+            [placeholder]="t('requests.form.contactPlaceholder.' + role)"
+            [attr.aria-invalid]="!!error('contact')"
+            [attr.aria-describedby]="error('contact') ? 'request-contact-error' : null"
+          />
+          @if (error('contact'); as kind) {
+            <p class="field-error" id="request-contact-error">
+              {{ t('requests.form.errors.contact.' + kind) }}
+            </p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="label" for="request-target">{{ t('requests.form.target.' + role) }}</label>
+          <div class="select-field">
+            <select id="request-target" class="input" formControlName="target">
+              @for (target of targets; track target) {
+                <option [value]="target">{{ targetLabel(target, t) }}</option>
+              }
+            </select>
+            <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="request-message">{{ t('requests.form.message') }}</label>
+        <textarea
+          id="request-message"
+          class="input message"
+          rows="3"
+          maxlength="500"
+          formControlName="message"
+          [placeholder]="t('requests.form.messagePlaceholder.' + role)"
+        ></textarea>
+      </div>
+
+      <div class="actions">
+        <button appButton type="submit" class="send">
+          <app-icon class="flip-rtl" name="send" [size]="16" />
+          {{ t('requests.form.send') }}
+        </button>
+        <p class="actions__note" role="status">
+          @switch (result()) {
+            @case ('sent') {
+              <span class="is-ok">
+                <app-icon name="check-circle" [size]="16" />
+                {{ t('requests.form.sent') }}
+              </span>
+            }
+            @case ('duplicate') {
+              <span class="is-error">{{ t('requests.form.duplicate') }}</span>
+            }
+            @default {
+              {{ t('requests.form.note') }}
+            }
+          }
+        </p>
+      </div>
+    </form>
+  </section>
+
+  <!-- Requests -->
+  <section class="block" aria-labelledby="requests-title">
+    <header class="block__head">
+      <h2 class="section-title" id="requests-title">{{ t('requests.list.title') }}</h2>
+      <p class="block__count">
+        {{ t('requests.list.count.' + plural(requests().length), { count: requests().length }) }}
+      </p>
+    </header>
+
+    <ul class="requests">
+      @for (request of requests(); track request.id) {
+        <li class="card request">
+          <div class="request__head">
+            <app-avatar [name]="request.name" [size]="40" />
+            <div class="request__id">
+              <h3 class="request__name"><bdi>{{ request.name }}</bdi></h3>
+              <p class="request__meta">
+                <bdi>{{ targetLabel(request.target, t) }}</bdi> · <bdi dir="ltr">{{ request.contact }}</bdi>
+              </p>
+            </div>
+            <div class="request__status">
+              <span class="request__time">{{ request.at | relativeTime }}</span>
+              <span class="chip" [class]="'tone-' + statusTone[request.status]">
+                {{ t('requests.status.' + request.status) }}
+              </span>
+            </div>
+          </div>
+
+          <app-request-progress [status]="request.status" />
+
+          @if (request.status === 'rejected' && request.reason) {
+            <p class="reason">
+              <strong>{{ t('requests.reasonLabel') }}</strong>
+              {{ t('requests.reasons.' + request.reason) }}
+            </p>
+          }
+
+          <div class="request__actions">
+            @switch (request.status) {
+              @case ('pending') {
+                <button
+                  appButton
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  class="cancel"
+                  (click)="askCancel(request)"
+                >
+                  {{ t('requests.actions.cancel') }}
+                  <span class="visually-hidden">: {{ request.name }}</span>
+                </button>
+              }
+              @case ('approved') {
+                <a appButton size="sm" [routerLink]="studentsLink">
+                  {{ t('requests.actions.viewLinked') }}
+                </a>
+              }
+              @case ('rejected') {
+                <button appButton type="button" size="sm" (click)="retry(request)">
+                  {{ t('requests.actions.retry') }}
+                  <span class="visually-hidden">: {{ request.name }}</span>
+                </button>
+              }
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="card empty">{{ t('requests.list.empty') }}</li>
+      }
+    </ul>
+  </section>
+
+  <app-confirm-dialog
+    [(open)]="cancelOpen"
+    [heading]="t('requests.cancelDialog.title')"
+    [text]="t('requests.cancelDialog.text', { name: cancelling()?.name ?? '' })"
+    [confirmLabel]="t('requests.cancelDialog.confirm')"
+    [cancelLabel]="t('requests.cancelDialog.keep')"
+    [danger]="true"
+    (confirm)="confirmCancel()"
+  />
+</ng-container>

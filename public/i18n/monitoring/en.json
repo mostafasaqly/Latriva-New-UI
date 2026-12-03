@@ -1,0 +1,310 @@
+{
+  "title": "Student monitoring",
+  "subtitle": {
+    "teacher": "Track every linked student across your classes.",
+    "parent": "See how your children are doing at a glance."
+  },
+  "grade": "Grade {{ grade }}",
+  "accuracy": "Accuracy",
+  "accuracyOf": "Accuracy of {{ name }}",
+  "thisWeek": "This week",
+  "quizzes": "Quizzes",
+  "streak": "Streak",
+  "duration": "{{ h }}h {{ m }}m",
+  "days": {
+    "one": "{{ count }} day",
+    "other": "{{ count }} days"
+  },
+  "quizCount": {
+    "one": "{{ count }} quiz",
+    "other": "{{ count }} quizzes"
+  },
+  "status": {
+    "all": "All",
+    "needsAttention": "Needs attention",
+    "onTrack": "On track",
+    "excelling": "Excelling"
+  },
+  "overview": {
+    "kpisLabel": "Summary",
+    "kpis": {
+      "students": {
+        "teacher": "Students",
+        "parent": "Children"
+      },
+      "accuracy": "Average accuracy",
+      "studyTime": "Avg. study time",
+      "attention": "Need attention"
+    },
+    "filters": {
+      "label": "Filter students",
+      "search": {
+        "teacher": "Search students",
+        "parent": "Search children"
+      },
+      "searchPlaceholder": "Search by name",
+      "grade": "Grade",
+      "allGrades": "All grades",
+      "performance": "Performance"
+    },
+    "list": {
+      "teacher": "Linked students",
+      "parent": "Your children"
+    },
+    "count": {
+      "teacher": {
+        "one": "{{ count }} student",
+        "other": "{{ count }} students"
+      },
+      "parent": {
+        "one": "{{ count }} child",
+        "other": "{{ count }} children"
+      }
+    },
+    "viewDetails": "View details",
+    "empty": {
+      "title": "No matches",
+      "text": {
+        "teacher": "No linked student matches these filters.",
+        "parent": "None of your children matches these filters."
+      },
+      "clear": "Clear filters"
+    },
+    "ranking": {
+      "title": "Performance overview",
+      "subtitle": "Average accuracy per student"
+    },
+    "activity": {
+      "title": "Study activity",
+      "subtitle": "Total hours studied per day"
+    },
+    "quizzes": {
+      "title": "Recent quiz results",
+      "empty": "No quizzes this week yet."
+    },
+    "weak": {
+      "title": "Weak chapters",
+      "subtitle": "Lowest accuracy across students",
+      "empty": "No weak chapters right now."
+    },
+    "reports": {
+      "title": "Weekly progress reports",
+      "meta": "{{ time }} studied · {{ quizzes }} · {{ average }}% average",
+      "view": "View report"
+    }
+  },
+  "details": {
+    "back": {
+      "teacher": "All students",
+      "parent": "All children"
+    },
+    "download": "Download report",
+    "activity": {
+      "title": "Study activity",
+      "subtitle": "Minutes studied per day"
+    },
+    "weak": {
+      "title": "Weak chapters",
+      "subtitle": "Chapters that need practice",
+      "empty": "No weak chapters right now. Great work!"
+    },
+    "quizzes": {
+      "title": "Quiz results",
+      "empty": "No quizzes this week yet."
+    },
+    "report": {
+      "title": "Weekly progress report",
+      "summary": "{{ name }} studied for {{ time }} this week and took {{ quizzes }} with an average score of {{ average }}%.",
+      "focus": "Focus next on {{ chapter }}.",
+      "streak": {
+        "one": "{{ count }}-day study streak.",
+        "other": "{{ count }}-day study streak."
+      },
+      "down": "Accuracy dipped compared with last week. A short daily review can help.",
+      "up": "Accuracy is up {{ points }} points on last week. Keep it going.",
+      "steady": "Accuracy held steady compared with last week.",
+      "send": "Send report by email",
+      "sentButton": "Report sent",
+      "sent": {
+        "teacher": "The report was sent to the student's parents.",
+        "parent": "The report was sent to {{ email }}."
+      }
+    },
+    "missing": {
+      "title": "Student not found",
+      "text": {
+        "teacher": "This student is not linked to your account, or the link has been removed.",
+        "parent": "This child is not linked to your account, or the link has been removed."
+      }
+    }
+  },
+  "students": {
+    "title": {
+      "teacher": "Students",
+      "parent": "Children"
+    },
+    "subtitle": {
+      "teacher": "Every student linked to your classes.",
+      "parent": "Your children linked to this account."
+    },
+    "add": {
+      "teacher": "Link a student",
+      "parent": "Link a child"
+    }
+  },
+  "requests": {
+    "title": "Link requests",
+    "subtitle": {
+      "teacher": "Ask to add a student to one of your classes.",
+      "parent": "Ask to link your account to your child's account."
+    },
+    "notice": {
+      "teacher": "Teachers send a request to add a student to a class. A Latriva admin reviews it and the student's guardian may be notified. Once approved, the student appears in your Students list.",
+      "parent": "Parents send a link request. A Latriva admin reviews it, and your child may be asked to confirm. Once approved, your child appears in Children."
+    },
+    "form": {
+      "title": {
+        "teacher": "Request to add a student",
+        "parent": "Request to link a child"
+      },
+      "subtitle": "The request is sent to a Latriva admin for review.",
+      "name": {
+        "teacher": "Student's full name",
+        "parent": "Child's full name"
+      },
+      "namePlaceholder": {
+        "teacher": "e.g. Mariam Ali",
+        "parent": "e.g. Omar Hassan"
+      },
+      "contact": {
+        "teacher": "Student's email or student ID",
+        "parent": "Child's email or student ID"
+      },
+      "contactPlaceholder": {
+        "teacher": "mariam@mail.com or ST-10551",
+        "parent": "omar@mail.com or ST-10234"
+      },
+      "target": {
+        "teacher": "Class",
+        "parent": "Your relationship"
+      },
+      "message": "Message to the admin (optional)",
+      "messagePlaceholder": {
+        "teacher": "e.g. Mariam joined my class this term",
+        "parent": "Add any details that help verify your request"
+      },
+      "send": "Send request",
+      "note": "You will see the decision here.",
+      "sent": "Request sent. It is waiting for an admin.",
+      "duplicate": "You already have a request waiting for this student.",
+      "errors": {
+        "name": "Enter the full name.",
+        "contact": {
+          "required": "Enter an email or a student ID.",
+          "pattern": "Use an email address or a student ID like ST-10234."
+        }
+      }
+    },
+    "list": {
+      "title": "Your requests",
+      "count": {
+        "one": "{{ count }} request",
+        "other": "{{ count }} requests"
+      },
+      "empty": "No requests yet. Send one with the form above."
+    },
+    "status": {
+      "pending": "Waiting for admin",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "relationships": {
+      "mother": "Mother",
+      "father": "Father",
+      "guardian": "Guardian",
+      "other": "Other"
+    },
+    "reasonLabel": "Reason:",
+    "reasons": {
+      "notEnrolled": "Student is not enrolled in this class",
+      "noConsent": "Student did not consent",
+      "notFound": "No student matches this email or ID"
+    },
+    "actions": {
+      "cancel": "Cancel request",
+      "viewLinked": "View linked accounts",
+      "retry": "Request again"
+    },
+    "progress": {
+      "label": "Request progress",
+      "submitted": "Submitted",
+      "review": "Admin review",
+      "linked": "Linked",
+      "state": {
+        "done": "done",
+        "current": "in progress",
+        "failed": "rejected",
+        "todo": "not yet"
+      }
+    },
+    "cancelDialog": {
+      "title": "Cancel this request?",
+      "text": "The request to link {{ name }} will be withdrawn. You can send a new one later.",
+      "confirm": "Cancel request",
+      "keep": "Keep it"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile, language, notifications and account.",
+    "profile": {
+      "title": "Profile",
+      "text": {
+        "teacher": "How your name appears to your students and to Latriva admins.",
+        "parent": "How your name appears to your children and to Latriva admins."
+      }
+    },
+    "language": {
+      "title": "Language",
+      "text": "Choose the language used across your account."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "requestUpdates": {
+        "title": "Link request updates",
+        "hint": {
+          "teacher": "When an admin approves or rejects a student request.",
+          "parent": "When an admin approves or rejects a link request."
+        }
+      },
+      "studentAlerts": {
+        "title": "Attention alerts",
+        "hint": {
+          "teacher": "When a student starts struggling with a chapter.",
+          "parent": "When your child starts struggling with a chapter."
+        }
+      },
+      "weeklyReport": {
+        "title": "Weekly report email",
+        "hint": {
+          "teacher": "A summary of your class every Sunday.",
+          "parent": "A summary of your children's week every Sunday."
+        }
+      },
+      "updates": {
+        "title": "Product news",
+        "hint": {
+          "teacher": "New features and tips for teaching with Latriva.",
+          "parent": "New features and tips for supporting your children."
+        }
+      }
+    },
+    "security": {
+      "title": "Account security",
+      "text": "Change your password and sign out on shared devices.",
+      "changePassword": "Change password",
+      "signOut": "Sign out",
+      "changed": "Your password was changed."
+    }
+  }
+}

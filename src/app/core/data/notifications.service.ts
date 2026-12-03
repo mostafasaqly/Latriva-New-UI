@@ -52,13 +52,13 @@ const SEEDS: Readonly<Record<Role, readonly Seed[]>> = {
     {
       id: 't2',
       kind: 'studentAlert',
-      path: 'students',
-      params: { name: 'Ahmed Fawzy', chapter: 'Cell Division' },
+      path: 'students/ahmed-fawzy',
+      params: { name: 'Ahmed Fawzy', chapter: 'Algebra Basics' },
       hoursAgo: 20,
     },
   ],
   parent: [
-    { id: 'p1', kind: 'report', path: 'overview', hoursAgo: 3 },
+    { id: 'p1', kind: 'report', path: 'children/yusuf-hassan#report', hoursAgo: 3 },
     {
       id: 'p2',
       kind: 'linkRequest',

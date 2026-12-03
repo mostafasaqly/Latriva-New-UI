@@ -1,0 +1,50 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  container: page / inline-size;
+}
+
+.intro__title {
+  @include mx.type(2xl, bold);
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.intro__text {
+  @include mx.type(sm);
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+// Settings rows sit right under the card header.
+[appSettingsSection] app-setting-row:first-of-type {
+  margin-top: 4px;
+}
+
+.security__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sign-out {
+  border-color: var(--color-danger-soft-border);
+  color: var(--color-danger-strong);
+
+  &:hover {
+    border-color: var(--color-danger-soft-border);
+    background: var(--color-danger-soft);
+  }
+}
+
+.security__status {
+  @include mx.type(xs, semibold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--color-success-strong);
+}

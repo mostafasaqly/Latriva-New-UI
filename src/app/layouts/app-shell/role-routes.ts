@@ -53,10 +53,11 @@ export function roleRoutes(
           .map((item) => ({
             path: item.path,
             // Tab title "<page> · <role> · Latriva", translated (TranslatedTitleStrategy).
-            data: { titleKey: item.labelKey, labelKey: item.labelKey },
+            // `role` too, so pages shared by several roles know whose area they are in.
+            data: { role, titleKey: item.labelKey, labelKey: item.labelKey },
             loadComponent: pages[item.path] ?? placeholder,
           })),
-        ...extra,
+        ...extra.map((route) => ({ ...route, data: { role, ...route.data } })),
       ],
     },
   ];

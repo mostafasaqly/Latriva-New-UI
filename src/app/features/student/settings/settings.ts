@@ -15,8 +15,8 @@ import { Segmented, SegmentedItem } from '@shared/components/segmented/segmented
 import { SettingRow } from '@shared/components/settings-section/setting-row';
 import { SettingsSection } from '@shared/components/settings-section/settings-section';
 import { Switch } from '@shared/components/switch/switch';
-import { PasswordForm } from './password-form';
-import { ProfileForm } from './profile-form';
+import { PasswordForm } from '@shared/components/account-forms/password-form';
+import { ProfileForm } from '@shared/components/account-forms/profile-form';
 
 /**
  * Student settings. Stitch has no screen for it, so it follows "Admin Settings": one card per

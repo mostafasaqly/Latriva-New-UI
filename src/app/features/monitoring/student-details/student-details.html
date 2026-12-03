@@ -1,0 +1,176 @@
+<ng-container *transloco="let t; prefix: 'monitoring'">
+  <header class="intro">
+    <h1 class="intro__title">{{ t('title') }}</h1>
+    <p class="intro__text">{{ t('subtitle.' + role) }}</p>
+  </header>
+
+  <div class="toolbar no-print">
+    <a appButton variant="outline" size="sm" class="toolbar__back" [routerLink]="back">
+      <app-icon class="flip-rtl" name="chevron-left" [size]="16" />
+      {{ t('details.back.' + role) }}
+    </a>
+    @if (student()) {
+      <button appButton type="button" size="sm" class="toolbar__download" (click)="print()">
+        <app-icon name="download" [size]="16" />
+        {{ t('details.download') }}
+      </button>
+    }
+  </div>
+
+  @if (student(); as s) {
+    <!-- Profile + vitals -->
+    <section class="card profile" aria-labelledby="student-name">
+      <div class="profile__id">
+        <app-avatar [name]="s.name" [tone]="s.tone" [size]="64" />
+        <div class="profile__text">
+          <h2 class="profile__name" id="student-name"><bdi>{{ s.name }}</bdi></h2>
+          <p class="profile__grade">{{ t('grade', { grade: s.grade }) }}</p>
+          <span class="chip" [class]="'tone-' + statusTone[s.status]">
+            {{ t('status.' + s.status) }}
+          </span>
+        </div>
+      </div>
+      <dl class="vitals">
+        <div class="vital">
+          <dt>{{ t('accuracy') }}</dt>
+          <dd class="vital__value--tone" [class]="'tone-' + statusTone[s.status]" dir="ltr">
+            {{ s.accuracy }}%
+          </dd>
+        </div>
+        <div class="vital">
+          <dt>{{ t('thisWeek') }}</dt>
+          <dd>{{ t('duration', hm(s.weekMinutes)) }}</dd>
+        </div>
+        <div class="vital">
+          <dt>{{ t('quizzes') }}</dt>
+          <dd>{{ s.quizzes.length }}</dd>
+        </div>
+        <div class="vital">
+          <dt>{{ t('streak') }}</dt>
+          <dd>{{ t('days.' + plural(s.streakDays), { count: s.streakDays }) }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Study week + weak chapters -->
+    <div class="row">
+      <section class="card panel" aria-labelledby="activity-title">
+        <h2 class="card__title" id="activity-title">{{ t('details.activity.title') }}</h2>
+        <p class="card__subtitle">{{ t('details.activity.subtitle') }}</p>
+        <app-bar-chart
+          class="activity"
+          [solid]="true"
+          [data]="weekBars()"
+          [ariaLabel]="t('details.activity.subtitle')"
+        />
+      </section>
+
+      <section class="card panel" aria-labelledby="weak-title">
+        <h2 class="card__title" id="weak-title">{{ t('details.weak.title') }}</h2>
+        <p class="card__subtitle">{{ t('details.weak.subtitle') }}</p>
+        <ul class="weak">
+          @for (item of s.weakChapters; track item.id) {
+            <li>
+              <p class="weak__row">
+                <span>
+                  <bdi class="weak__name">{{ item.title }}</bdi>
+                  <span class="weak__subject"> · <bdi>{{ item.subject }}</bdi></span>
+                </span>
+                <span class="weak__value" dir="ltr">{{ item.accuracy }}%</span>
+              </p>
+              <app-progress-bar
+                class="weak__bar"
+                tone="warning"
+                [value]="item.accuracy"
+                [label]="item.title"
+              />
+            </li>
+          } @empty {
+            <li class="none">{{ t('details.weak.empty') }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <!-- Quizzes + weekly report -->
+    <div class="row">
+      <section class="card panel" aria-labelledby="quizzes-title">
+        <h2 class="card__title" id="quizzes-title">{{ t('details.quizzes.title') }}</h2>
+        <ul class="quizzes">
+          @for (quiz of s.quizzes; track quiz.id) {
+            <li class="quiz">
+              <div class="quiz__text">
+                <p class="quiz__subject"><bdi>{{ quiz.subject }}</bdi></p>
+                <p class="quiz__time">{{ quiz.at | relativeTime }}</p>
+              </div>
+              <span class="chip" [class]="'tone-' + scoreTone(quiz.score)" dir="ltr">
+                {{ quiz.score }}%
+              </span>
+            </li>
+          } @empty {
+            <li class="none">{{ t('details.quizzes.empty') }}</li>
+          }
+        </ul>
+      </section>
+
+      <section class="panel report" id="report" aria-labelledby="report-title">
+        <h2 class="report__title" id="report-title">
+          <app-icon name="file" [size]="20" />
+          {{ t('details.report.title') }}
+        </h2>
+        <p class="report__summary">
+          {{
+            t('details.report.summary', {
+              name: s.name,
+              time: t('duration', hm(s.weekMinutes)),
+              quizzes: t('quizCount.' + plural(s.quizzes.length), { count: s.quizzes.length }),
+              average: s.quizAverage,
+            })
+          }}
+        </p>
+        <ul class="report__points">
+          @if (s.weakChapters[0]; as focus) {
+            <li>{{ t('details.report.focus', { chapter: focus.title }) }}</li>
+          }
+          <li>{{ t('details.report.streak.' + plural(s.streakDays), { count: s.streakDays }) }}</li>
+          <li>
+            @if (s.accuracyDelta < 0) {
+              {{ t('details.report.down') }}
+            } @else if (s.accuracyDelta > 0) {
+              {{ t('details.report.up', { points: s.accuracyDelta }) }}
+            } @else {
+              {{ t('details.report.steady') }}
+            }
+          </li>
+        </ul>
+        <div class="report__actions no-print">
+          <button
+            appButton
+            type="button"
+            class="report__send"
+            [disabled]="sent()"
+            (click)="sendReport()"
+          >
+            @if (sent()) {
+              <app-icon name="check" [size]="16" />
+              {{ t('details.report.sentButton') }}
+            } @else {
+              {{ t('details.report.send') }}
+            }
+          </button>
+          <p class="report__status" role="status">
+            @if (sent()) {
+              {{ t('details.report.sent.' + role, { email: email() }) }}
+            }
+          </p>
+        </div>
+      </section>
+    </div>
+  } @else {
+    <section class="card missing">
+      <h2 class="missing__title">{{ t('details.missing.title') }}</h2>
+      <p class="missing__text">{{ t('details.missing.text.' + role) }}</p>
+      <a appButton variant="soft" size="sm" [routerLink]="back">{{ t('details.back.' + role) }}</a>
+    </section>
+  }
+</ng-container>

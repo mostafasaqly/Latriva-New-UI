@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
@@ -6,7 +6,10 @@ import { GRADES, StudentSettingsService } from '@core/data/student-settings.serv
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
 
-/** Name, email and grade, saved together. */
+/**
+ * Name and email (plus the grade for students, `[withGrade]`), saved together. Used by the
+ * settings page of every role. Texts: `settings.profile` in the shared translation file.
+ */
 @Component({
   selector: 'app-profile-form',
   imports: [ReactiveFormsModule, TranslocoDirective, Button, Icon],
@@ -15,6 +18,9 @@ import { Icon } from '@shared/components/icon/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfileForm {
+  /** Students also pick their grade here. */
+  readonly withGrade = input(false);
+
   private readonly auth = inject(AuthService);
   private readonly settings = inject(StudentSettingsService);
 
@@ -43,7 +49,7 @@ export class ProfileForm {
     }
     const { name, email, grade } = this.form.getRawValue();
     this.auth.updateProfile({ name: name.trim(), email: email.trim() });
-    this.settings.update({ grade: Number(grade) });
+    if (this.withGrade()) this.settings.update({ grade: Number(grade) });
     this.form.markAsPristine();
     this.saved.set(true);
   }

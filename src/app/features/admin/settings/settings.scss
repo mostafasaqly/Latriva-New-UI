@@ -1,0 +1,78 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  container: page / inline-size;
+}
+
+[appSettingsSection] app-setting-row:first-of-type {
+  margin-top: 4px;
+}
+
+.platform {
+  margin-top: 20px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  .label {
+    margin-bottom: 8px;
+  }
+
+  @container page (width < 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.preferences {
+  margin-top: 20px;
+}
+
+.preferences__wide {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.status {
+  @include mx.type(xs, semibold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-success-strong);
+
+  &:empty {
+    display: none;
+  }
+
+  [appSettingsSection] > & {
+    margin-top: 16px;
+  }
+}
+
+.security__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sign-out {
+  border-color: var(--color-danger-soft-border);
+  color: var(--color-danger-strong);
+
+  &:hover {
+    border-color: var(--color-danger-soft-border);
+    background: var(--color-danger-soft);
+  }
+}

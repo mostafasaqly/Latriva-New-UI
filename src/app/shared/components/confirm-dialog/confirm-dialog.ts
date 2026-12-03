@@ -31,6 +31,8 @@ let nextId = 0;
     >
       <h2 class="dialog__title" [id]="id + '-title'">{{ heading() }}</h2>
       <p class="dialog__text" [id]="id + '-text'">{{ text() }}</p>
+      <!-- Optional extra fields, e.g. a reason picker. -->
+      <ng-content />
       <div class="dialog__actions">
         <button appButton variant="outline" type="button" (click)="open.set(false)">
           {{ cancelLabel() }}

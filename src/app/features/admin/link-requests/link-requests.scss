@@ -1,0 +1,260 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  container: page / inline-size;
+}
+
+/* ---------- KPIs ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  @container page (width < 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.kpi {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.kpi__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+}
+
+.kpi__label {
+  @include mx.type(xs, semibold);
+  display: block;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.kpi__value {
+  @include mx.type(2xl, bold);
+  color: var(--color-text);
+}
+
+/* ---------- tabs + bulk approve ---------- */
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabs-row__tabs {
+  flex: 1;
+  margin-bottom: -1px;
+}
+
+.approve-all {
+  margin-bottom: 8px;
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+
+  &:hover {
+    border-color: var(--color-success-border);
+    background: var(--color-success-soft);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.notice {
+  @include mx.type(sm, semibold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: -8px;
+  color: var(--color-success-strong);
+
+  &:empty {
+    display: none;
+  }
+}
+
+/* ---------- request cards ---------- */
+.requests {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.request {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+
+  @container page (width < 480px) {
+    padding: 20px 16px;
+  }
+}
+
+.request__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.request__when {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.request__time {
+  @include mx.type(xs);
+  color: var(--color-text-subtle);
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.people__arrow {
+  color: var(--color-text-subtle);
+
+  @container page (width < 480px) {
+    display: none;
+  }
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.person__text {
+  min-width: 0;
+}
+
+.person__name {
+  @include mx.type(sm, semibold);
+  color: var(--color-text);
+}
+
+.person__meta {
+  @include mx.type(xs);
+  overflow-wrap: anywhere;
+  color: var(--color-text-subtle);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+
+  @container page (width < 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.details__label {
+  @include mx.type(xs, semibold);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.details__value {
+  @include mx.type(xs, semibold);
+  margin-top: 4px;
+  color: var(--color-text-strong);
+}
+
+.details__message {
+  @include mx.type(xs);
+  margin-top: 4px;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.check {
+  @include mx.type(xs, medium);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-success-text);
+
+  &.is-missing {
+    color: var(--color-warning-text);
+  }
+}
+
+.check__warn {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: var(--weight-bold);
+  background: var(--color-highlight-soft);
+  color: var(--color-warning-strong);
+}
+
+.request__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reason {
+  @include mx.type(xs);
+  padding: 10px 14px;
+  border: 1px solid var(--color-danger-soft-border);
+  border-radius: var(--radius-input);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.empty-state .link {
+  margin-top: 8px;
+}
+
+.reject-reason {
+  margin-top: 16px;
+
+  .label {
+    margin-bottom: 6px;
+  }
+}

@@ -13,6 +13,8 @@ const placeholder: PageLoader = () =>
  * sidebar item. Pages that are not built yet show a placeholder, so the nav always works.
  *
  * @param pages Real page per nav path, e.g. `{ dashboard: () => import('./dashboard/dashboard').then(m => m.Dashboard) }`.
+ * @param options.children Child routes of a nav page, by its path (e.g. a details drawer that
+ *   opens over the list: the page keeps a `<router-outlet />`).
  * @param options.extra Routes inside the shell that are not in the sidebar (details pages, wizard steps…).
  * @param options.fullscreen Nav pages drawn without the shell (Stitch gives them their own frame,
  *   e.g. the AI chat). They keep the role guard of the parent route.
@@ -23,12 +25,13 @@ export function roleRoutes(
   role: Role,
   pages: Readonly<Record<string, PageLoader>> = {},
   options: {
+    children?: Readonly<Record<string, Routes>>;
     extra?: Routes;
     fullscreen?: Readonly<Record<string, PageLoader>>;
     focus?: Routes;
   } = {},
 ): Routes {
-  const { extra = [], fullscreen = {}, focus = [] } = options;
+  const { children = {}, extra = [], fullscreen = {}, focus = [] } = options;
   const nav = NAV_BY_ROLE[role];
   const home = nav[0].path;
 
@@ -56,6 +59,7 @@ export function roleRoutes(
             // `role` too, so pages shared by several roles know whose area they are in.
             data: { role, titleKey: item.labelKey, labelKey: item.labelKey },
             loadComponent: pages[item.path] ?? placeholder,
+            ...(children[item.path] ? { children: children[item.path] } : {}),
           })),
         ...extra.map((route) => ({ ...route, data: { role, ...route.data } })),
       ],

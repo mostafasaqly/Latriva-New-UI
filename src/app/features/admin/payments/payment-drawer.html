@@ -1,0 +1,92 @@
+<ng-container *transloco="let t; prefix: 'admin'">
+  <app-drawer [heading]="t('paymentDrawer.title')" [closeLabel]="t('common.close')" (closed)="close()">
+    @if (payment(); as p) {
+      <div class="summary">
+        <span class="icon-tile summary__icon" [class]="'tone-' + statusTone[p.status]">
+          <app-icon [name]="methodIcon[p.method]" [size]="22" />
+        </span>
+        <div>
+          <p class="summary__amount">
+            <span class="visually-hidden">{{ t('paymentDrawer.amount') }}:</span>
+            {{ format.money(p.amount) }}
+          </p>
+          <span class="chip" [class]="'tone-' + statusTone[p.status]">{{ t('payments.statuses.' + p.status) }}</span>
+        </div>
+      </div>
+
+      <dl class="facts lined">
+        <div>
+          <dt>{{ t('paymentDrawer.fields.id') }}</dt>
+          <dd dir="ltr">{{ p.id }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('paymentDrawer.fields.user') }}</dt>
+          <dd><bdi>{{ p.user }}</bdi></dd>
+        </div>
+        <div>
+          <dt>{{ t('paymentDrawer.fields.plan') }}</dt>
+          <dd>{{ t('common.plans.' + p.plan) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('paymentDrawer.fields.method') }}</dt>
+          <dd>{{ t('payments.methods.' + p.method) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('paymentDrawer.fields.reference') }}</dt>
+          <dd dir="ltr">{{ reference(p) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('paymentDrawer.fields.date') }}</dt>
+          <dd>{{ format.date(p.at) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('paymentDrawer.fields.fee') }}</dt>
+          <dd>{{ format.money(fee()) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('paymentDrawer.fields.net') }}</dt>
+          <dd>{{ p.status === 'paid' ? format.money(p.amount - fee()) : t('common.none') }}</dd>
+        </div>
+      </dl>
+
+      @if (p.status === 'refunded') {
+        <p class="note">{{ t('paymentDrawer.refundedNote') }}</p>
+      } @else if (p.status === 'failed') {
+        <p class="note">{{ t('paymentDrawer.failedNote') }}</p>
+      }
+    } @else {
+      <p class="note">{{ t('paymentDrawer.missing') }}</p>
+    }
+
+    <div drawerFooter class="drawer-actions">
+      @if (payment(); as p) {
+        @if (p.status === 'paid') {
+          <button appButton type="button" variant="outline-danger" (click)="confirmOpen.set(true)">
+            {{ t('paymentDrawer.refund') }}
+          </button>
+        }
+        <button appButton type="button" (click)="downloadReceipt()">
+          <app-icon name="download" [size]="16" />
+          {{ t('paymentDrawer.download') }}
+        </button>
+      } @else {
+        <button appButton type="button" variant="outline" (click)="close()">{{ t('common.close') }}</button>
+      }
+    </div>
+  </app-drawer>
+
+  <app-confirm-dialog
+    [(open)]="confirmOpen"
+    [heading]="t('paymentDrawer.refundDialog.title')"
+    [text]="
+      t('paymentDrawer.refundDialog.text', {
+        amount: format.money(payment()?.amount ?? 0),
+        name: payment()?.user ?? '',
+      })
+    "
+    [confirmLabel]="t('paymentDrawer.refund')"
+    [cancelLabel]="t('common.cancel')"
+    [danger]="true"
+    (confirm)="refund()"
+  />
+</ng-container>

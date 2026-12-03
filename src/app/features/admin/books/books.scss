@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.book-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-input);
+}
+
+.book-title {
+  font-size: var(--text-xs);
+}
+
+.is-body {
+  color: var(--color-text-body);
+}
+
+.empty-state .link {
+  margin-top: 8px;
+}

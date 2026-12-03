@@ -1,0 +1,238 @@
+// Building blocks of the admin list pages (Stitch admin screens): page intro, filter bar,
+// table card and the small square row actions. Pages add only what is their own.
+@use 'mixins' as mx;
+
+.page-intro__title {
+  @include mx.type(2xl, bold);
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.page-intro__text {
+  @include mx.type(sm);
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+/// Filter bar: a card whose fields share one row and wrap on narrow pages.
+/// `<div class="card filters">` with `.filters__field` children (+ `.filters__field--wide`).
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 20px 20px;
+}
+
+.filters__field {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  &--wide {
+    flex: 2 1 280px;
+  }
+
+  .input {
+    padding-block: 9px;
+  }
+}
+
+.filters__action {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/// Search input with a leading icon: `<div class="search-field"><app-icon …/><input class="input" /></div>`.
+.search-field {
+  position: relative;
+
+  app-icon {
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 50%;
+    color: var(--color-text-subtle);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .input {
+    padding-inline-start: 40px;
+  }
+}
+
+/// Table inside a card; the wrapper scrolls sideways on narrow screens, never the page.
+.table-card {
+  overflow: hidden;
+}
+
+.table-card__head {
+  @include mx.type(xs, semibold);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+}
+
+/// Titled table card: `<h2 class="table-card__title">` instead of the muted count line.
+.table-card__title {
+  @include mx.type(base, bold);
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text);
+}
+
+.table-scroll {
+  // Positioned, so visually hidden labels in the cells stay inside the scroll box.
+  position: relative;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+
+  th {
+    @include mx.type(xs, semibold);
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--color-border-subtle);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-align: start;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-text-subtle);
+  }
+
+  td {
+    @include mx.type(xs);
+    padding: 14px 24px;
+    vertical-align: middle;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+  }
+
+  tbody tr + tr td {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  tbody tr:hover td {
+    background: var(--color-surface-muted);
+  }
+
+  .is-end {
+    text-align: end;
+  }
+
+  .is-strong {
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+  }
+}
+
+/// Avatar + name + second line in a table cell.
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.who__name {
+  @include mx.type(sm, semibold);
+  color: var(--color-text);
+}
+
+.who__meta {
+  @include mx.type(xs);
+  color: var(--color-text-subtle);
+}
+
+/// Square outlined icon buttons at the end of a row.
+.row-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.row-action {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  color: var(--color-text-secondary);
+
+  &:hover {
+    background: var(--color-surface-muted);
+  }
+
+  &--primary {
+    color: var(--color-primary);
+  }
+
+  &--success {
+    color: var(--color-success-strong);
+
+    &:hover {
+      border-color: var(--color-success-soft-border);
+      background: var(--color-success-soft);
+    }
+  }
+
+  &--danger {
+    color: var(--color-danger);
+
+    &:hover {
+      border-color: var(--color-danger-soft-border);
+      background: var(--color-danger-soft);
+    }
+  }
+}
+
+/// Empty table / list state.
+.empty-state {
+  @include mx.type(sm);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/// Label / value list in drawers (`<dl class="facts">`).
+.facts {
+  display: flex;
+  flex-direction: column;
+
+  > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 10px;
+  }
+
+  dt {
+    @include mx.type(xs);
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    @include mx.type(xs, medium);
+    margin: 0;
+    text-align: end;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+}
+
+/// Drawer footer with two buttons sharing the width.
+.drawer-actions {
+  display: flex;
+  gap: 12px;
+
+  > * {
+    flex: 1;
+  }
+}

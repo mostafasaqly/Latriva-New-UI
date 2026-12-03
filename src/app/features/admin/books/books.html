@@ -1,0 +1,142 @@
+<ng-container *transloco="let t; prefix: 'admin'">
+  <header>
+    <h1 class="page-intro__title">{{ t('books.title') }}</h1>
+    <p class="page-intro__text">{{ t('books.subtitle') }}</p>
+  </header>
+
+  <div class="card filters">
+    <div class="filters__field">
+      <label class="label" for="books-search">{{ t('books.search') }}</label>
+      <div class="search-field">
+        <app-icon name="search" [size]="16" />
+        <input
+          id="books-search"
+          class="input"
+          type="search"
+          autocomplete="off"
+          [placeholder]="t('books.searchPlaceholder')"
+          [ngModel]="search()"
+          (ngModelChange)="search.set($event)"
+        />
+      </div>
+    </div>
+    <div class="filters__field">
+      <label class="label" for="books-course">{{ t('books.course') }}</label>
+      <div class="select-field">
+        <select id="books-course" class="input" [ngModel]="course()" (ngModelChange)="course.set($event)">
+          <option value="">{{ t('books.allCourses') }}</option>
+          @for (c of courses(); track c.id) {
+            <option [value]="c.id">{{ c.name }}</option>
+          }
+        </select>
+        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+      </div>
+    </div>
+    <div class="filters__field">
+      <label class="label" for="books-file">{{ t('books.fileStatus') }}</label>
+      <div class="select-field">
+        <select id="books-file" class="input" [ngModel]="fileStatus()" (ngModelChange)="fileStatus.set($event)">
+          <option value="">{{ t('books.allFiles') }}</option>
+          @for (s of fileStatuses; track s) {
+            <option [value]="s">{{ t('books.files.' + s) }}</option>
+          }
+        </select>
+        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+      </div>
+    </div>
+    <a appButton class="filters__action" routerLink="new">
+      <app-icon name="plus" [size]="16" />
+      {{ t('books.add') }}
+    </a>
+  </div>
+
+  <section class="card table-card" aria-labelledby="books-count">
+    <p class="table-card__head" id="books-count" aria-live="polite">
+      {{ t('books.count.' + plural(books().length), { count: books().length }) }}
+    </p>
+    @if (books().length) {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ t('books.columns.title') }}</th>
+              <th scope="col">{{ t('books.columns.course') }}</th>
+              <th scope="col">{{ t('books.columns.chapters') }}</th>
+              <th scope="col">{{ t('books.columns.price') }}</th>
+              <th scope="col">{{ t('books.columns.file') }}</th>
+              <th scope="col" class="is-end">{{ t('books.columns.actions') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (book of books(); track book.id) {
+              <tr>
+                <td>
+                  <div class="who">
+                    <span class="icon-tile book-icon" [class]="'tone-' + tone(book)">
+                      <app-icon name="book-open" [size]="16" />
+                    </span>
+                    <div>
+                      <p class="who__name book-title"><bdi>{{ book.title }}</bdi></p>
+                      <p class="who__meta" dir="ltr">{{ book.file || t('common.none') }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="is-body">
+                  @if (courseName(book); as name) {
+                    <bdi>{{ name }}</bdi>
+                  } @else {
+                    {{ t('books.noCourse') }}
+                  }
+                </td>
+                <td class="is-strong">{{ book.chapters.length }}</td>
+                <td class="is-strong">{{ book.price ? format.money(book.price) : t('common.free') }}</td>
+                <td>
+                  <span class="chip" [class]="'tone-' + fileTone[book.fileStatus]">
+                    {{ t('books.files.' + book.fileStatus) }}
+                  </span>
+                </td>
+                <td class="is-end">
+                  <div class="row-actions">
+                    <a class="row-action row-action--primary" [routerLink]="[book.id]" [title]="t('common.edit')">
+                      <app-icon name="pencil" [size]="14" />
+                      <span class="visually-hidden">{{ t('common.edit') }}: {{ book.title }}</span>
+                    </a>
+                    <button
+                      type="button"
+                      class="row-action row-action--danger"
+                      [title]="t('common.delete')"
+                      (click)="askDelete(book)"
+                    >
+                      <app-icon name="trash" [size]="14" />
+                      <span class="visually-hidden">{{ t('common.delete') }}: {{ book.title }}</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <p>{{ filtered() ? t('common.noMatches') : t('books.empty') }}</p>
+        @if (filtered()) {
+          <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+        }
+      </div>
+    }
+  </section>
+
+  <app-confirm-dialog
+    [(open)]="deleteOpen"
+    [heading]="t('books.deleteDialog.title')"
+    [text]="t('books.deleteDialog.text', { title: deleting()?.title ?? '' })"
+    [confirmLabel]="t('common.delete')"
+    [cancelLabel]="t('common.cancel')"
+    [danger]="true"
+    (confirm)="confirmDelete()"
+  />
+</ng-container>
+
+<!-- Edit / new book drawer -->
+<router-outlet />

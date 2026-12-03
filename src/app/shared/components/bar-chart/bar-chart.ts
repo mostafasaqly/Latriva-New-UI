@@ -3,6 +3,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 export interface BarDatum {
   readonly label: string;
   readonly value: number;
+  /** Text above the bar instead of the raw value, e.g. "$55k". */
+  readonly display?: string;
 }
 
 /**
@@ -30,7 +32,7 @@ export interface BarDatum {
             [class.is-highlighted]="$index === highlightIndex()"
             [style.height.%]="(bar.value / scale()) * 100"
           >
-            <span class="value">{{ bar.value }}</span>
+            <span class="value">{{ bar.display ?? bar.value }}</span>
           </span>
         </div>
       }
@@ -99,7 +101,7 @@ export interface BarDatum {
       max-width: 42px;
       min-height: 4px;
       border-radius: var(--radius-input) var(--radius-input) 0 0;
-      background: var(--color-primary-soft-border);
+      background: var(--bar-color, var(--color-primary-soft-border));
     }
 
     .bar.is-highlighted,

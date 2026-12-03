@@ -44,11 +44,11 @@ export const NAV_BY_ROLE: Readonly<Record<Role, readonly NavItem[]>> = {
   admin: [
     { labelKey: 'nav.overview', path: 'overview', icon: 'dashboard' },
     { labelKey: 'nav.users', path: 'users', icon: 'users' },
+    { labelKey: 'nav.linkRequests', path: 'link-requests', icon: 'link' },
     { labelKey: 'nav.books', path: 'books', icon: 'book' },
-    { labelKey: 'nav.courses', path: 'courses', icon: 'layers' },
+    { labelKey: 'nav.courses', path: 'courses', icon: 'graduation' },
     { labelKey: 'nav.subscriptions', path: 'subscriptions', icon: 'card' },
     { labelKey: 'nav.payments', path: 'payments', icon: 'wallet' },
-    { labelKey: 'nav.linkRequests', path: 'link-requests', icon: 'link' },
     { labelKey: 'nav.settings', path: 'settings', icon: 'settings' },
   ],
 };

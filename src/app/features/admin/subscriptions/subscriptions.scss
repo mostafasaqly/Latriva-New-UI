@@ -1,0 +1,188 @@
+@use 'mixins' as mx;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  container: page / inline-size;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  @container page (width < 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container page (width < 420px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- plans and pricing ---------- */
+.pricing__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.section-title {
+  @include mx.type(lg, bold);
+  color: var(--color-text);
+}
+
+.section-text {
+  @include mx.type(xs);
+  margin-top: 2px;
+  color: var(--color-text-muted);
+}
+
+.notice {
+  @include mx.type(xs, semibold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--color-success-strong);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+
+  @container page (width < 900px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+
+  &.is-recommended {
+    border: 2px solid var(--color-primary);
+    padding: 23px;
+
+    .plan__name {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.plan__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.plan__name {
+  @include mx.type(xl, bold);
+  color: var(--color-text);
+}
+
+.plan__badge {
+  background: var(--color-warning);
+  color: var(--color-text-inverse);
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.plan__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dt {
+    @include mx.type(xs);
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    @include mx.type(sm, bold);
+    margin: 0;
+    color: var(--color-text);
+  }
+}
+
+.plan__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .input {
+    padding-block: 8px;
+  }
+}
+
+/// "$" prefix inside the price input; the price is always written left to right.
+.money-field {
+  position: relative;
+
+  span {
+    @include mx.type(sm);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    color: var(--color-text-subtle);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .input {
+    padding-left: 28px;
+    text-align: left;
+  }
+}
+
+.plan__recommend {
+  margin-top: auto;
+  color: var(--color-primary);
+
+  &[aria-pressed='true'] {
+    border-color: var(--color-primary-soft-border);
+    background: var(--color-primary-soft);
+  }
+}
+
+/* ---------- subscribers ---------- */
+.reactivate {
+  border-color: var(--color-success-border);
+  color: var(--color-success-strong);
+
+  &:hover {
+    background: var(--color-success-soft);
+  }
+}
+
+.empty-state .link {
+  margin-top: 8px;
+}

@@ -160,6 +160,13 @@
   --tint-teal-bg: var(--teal-50);
   --tint-teal-border: var(--emerald-100);
 
+  /* ---------- Charts (admin) ---------- */
+  --color-chart-muted: var(--indigo-300); // bars before the current one
+  --color-plan-free: var(--slate-300);
+  --color-plan-basic: var(--indigo-300);
+  --color-plan-plus: var(--indigo-600);
+  --color-plan-premium: var(--amber-500);
+
   /* ---------- Roles ---------- */
   --color-role-student: var(--indigo-600);
   --color-role-teacher: var(--amber-500);

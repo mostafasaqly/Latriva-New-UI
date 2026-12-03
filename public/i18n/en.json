@@ -74,6 +74,11 @@
         "title": "Link a child",
         "text": "Use their email or student ID.",
         "cta": "Add child"
+      },
+      "admin": {
+        "title": "Add a user",
+        "text": "Create a student, teacher or parent account.",
+        "cta": "Add user"
       }
     }
   },

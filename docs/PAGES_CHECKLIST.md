@@ -64,18 +64,18 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 
 | # | Page | Stitch screen | Route | Built | Visual | Responsive | RTL | Quality |
 |---|------|---------------|-------|:-----:|:------:|:----------:|:---:|:-------:|
-| 1 | Admin Overview | Admin Overview | `/admin/overview` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 2 | Admin Users | Admin Users | `/admin/users` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 3 | Admin User Details | Admin User Details Drawer | `/admin/users/:id` (drawer) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 4 | Link Requests | Admin Link Requests | `/admin/link-requests` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 5 | Admin Books | Admin Books | `/admin/books` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 6 | Admin Edit Book Drawer | Admin Edit Book Drawer | `/admin/books/:id` (drawer) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 7 | Admin Courses | Admin Courses | `/admin/courses` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 8 | Admin Edit Course Drawer | Admin Edit Course Drawer | `/admin/courses/:id` (drawer) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 9 | Admin Subscriptions | Admin Subscriptions | `/admin/subscriptions` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 10 | Admin Payments | Admin Payments | `/admin/payments` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 11 | Admin Payment Details | Admin Payment Details Drawer | `/admin/payments/:id` (drawer) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 12 | Admin Settings | Admin Settings | `/admin/settings` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 1 | Admin Overview | Admin Overview | `/admin/overview` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 2 | Admin Users | Admin Users | `/admin/users` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 3 | Admin User Details | Admin User Details Drawer | `/admin/users/:id` (+ `/edit`, `/new`; drawer) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 4 | Link Requests | Admin Link Requests | `/admin/link-requests` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 5 | Admin Books | Admin Books | `/admin/books` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 6 | Admin Edit Book Drawer | Admin Edit Book Drawer | `/admin/books/:id` (+ `/new`; drawer) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 7 | Admin Courses | Admin Courses | `/admin/courses` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 8 | Admin Edit Course Drawer | Admin Edit Course Drawer | `/admin/courses/:id` (+ `/new`; drawer) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 9 | Admin Subscriptions | Admin Subscriptions | `/admin/subscriptions` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 10 | Admin Payments | Admin Payments | `/admin/payments` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 11 | Admin Payment Details | Admin Payment Details Drawer | `/admin/payments/:id` (drawer) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 12 | Admin Settings | Admin Settings | `/admin/settings` | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Shared components created along the way
 
@@ -156,6 +156,15 @@ Recorded here so later pages reuse them instead of rebuilding.
 | `LinkRequestsService` + `mock/link-requests.mock.ts` (send, duplicate check, cancel pending, saved per role) | link requests |
 | `app-request-progress` (Submitted → Admin review → Linked stepper) | link requests |
 | `MonitorSettingsService` (teacher / parent notification switches, saved per role) | teacher + parent settings |
+| `app-drawer` (native `<dialog>` side sheet, end side in LTR / start in RTL, Escape / backdrop / close button, `[drawerFooter]` slot) | admin drawers |
+| `app-tabs` (tablist with counts, arrow / Home / End keys, RTL-aware) | admin users, link requests |
+| `app-donut` (segments + centre value) | admin overview |
+| Global `styles/_admin-pages.scss`: page intro, filter bar, search field, table card (+ title), `.data-table`, `.who`, row actions, empty state, `.facts`, `.drawer-actions` | every admin page |
+| Button variants `outline-danger`, `success`; `BarChart` `display` label + `--bar-color`; `ConfirmDialog` content slot (extra fields) | admin |
+| `roleRoutes(..., { children })` — child routes (drawers) under a nav page | admin drawers |
+| Icons activity, upload, megaphone, power, dollar, user-plus, chevron-up; tokens `--color-chart-muted`, `--color-plan-*` | admin |
+| `core/data/admin`: models, `stored()` (localStorage signal), mock seed, `AdminUsersService`, `AdminCatalogService`, `AdminBillingService`, `AdminRequestsService`, `AdminSettingsService` (+ specs) | admin pages |
+| Sidebar card for admin (“Add a user” → `/admin/users/new`) | admin shell |
 
 ## Notes / differences kept on purpose
 - **Sign Up — mobile/tablet (≤ 900px):** Stitch stacks the full brand panel above the form, which pushes the form off the first screen. We hide the brand panel at ≤ 900px and show the form first.
@@ -218,3 +227,12 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Teacher / Parent — Students / Children:** no Stitch screen; the page reuses the overview list (filters, cards) with a “Link a student / child” button. Details pages keep that nav item highlighted.
 - **Teacher / Parent — Link Requests:** requests are listed newest first (Stitch shows approved before rejected); a request sent just now reads “This minute” instead of “Just now”. Not drawn in Stitch: form validation (email or student ID like ST-10234), duplicate pending request check, cancel confirm dialog, “Request again” refills the form, “View linked accounts” opens Students / Children. The parent “Class” field becomes “Your relationship”.
 - **Teacher / Parent — Settings:** no Stitch screen; same cards as Student Settings (profile without grade, language, notifications, security).
+- **Admin — shell:** our nav and top bar are kept (no breadcrumb). Link Requests sits right after Users. Drawers are child routes (`users/:id`, `books/:id`, `courses/:id`, `payments/:id`; `new` creates), so a drawer URL can be shared and the list stays behind it.
+- **Admin — data:** mock data, kept in localStorage (`latriva.admin.*`) until the API exists; counts are derived from it, so some numbers differ from Stitch (e.g. user tab counts). Dates in tables are relative to today. Amounts are always written `$63,020` (also in Arabic; Arabic locales write “US$”), cents shown when present (`$230.40`).
+- **Admin Overview — revenue:** the latest month is the live MRR from the plans ($63K; Stitch $74k); the chip reads “+x% since <month>”. The donut order follows Stitch. Quick actions: Announce opens a dialog (audience + message, simulated), Export downloads a CSV — neither is drawn in Stitch.
+- **Admin Users / drawers not drawn in Stitch:** edit and add-user forms (unique email check), deactivate confirm, activate / approve pending accounts. Filters live in the URL (the overview links to pending accounts).
+- **Admin Link Requests:** newest first; “Approve all verified” approves only requests with all three checks; Reject asks for a reason (pre-selected from the failed check) shown on the card afterwards.
+- **Admin Books / Courses:** PDF upload checks type and size (50 MB) and shows “Processing” for a few seconds (mock). A book belongs to one course: ticking it in a course moves it there; deleting a course keeps its books without a course.
+- **Admin Subscriptions:** plan limits left empty mean unlimited; prices and the recommended plan save together (“Save pricing”), and the MRR figures follow. Cancel asks first; Reactivate sets a new renewal date. KPI cards use the shared stat card (with icons).
+- **Admin Payments:** the first KPI is “Revenue, last 30 days” (Stitch: “this month”, which would read $0 early in a month with relative mock dates). Refund only for paid payments (confirm); the receipt downloads as a text file until the API exists. Processing fee = 2.9% + $0.30.
+- **Admin Settings:** platform form validates email and URL; preferences save on change; language segmented switches the UI language; security reuses the shared password form.

@@ -1,0 +1,578 @@
+{
+  "common": {
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "parent": "Parent",
+      "admin": "Admin"
+    },
+    "plans": {
+      "free": "Free",
+      "basic": "Basic",
+      "plus": "Plus",
+      "premium": "Premium"
+    },
+    "userStatus": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "pending": "Pending"
+    },
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save changes",
+    "saved": "Changes saved.",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View details",
+    "allStatuses": "All statuses",
+    "noMatches": "Nothing matches these filters.",
+    "clearFilters": "Clear filters",
+    "unlimited": "Unlimited",
+    "free": "Free",
+    "none": "—"
+  },
+  "overview": {
+    "title": "Admin overview",
+    "subtitle": "A snapshot of users, revenue and subscriptions across Latriva.",
+    "kpisLabel": "Key figures",
+    "kpis": {
+      "activeUsers": "Active users",
+      "students": "Students",
+      "teachers": "Teachers",
+      "parents": "Parents",
+      "trend": "compared with last month"
+    },
+    "revenue": {
+      "title": "Revenue overview",
+      "subtitle": "Monthly recurring revenue",
+      "change": "{{ change }} since {{ month }}",
+      "rangeLabel": "Period",
+      "range": {
+        "6": "6 months",
+        "12": "12 months"
+      }
+    },
+    "plans": {
+      "title": "Subscriptions",
+      "subtitle": "Users by plan",
+      "paying": "paying"
+    },
+    "recent": {
+      "title": "Recent registrations",
+      "viewAll": "View all users",
+      "user": "User",
+      "email": "Email",
+      "role": "Role",
+      "plan": "Plan",
+      "joined": "Joined",
+      "status": "Status"
+    },
+    "actions": {
+      "title": "Quick actions",
+      "subtitle": "Common management tasks",
+      "addUser": "Add user",
+      "uploadBook": "Upload book",
+      "createCourse": "Create course",
+      "refund": "Issue refund",
+      "announce": "Send announcement",
+      "export": "Export report"
+    },
+    "pending": {
+      "one": "{{ count }} account is waiting for approval.",
+      "other": "{{ count }} accounts are waiting for approval."
+    },
+    "announce": {
+      "title": "Send an announcement",
+      "text": "It appears in the notifications of everyone you choose.",
+      "audience": "Send to",
+      "audiences": {
+        "all": "All users",
+        "student": "Students",
+        "teacher": "Teachers",
+        "parent": "Parents"
+      },
+      "message": "Message",
+      "required": "Write the announcement first.",
+      "send": "Send",
+      "sent": "Announcement sent to {{ audience }}."
+    },
+    "export": {
+      "metric": "Metric",
+      "value": "Value",
+      "month": "Month",
+      "done": "Report downloaded as CSV."
+    }
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Manage every account on the platform by role.",
+    "tabsLabel": "Role",
+    "tabs": {
+      "student": "Students",
+      "teacher": "Teachers",
+      "parent": "Parents",
+      "admin": "Admins"
+    },
+    "search": "Search users",
+    "searchPlaceholder": "Search by name or email",
+    "status": "Status",
+    "plan": "Subscription",
+    "allPlans": "All plans",
+    "count": {
+      "one": "{{ count }} user",
+      "other": "{{ count }} users"
+    },
+    "empty": "No accounts with this role yet.",
+    "columns": {
+      "user": "User",
+      "plan": "Subscription",
+      "joined": "Join date",
+      "lastActive": "Last active",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "deactivate": "Deactivate",
+    "activate": {
+      "inactive": "Activate",
+      "pending": "Approve"
+    },
+    "deactivateDialog": {
+      "title": "Deactivate this account?",
+      "text": "{{ name }} will be signed out and cannot sign in until the account is activated again."
+    }
+  },
+  "userDrawer": {
+    "title": {
+      "view": "User details",
+      "edit": "Edit user",
+      "new": "Add user"
+    },
+    "account": "Account details",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "id": "User ID",
+      "joined": "Joined",
+      "lastActive": "Last active",
+      "country": "Country",
+      "role": "Role",
+      "plan": "Plan",
+      "status": "Status"
+    },
+    "countries": {
+      "Egypt": "Egypt"
+    },
+    "subscription": "Subscription",
+    "renews": "Renews {{ date }}",
+    "noRenewal": "No renewal",
+    "quizzes": "Quizzes taken",
+    "accuracy": "Accuracy",
+    "linked": {
+      "teacher": "Linked students",
+      "parent": "Linked children"
+    },
+    "create": "Create account",
+    "missing": "This account does not exist or was removed.",
+    "errors": {
+      "name": "Enter the full name.",
+      "email": {
+        "required": "Enter an email address.",
+        "invalid": "Enter a valid email address.",
+        "taken": "Another account already uses this email."
+      }
+    }
+  },
+  "requests": {
+    "title": "Link requests",
+    "subtitle": "Approve or reject requests to link students with their parents and teachers.",
+    "kpisLabel": "Requests by status",
+    "tabsLabel": "Request status",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "approveAll": "Approve all verified ({{ count }})",
+    "approvedMany": {
+      "one": "{{ count }} verified request approved.",
+      "other": "{{ count }} verified requests approved."
+    },
+    "search": "Search requests",
+    "searchPlaceholder": "Search by requester or student",
+    "type": "Request type",
+    "allTypes": "All requests",
+    "kinds": {
+      "parent": "Parent link",
+      "teacher": "Teacher link"
+    },
+    "wantsToFollow": "asks to follow",
+    "grade": "Grade {{ grade }}",
+    "relationship": "Relationship",
+    "relationships": {
+      "mother": "Mother",
+      "father": "Father",
+      "guardian": "Guardian",
+      "aunt": "Aunt",
+      "uncle": "Uncle",
+      "other": "Other"
+    },
+    "classAndSchool": "Class and school",
+    "verification": "Verification",
+    "checks": {
+      "email": "Email verified",
+      "consent": "Student consent given",
+      "records": "Details match school records"
+    },
+    "notConfirmed": "not confirmed",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reasonLabel": "Reason:",
+    "reasons": {
+      "noConsent": "The student did not consent",
+      "notEnrolled": "Details do not match school records",
+      "notFound": "No student matches this email or ID",
+      "other": "Could not verify the request"
+    },
+    "empty": {
+      "pending": "No requests are waiting. You are all caught up.",
+      "approved": "No approved requests yet.",
+      "rejected": "No rejected requests."
+    },
+    "rejectDialog": {
+      "title": "Reject this request?",
+      "text": "{{ requester }} will not be linked to {{ student }}. They can send a new request later.",
+      "reason": "Reason shown to the requester"
+    }
+  },
+  "books": {
+    "title": "Books",
+    "subtitle": "Manage the book library, files and chapters for each course.",
+    "search": "Search books",
+    "searchPlaceholder": "Search by title or file name",
+    "course": "Course",
+    "allCourses": "All courses",
+    "noCourse": "No course",
+    "fileStatus": "File status",
+    "allFiles": "All files",
+    "files": {
+      "ready": "Ready",
+      "processing": "Processing",
+      "none": "No file"
+    },
+    "add": "Add book",
+    "count": {
+      "one": "{{ count }} book",
+      "other": "{{ count }} books"
+    },
+    "empty": "No books yet. Add the first one.",
+    "columns": {
+      "title": "Title",
+      "course": "Course",
+      "chapters": "Chapters",
+      "price": "Price",
+      "file": "File status",
+      "actions": "Actions"
+    },
+    "deleteDialog": {
+      "title": "Delete this book?",
+      "text": "“{{ title }}” and its chapters will be removed from the library. Students lose access to it."
+    }
+  },
+  "bookDrawer": {
+    "title": "Edit book",
+    "titleNew": "Add book",
+    "pdf": "Book PDF",
+    "noFile": "No file yet",
+    "pdfHint": "Click to upload a PDF (max 50 MB)",
+    "name": "Book name",
+    "description": "Description",
+    "course": "Course",
+    "price": "Price per month",
+    "priceHint": "0 makes the book free.",
+    "chapters": "Chapters ({{ count }})",
+    "addChapter": "Add chapter",
+    "chapterLabel": "Chapter {{ number }}",
+    "chapterPlaceholder": "Chapter name",
+    "moveUp": "Move chapter {{ number }} up",
+    "moveDown": "Move chapter {{ number }} down",
+    "removeChapter": "Remove chapter {{ number }}",
+    "create": "Add book",
+    "missing": "This book does not exist or was deleted.",
+    "errors": {
+      "title": "Enter the book name.",
+      "price": "Enter a price from 0 to 999.",
+      "chapters": "Add at least one chapter.",
+      "file": {
+        "type": "Choose a PDF file.",
+        "size": "The PDF is larger than 50 MB."
+      }
+    }
+  },
+  "courses": {
+    "title": "Courses",
+    "subtitle": "Organise books into courses and control what students can see.",
+    "search": "Search courses",
+    "searchPlaceholder": "Search by course name",
+    "grade": "Grade",
+    "allGrades": "All grades",
+    "gradeValue": "Grade {{ grade }}",
+    "status": "Status",
+    "statuses": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "subjects": {
+      "science": "Science",
+      "mathematics": "Mathematics",
+      "biology": "Biology",
+      "chemistry": "Chemistry",
+      "physics": "Physics"
+    },
+    "add": "Add course",
+    "count": {
+      "one": "{{ count }} course",
+      "other": "{{ count }} courses"
+    },
+    "empty": "No courses yet. Create the first one.",
+    "stats": {
+      "books": "Books",
+      "students": "Students",
+      "teachers": "Teachers"
+    },
+    "booksIn": "Books in {{ name }}",
+    "noBooks": "No books yet",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "deleteDialog": {
+      "title": "Delete this course?",
+      "text": "“{{ name }}” will be removed. Its books stay in the library without a course."
+    }
+  },
+  "courseDrawer": {
+    "title": "Edit course",
+    "titleNew": "Create course",
+    "name": "Course name",
+    "namePlaceholder": "e.g. Science · Grade 10",
+    "subject": "Subject",
+    "description": "Description",
+    "books": "Books in this course",
+    "booksHint": "A book belongs to one course: ticking it moves it here.",
+    "create": "Create course",
+    "missing": "This course does not exist or was deleted.",
+    "errors": {
+      "name": "Enter the course name."
+    }
+  },
+  "subscriptions": {
+    "title": "Subscriptions",
+    "subtitle": "Set plan pricing and limits, and manage every subscriber.",
+    "kpisLabel": "Subscription figures",
+    "kpis": {
+      "mrr": "Monthly recurring revenue",
+      "paying": "Paying subscribers",
+      "churn": "Churn rate",
+      "trial": "On trial",
+      "vsLast": "{{ change }} vs last month"
+    },
+    "pricing": {
+      "title": "Plans and pricing",
+      "subtitle": "Prices and limits are placeholders. Edit them and save.",
+      "save": "Save pricing",
+      "saved": "Pricing saved.",
+      "recommended": "Recommended",
+      "subscribers": "Subscribers",
+      "mrr": "MRR",
+      "price": "Price per month",
+      "limits": {
+        "quizzes": "Quizzes per month",
+        "chat": "AI chat messages per month",
+        "books": "Books"
+      },
+      "unlimited": "Empty = unlimited",
+      "markRecommended": "Mark as recommended",
+      "isRecommended": "Recommended plan",
+      "errors": {
+        "price": "Enter a price of 0 or more.",
+        "limit": "Enter a whole number of 1 or more, or leave it empty."
+      }
+    },
+    "search": "Search subscribers",
+    "searchPlaceholder": "Search by name",
+    "subscribers": "Subscribers",
+    "columns": {
+      "user": "User",
+      "plan": "Plan",
+      "billing": "Billing",
+      "renewal": "Next renewal",
+      "amount": "Amount",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "billing": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "statuses": {
+      "active": "Active",
+      "pastDue": "Past due",
+      "cancelled": "Cancelled"
+    },
+    "reactivate": "Reactivate",
+    "cancelDialog": {
+      "title": "Cancel this subscription?",
+      "text": "{{ name }} keeps access until the end of the paid period and will not be charged again.",
+      "confirm": "Cancel subscription",
+      "keep": "Keep it"
+    }
+  },
+  "payments": {
+    "title": "Payments",
+    "subtitle": "Track transactions, failed payments and refunds.",
+    "kpisLabel": "Payments in the last 30 days",
+    "kpis": {
+      "revenue": "Revenue, last 30 days",
+      "paid": "Successful payments",
+      "failed": "Failed payments",
+      "refunded": "Refunded"
+    },
+    "search": "Search payments",
+    "searchPlaceholder": "Search by ID or user",
+    "allMethods": "All methods",
+    "methods": {
+      "card": "Card",
+      "wallet": "Wallet",
+      "bank": "Bank transfer"
+    },
+    "statuses": {
+      "paid": "Paid",
+      "failed": "Failed",
+      "pending": "Pending",
+      "refunded": "Refunded"
+    },
+    "count": {
+      "one": "{{ count }} payment",
+      "other": "{{ count }} payments"
+    },
+    "columns": {
+      "transaction": "Transaction",
+      "user": "User",
+      "plan": "Plan",
+      "method": "Method",
+      "date": "Date",
+      "amount": "Amount",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
+  "paymentDrawer": {
+    "title": "Payment details",
+    "amount": "Amount",
+    "fields": {
+      "id": "Transaction ID",
+      "user": "User",
+      "plan": "Plan",
+      "method": "Payment method",
+      "reference": "Reference",
+      "date": "Date",
+      "status": "Status",
+      "fee": "Processing fee",
+      "net": "Net amount"
+    },
+    "refund": "Issue refund",
+    "download": "Download receipt",
+    "receipt": "Payment receipt",
+    "refundedNote": "This payment was refunded in full. The processing fee is not returned.",
+    "failedNote": "This payment did not go through, so nothing was charged.",
+    "missing": "This payment does not exist.",
+    "refundDialog": {
+      "title": "Refund this payment?",
+      "text": "{{ amount }} goes back to {{ name }}. This can’t be undone."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Configure registration, approvals and payment defaults for Latriva.",
+    "platform": {
+      "title": "Platform",
+      "name": "Platform name",
+      "supportEmail": "Support email",
+      "url": "Platform URL",
+      "errors": {
+        "name": "Enter the platform name.",
+        "supportEmail": "Enter a valid email, like support@example.com.",
+        "url": "Enter a full address starting with https://."
+      }
+    },
+    "language": {
+      "title": "Language",
+      "text": "Choose the language used across your account."
+    },
+    "access": {
+      "title": "Access and notifications",
+      "publicSignup": {
+        "title": "Allow public sign-up",
+        "hint": "Anyone can create a student or parent account."
+      },
+      "approveTeachers": {
+        "title": "Approve new teachers manually",
+        "hint": "Teacher accounts stay pending until an admin approves them."
+      },
+      "approveLinks": {
+        "title": "Approve link requests manually",
+        "hint": "Parent and teacher link requests need an admin decision."
+      },
+      "emailRequests": {
+        "title": "Email me about new requests",
+        "hint": "A daily summary of pending requests and approvals."
+      },
+      "twoFactor": {
+        "title": "Require two-factor authentication for admins",
+        "hint": "Admins must verify with a second step at sign-in."
+      }
+    },
+    "preferences": {
+      "title": "Platform preferences",
+      "currency": {
+        "label": "Currency",
+        "options": {
+          "usd": "US dollar ($)",
+          "egp": "Egyptian pound (EGP)",
+          "eur": "Euro (€)"
+        }
+      },
+      "trialDays": {
+        "label": "Free trial length",
+        "options": {
+          "0": "No trial",
+          "7": "7 days",
+          "14": "14 days",
+          "30": "30 days"
+        }
+      },
+      "defaultLanguage": {
+        "label": "Default language",
+        "options": {
+          "en": "English",
+          "ar": "العربية"
+        }
+      },
+      "sessionMinutes": {
+        "label": "Admin session timeout",
+        "options": {
+          "30": "30 minutes",
+          "60": "1 hour",
+          "240": "4 hours",
+          "480": "8 hours"
+        }
+      }
+    },
+    "security": {
+      "title": "Admin security",
+      "text": "Protect admin access and sign out on shared devices.",
+      "changePassword": "Change password",
+      "signOut": "Sign out",
+      "changed": "Password changed."
+    }
+  }
+}

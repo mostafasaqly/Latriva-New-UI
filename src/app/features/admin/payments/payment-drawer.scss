@@ -1,0 +1,41 @@
+@use 'mixins' as mx;
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.summary__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+}
+
+.summary__amount {
+  @include mx.type(3xl, bold);
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.lined > div {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--color-border-subtle);
+
+  dt,
+  dd {
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.note {
+  @include mx.type(sm);
+  margin-top: 16px;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,192 @@
+<ng-container *transloco="let t; prefix: 'admin'">
+  <app-drawer
+    [heading]="t('userDrawer.title.' + mode())"
+    [closeLabel]="t('common.close')"
+    (closed)="close()"
+  >
+    @if (editing()) {
+      <!-- Edit / new account -->
+      <form id="user-form" class="form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div>
+          <label class="label" for="user-name">{{ t('userDrawer.fields.name') }}</label>
+          <input
+            id="user-name"
+            class="input"
+            formControlName="name"
+            autocomplete="off"
+            [attr.aria-invalid]="!!error('name')"
+            [attr.aria-describedby]="error('name') ? 'user-name-error' : null"
+          />
+          @if (error('name')) {
+            <p class="field-error" id="user-name-error">{{ t('userDrawer.errors.name') }}</p>
+          }
+        </div>
+        <div>
+          <label class="label" for="user-email">{{ t('userDrawer.fields.email') }}</label>
+          <input
+            id="user-email"
+            class="input"
+            type="email"
+            dir="ltr"
+            formControlName="email"
+            autocomplete="off"
+            [class.is-invalid]="emailTaken()"
+            [attr.aria-invalid]="!!error('email')"
+            [attr.aria-describedby]="error('email') ? 'user-email-error' : null"
+            (input)="emailTaken.set(false)"
+          />
+          @if (error('email'); as kind) {
+            <p class="field-error" id="user-email-error">{{ t('userDrawer.errors.email.' + kind) }}</p>
+          }
+        </div>
+        <div>
+          <label class="label" for="user-phone">{{ t('userDrawer.fields.phone') }}</label>
+          <input id="user-phone" class="input" type="tel" dir="ltr" formControlName="phone" autocomplete="off" />
+        </div>
+        <div class="form__row">
+          <div>
+            <label class="label" for="user-role">{{ t('userDrawer.fields.role') }}</label>
+            <div class="select-field">
+              <select id="user-role" class="input" formControlName="role">
+                @for (r of roles; track r) {
+                  <option [value]="r">{{ t('common.roles.' + r) }}</option>
+                }
+              </select>
+              <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+            </div>
+          </div>
+          <div>
+            <label class="label" for="user-plan">{{ t('userDrawer.fields.plan') }}</label>
+            <div class="select-field">
+              <select id="user-plan" class="input" formControlName="plan">
+                @for (p of plans; track p) {
+                  <option [value]="p">{{ t('common.plans.' + p) }}</option>
+                }
+              </select>
+              <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="user-status">{{ t('userDrawer.fields.status') }}</label>
+          <div class="select-field">
+            <select id="user-status" class="input" formControlName="status">
+              @for (s of statuses; track s) {
+                <option [value]="s">{{ t('common.userStatus.' + s) }}</option>
+              }
+            </select>
+            <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+          </div>
+        </div>
+      </form>
+    } @else if (user(); as user) {
+      <!-- Details -->
+      <div class="profile">
+        <app-avatar [name]="user.name" [size]="64" />
+        <div>
+          <p class="profile__name"><bdi>{{ user.name }}</bdi></p>
+          <p class="profile__role">{{ t('common.roles.' + user.role) }}</p>
+          <span class="chip" [class]="'tone-' + statusTone[user.status]">
+            {{ t('common.userStatus.' + user.status) }}
+          </span>
+        </div>
+      </div>
+
+      <section class="box" aria-labelledby="account-title">
+        <h3 class="box__title" id="account-title">{{ t('userDrawer.account') }}</h3>
+        <dl class="facts">
+          <div>
+            <dt>{{ t('userDrawer.fields.email') }}</dt>
+            <dd dir="ltr">{{ user.email }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('userDrawer.fields.phone') }}</dt>
+            <dd dir="ltr">{{ user.phone || t('common.none') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('userDrawer.fields.id') }}</dt>
+            <dd dir="ltr">#{{ user.number }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('userDrawer.fields.joined') }}</dt>
+            <dd>{{ format.date(user.joinedAt) }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('userDrawer.fields.lastActive') }}</dt>
+            <dd class="first-up">{{ user.lastActiveAt | relativeTime }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('userDrawer.fields.country') }}</dt>
+            <dd>{{ t('userDrawer.countries.' + user.country) }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="box box--plan" aria-labelledby="plan-title">
+        <h3 class="box__eyebrow" id="plan-title">{{ t('userDrawer.subscription') }}</h3>
+        <p class="plan">
+          <span class="plan__name">{{ t('common.plans.' + user.plan) }}</span>
+          <span class="plan__renewal">
+            @if (user.renewsAt) {
+              {{ t('userDrawer.renews', { date: format.date(user.renewsAt) }) }}
+            } @else {
+              {{ t('userDrawer.noRenewal') }}
+            }
+          </span>
+        </p>
+      </section>
+
+      <dl class="stats">
+        @if (user.role === 'student') {
+          <div class="stat">
+            <dt>{{ t('userDrawer.quizzes') }}</dt>
+            <dd>{{ user.quizzes ?? 0 }}</dd>
+          </div>
+          <div class="stat">
+            <dt>{{ t('userDrawer.accuracy') }}</dt>
+            <dd dir="ltr">{{ user.accuracy ?? 0 }}%</dd>
+          </div>
+        } @else if (user.role !== 'admin') {
+          <div class="stat">
+            <dt>{{ t('userDrawer.linked.' + user.role) }}</dt>
+            <dd>{{ user.linked ?? 0 }}</dd>
+          </div>
+        }
+      </dl>
+    } @else {
+      <p class="missing">{{ t('userDrawer.missing') }}</p>
+    }
+
+    <div drawerFooter class="drawer-actions">
+      @if (editing()) {
+        <button appButton type="submit" form="user-form">
+          {{ mode() === 'new' ? t('userDrawer.create') : t('common.save') }}
+        </button>
+        <button appButton type="button" variant="outline" (click)="cancelEdit()">
+          {{ t('common.cancel') }}
+        </button>
+      } @else if (user(); as user) {
+        <button appButton type="button" (click)="edit()">{{ t('common.edit') }}</button>
+        @if (user.status === 'active') {
+          <button appButton type="button" variant="outline-danger" (click)="deactivateOpen.set(true)">
+            {{ t('users.deactivate') }}
+          </button>
+        } @else {
+          <button appButton type="button" variant="outline" (click)="setStatus('active')">
+            {{ t('users.activate.' + user.status) }}
+          </button>
+        }
+      }
+    </div>
+  </app-drawer>
+
+  <app-confirm-dialog
+    [(open)]="deactivateOpen"
+    [heading]="t('users.deactivateDialog.title')"
+    [text]="t('users.deactivateDialog.text', { name: user()?.name ?? '' })"
+    [confirmLabel]="t('users.deactivate')"
+    [cancelLabel]="t('common.cancel')"
+    [danger]="true"
+    (confirm)="setStatus('inactive')"
+  />
+</ng-container>

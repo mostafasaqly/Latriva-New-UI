@@ -40,14 +40,15 @@
           {{ t('shell.upgradeCta') }}
         </a>
       </div>
-    } @else if (role === 'teacher' || role === 'parent') {
+    } @else {
+      <!-- Teacher / parent: link a student. Admin: add a user. -->
       <div class="upgrade">
         <p class="upgrade__plan">
-          <app-icon name="link" [size]="16" />
+          <app-icon [name]="role === 'admin' ? 'user-plus' : 'link'" [size]="16" />
           {{ t('shell.linkCard.' + role + '.title') }}
         </p>
         <p class="upgrade__text">{{ t('shell.linkCard.' + role + '.text') }}</p>
-        <a appButton size="sm" [block]="true" [routerLink]="[home, 'link-requests']">
+        <a appButton size="sm" [block]="true" [routerLink]="role === 'admin' ? [home, 'users', 'new'] : [home, 'link-requests']">
           <app-icon name="plus" [size]="16" />
           {{ t('shell.linkCard.' + role + '.cta') }}
         </a>

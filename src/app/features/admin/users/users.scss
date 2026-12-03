@@ -1,0 +1,19 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.first-up::first-letter {
+  text-transform: uppercase;
+}
+
+.empty-state .link {
+  margin-top: 8px;
+}

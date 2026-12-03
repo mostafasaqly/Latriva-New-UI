@@ -1,6 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export type ButtonVariant = 'primary' | 'outline' | 'soft' | 'warning' | 'ghost' | 'danger';
+export type ButtonVariant =
+  | 'primary'
+  | 'outline'
+  | 'soft'
+  | 'warning'
+  | 'ghost'
+  | 'danger'
+  | 'outline-danger'
+  | 'success';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl';
 
 /**

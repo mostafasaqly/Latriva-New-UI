@@ -1,0 +1,206 @@
+<ng-container *transloco="let t; prefix: 'admin'">
+  <header>
+    <h1 class="page-intro__title">{{ t('requests.title') }}</h1>
+    <p class="page-intro__text">{{ t('requests.subtitle') }}</p>
+  </header>
+
+  <section class="kpis" [attr.aria-label]="t('requests.kpisLabel')">
+    @for (kpi of kpis; track kpi.status) {
+      <article class="card kpi">
+        <span class="icon-tile kpi__icon" [class]="'tone-' + kpi.tone">
+          <app-icon [name]="kpi.icon" [size]="20" />
+        </span>
+        <p>
+          <span class="kpi__label">{{ t('requests.status.' + kpi.status) }}</span>
+          <span class="kpi__value">{{ counts()[kpi.status] }}</span>
+        </p>
+      </article>
+    }
+  </section>
+
+  <div class="tabs-row">
+    <app-tabs
+      class="tabs-row__tabs"
+      controls="requests-panel"
+      [label]="t('requests.tabsLabel')"
+      [items]="[
+        { value: 'pending', label: t('requests.status.pending'), count: counts().pending },
+        { value: 'approved', label: t('requests.status.approved'), count: counts().approved },
+        { value: 'rejected', label: t('requests.status.rejected'), count: counts().rejected },
+      ]"
+      [value]="tab()"
+      (valueChange)="setTab($event)"
+    />
+    @if (tab() === 'pending' && verified().length) {
+      <button appButton type="button" variant="outline" size="sm" class="approve-all" (click)="approveVerified()">
+        <app-icon name="check" [size]="14" />
+        {{ t('requests.approveAll', { count: verified().length }) }}
+      </button>
+    }
+  </div>
+
+  <div id="requests-panel" role="tabpanel" class="panel" [attr.aria-labelledby]="'requests-panel-tab-' + tab()">
+    <p class="notice" role="status">
+      @if (notice(); as count) {
+        <app-icon name="check-circle" [size]="16" />
+        {{ t('requests.approvedMany.' + plural(count), { count }) }}
+      }
+    </p>
+
+    <div class="card filters">
+      <div class="filters__field filters__field--wide">
+        <label class="label" for="requests-search">{{ t('requests.search') }}</label>
+        <div class="search-field">
+          <app-icon name="search" [size]="16" />
+          <input
+            id="requests-search"
+            class="input"
+            type="search"
+            autocomplete="off"
+            [placeholder]="t('requests.searchPlaceholder')"
+            [ngModel]="search()"
+            (ngModelChange)="search.set($event)"
+          />
+        </div>
+      </div>
+      <div class="filters__field">
+        <label class="label" for="requests-kind">{{ t('requests.type') }}</label>
+        <div class="select-field">
+          <select id="requests-kind" class="input" [ngModel]="kind()" (ngModelChange)="kind.set($event)">
+            <option value="">{{ t('requests.allTypes') }}</option>
+            @for (k of kinds; track k) {
+              <option [value]="k">{{ t('requests.kinds.' + k) }}</option>
+            }
+          </select>
+          <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+        </div>
+      </div>
+    </div>
+
+    <ul class="requests">
+      @for (r of requests(); track r.id) {
+        <li class="card request">
+          <div class="request__top">
+            <span class="chip" [class]="r.kind === 'parent' ? 'tone-warning' : 'tone-success'">
+              {{ t('requests.kinds.' + r.kind) }}
+            </span>
+            <span class="request__when">
+              <span class="request__time">{{ r.at | relativeTime }}</span>
+              <span class="chip" [class]="'tone-' + (r.status === 'pending' ? 'warning' : r.status === 'approved' ? 'success' : 'danger')">
+                {{ t('requests.status.' + r.status) }}
+              </span>
+            </span>
+          </div>
+
+          <div class="people">
+            <div class="person">
+              <app-avatar [name]="r.requester.name" [tone]="r.kind === 'parent' ? 'warning' : 'success'" [size]="40" />
+              <div class="person__text">
+                <h2 class="person__name"><bdi>{{ r.requester.name }}</bdi></h2>
+                <p class="person__meta">
+                  {{ t('common.roles.' + r.kind) }} · <bdi dir="ltr">{{ r.requester.email }}</bdi>
+                </p>
+              </div>
+            </div>
+            <app-icon class="people__arrow flip-rtl" name="arrow-right" [size]="18" />
+            <span class="visually-hidden">{{ t('requests.wantsToFollow') }}</span>
+            <div class="person">
+              <app-avatar [name]="r.student.name" [size]="40" />
+              <div class="person__text">
+                <p class="person__name"><bdi>{{ r.student.name }}</bdi></p>
+                <p class="person__meta">{{ t('requests.grade', { grade: r.student.grade }) }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="details">
+            <div>
+              @if (r.kind === 'parent') {
+                <p class="details__label">{{ t('requests.relationship') }}</p>
+                <p class="details__value">{{ t('requests.relationships.' + r.relationship) }}</p>
+              } @else {
+                <p class="details__label">{{ t('requests.classAndSchool') }}</p>
+                <p class="details__value"><bdi>{{ r.classLabel }}</bdi></p>
+              }
+              @if (r.message) {
+                <p class="details__message">“{{ r.message }}”</p>
+              }
+            </div>
+            <div>
+              <p class="details__label">{{ t('requests.verification') }}</p>
+              <ul class="checks">
+                @for (check of checks; track check) {
+                  <li class="check" [class.is-missing]="!r.checks[check]">
+                    @if (r.checks[check]) {
+                      <app-icon name="check" [size]="14" />
+                    } @else {
+                      <span class="check__warn" aria-hidden="true">!</span>
+                    }
+                    {{ t('requests.checks.' + check) }}
+                    @if (!r.checks[check]) {
+                      <span class="visually-hidden">: {{ t('requests.notConfirmed') }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          @if (r.status === 'pending') {
+            <div class="request__actions">
+              <button appButton type="button" variant="success" size="sm" (click)="approve(r)">
+                <app-icon name="check" [size]="16" />
+                {{ t('requests.approve') }}
+                <span class="visually-hidden">: {{ r.requester.name }} → {{ r.student.name }}</span>
+              </button>
+              <button appButton type="button" variant="outline-danger" size="sm" (click)="askReject(r)">
+                <app-icon name="close" [size]="16" />
+                {{ t('requests.reject') }}
+                <span class="visually-hidden">: {{ r.requester.name }} → {{ r.student.name }}</span>
+              </button>
+            </div>
+          } @else if (r.status === 'rejected' && r.reason) {
+            <p class="reason">
+              <strong>{{ t('requests.reasonLabel') }}</strong>
+              {{ t('requests.reasons.' + r.reason) }}
+            </p>
+          }
+        </li>
+      } @empty {
+        <li class="card empty-state">
+          <p>{{ search() || kind() ? t('common.noMatches') : t('requests.empty.' + tab()) }}</p>
+          @if (search() || kind()) {
+            <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+
+  <app-confirm-dialog
+    [(open)]="rejectOpen"
+    [heading]="t('requests.rejectDialog.title')"
+    [text]="
+      t('requests.rejectDialog.text', {
+        requester: rejecting()?.requester?.name ?? '',
+        student: rejecting()?.student?.name ?? '',
+      })
+    "
+    [confirmLabel]="t('requests.reject')"
+    [cancelLabel]="t('common.cancel')"
+    [danger]="true"
+    (confirm)="confirmReject()"
+  >
+    <div class="reject-reason">
+      <label class="label" for="reject-reason">{{ t('requests.rejectDialog.reason') }}</label>
+      <div class="select-field">
+        <select id="reject-reason" class="input" [ngModel]="reason()" (ngModelChange)="reason.set($event)">
+          @for (key of reasons; track key) {
+            <option [value]="key">{{ t('requests.reasons.' + key) }}</option>
+          }
+        </select>
+        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+      </div>
+    </div>
+  </app-confirm-dialog>
+</ng-container>

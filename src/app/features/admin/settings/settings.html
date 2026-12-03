@@ -1,0 +1,125 @@
+<ng-container *transloco="let t; prefix: 'admin'">
+  <header>
+    <h1 class="page-intro__title">{{ t('settings.title') }}</h1>
+    <p class="page-intro__text">{{ t('settings.subtitle') }}</p>
+  </header>
+
+  <!-- Platform -->
+  <section appSettingsSection [heading]="t('settings.platform.title')">
+    <form class="platform" [formGroup]="form" (ngSubmit)="savePlatform()" novalidate>
+      <div class="fields">
+        @for (field of ['name', 'supportEmail', 'url']; track field) {
+          @let key = $any(field);
+          @let id = 'platform-' + field;
+          <div>
+            <label class="label" [for]="id">{{ t('settings.platform.' + field) }}</label>
+            <input
+              class="input"
+              [id]="id"
+              [formControlName]="field"
+              [type]="field === 'supportEmail' ? 'email' : field === 'url' ? 'url' : 'text'"
+              [attr.dir]="field === 'name' ? null : 'ltr'"
+              [attr.autocomplete]="field === 'name' ? 'organization' : field === 'supportEmail' ? 'email' : 'url'"
+              [attr.aria-invalid]="invalid(key)"
+              [attr.aria-describedby]="invalid(key) ? id + '-error' : null"
+            />
+            @if (invalid(key)) {
+              <p class="field-error" [id]="id + '-error'">{{ t('settings.platform.errors.' + field) }}</p>
+            }
+          </div>
+        }
+      </div>
+      <div class="actions">
+        <button appButton type="submit" size="sm">{{ t('common.save') }}</button>
+        <p class="status" role="status">
+          @if (platformSaved()) {
+            <app-icon name="check-circle" [size]="16" />
+            {{ t('common.saved') }}
+          }
+        </p>
+      </div>
+    </form>
+  </section>
+
+  <!-- Language -->
+  <section appSettingsSection [heading]="t('settings.language.title')" [description]="t('settings.language.text')">
+    <app-segmented
+      sectionAction
+      size="sm"
+      role="group"
+      [attr.aria-label]="t('settings.language.title')"
+      [items]="languages"
+      [value]="languageService.language()"
+      (valueChange)="setLanguage($event)"
+    />
+  </section>
+
+  <!-- Access and notifications -->
+  <section appSettingsSection [heading]="t('settings.access.title')">
+    @for (key of toggleKeys; track key) {
+      <app-setting-row
+        #row
+        [heading]="t('settings.access.' + key + '.title')"
+        [hint]="t('settings.access.' + key + '.hint')"
+      >
+        <app-switch
+          [label]="t('settings.access.' + key + '.title')"
+          [describedBy]="row.rowId + '-hint'"
+          [checked]="settings().toggles[key]"
+          (checkedChange)="store.setToggle(key, $event)"
+        />
+      </app-setting-row>
+    }
+  </section>
+
+  <!-- Platform preferences -->
+  <section appSettingsSection [heading]="t('settings.preferences.title')">
+    <div class="fields preferences">
+      @for (pref of preferences; track pref.key) {
+        @let id = 'pref-' + pref.key;
+        <div [class.preferences__wide]="pref.key === 'sessionMinutes'">
+          <label class="label" [for]="id">{{ t('settings.preferences.' + pref.key + '.label') }}</label>
+          <div class="select-field">
+            <select class="input" [id]="id" (change)="setPreference(pref.key, $any($event.target).value)">
+              @for (option of pref.options; track option) {
+                <option [value]="option" [selected]="settings()[pref.key] === option">
+                  {{ t('settings.preferences.' + pref.key + '.options.' + option) }}
+                </option>
+              }
+            </select>
+            <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+          </div>
+        </div>
+      }
+    </div>
+    <p class="status" role="status">
+      @if (preferenceSaved()) {
+        <app-icon name="check-circle" [size]="16" />
+        {{ t('common.saved') }}
+      }
+    </p>
+  </section>
+
+  <!-- Admin security -->
+  <section appSettingsSection [heading]="t('settings.security.title')" [description]="t('settings.security.text')">
+    <div sectionAction class="security__actions">
+      @if (!passwordOpen()) {
+        <button appButton variant="outline" size="sm" type="button" (click)="openPassword()">
+          {{ t('settings.security.changePassword') }}
+        </button>
+      }
+      <button appButton variant="outline" size="sm" type="button" class="sign-out" (click)="signOut()">
+        {{ t('settings.security.signOut') }}
+      </button>
+    </div>
+    @if (passwordOpen()) {
+      <app-password-form (done)="closePassword($event)" />
+    }
+    <p class="status" role="status">
+      @if (passwordChanged()) {
+        <app-icon name="check-circle" [size]="16" />
+        {{ t('settings.security.changed') }}
+      }
+    </p>
+  </section>
+</ng-container>

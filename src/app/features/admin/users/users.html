@@ -1,0 +1,179 @@
+<ng-container *transloco="let t; prefix: 'admin'">
+  <header>
+    <h1 class="page-intro__title">{{ t('users.title') }}</h1>
+    <p class="page-intro__text">{{ t('users.subtitle') }}</p>
+  </header>
+
+  <app-tabs
+    controls="users-panel"
+    [label]="t('users.tabsLabel')"
+    [items]="[
+      { value: 'student', label: t('users.tabs.student'), count: counts().student },
+      { value: 'teacher', label: t('users.tabs.teacher'), count: counts().teacher },
+      { value: 'parent', label: t('users.tabs.parent'), count: counts().parent },
+      { value: 'admin', label: t('users.tabs.admin'), count: counts().admin },
+    ]"
+    [value]="role()"
+    (valueChange)="setFilter('role', $event)"
+  />
+
+  <div id="users-panel" role="tabpanel" class="panel" [attr.aria-labelledby]="'users-panel-tab-' + role()">
+    <!-- Filters -->
+    <div class="card filters">
+      <div class="filters__field filters__field--wide">
+        <label class="label" for="users-search">{{ t('users.search') }}</label>
+        <div class="search-field">
+          <app-icon name="search" [size]="16" />
+          <input
+            id="users-search"
+            class="input"
+            type="search"
+            autocomplete="off"
+            [placeholder]="t('users.searchPlaceholder')"
+            [value]="search()"
+            (input)="setFilter('q', $any($event.target).value)"
+          />
+        </div>
+      </div>
+      <div class="filters__field">
+        <label class="label" for="users-status">{{ t('users.status') }}</label>
+        <div class="select-field">
+          <select id="users-status" class="input" (change)="setFilter('status', $any($event.target).value)">
+            <option value="" [selected]="!status()">{{ t('common.allStatuses') }}</option>
+            @for (s of statuses; track s) {
+              <option [value]="s" [selected]="status() === s">{{ t('common.userStatus.' + s) }}</option>
+            }
+          </select>
+          <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+        </div>
+      </div>
+      <div class="filters__field">
+        <label class="label" for="users-plan">{{ t('users.plan') }}</label>
+        <div class="select-field">
+          <select id="users-plan" class="input" (change)="setFilter('plan', $any($event.target).value)">
+            <option value="" [selected]="!plan()">{{ t('users.allPlans') }}</option>
+            @for (p of plans; track p) {
+              <option [value]="p" [selected]="plan() === p">{{ t('common.plans.' + p) }}</option>
+            }
+          </select>
+          <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <section class="card table-card" aria-labelledby="users-count">
+      <p class="table-card__head" id="users-count" aria-live="polite">
+        {{ t('users.count.' + plural(users().length), { count: users().length }) }}
+      </p>
+      @if (users().length) {
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{{ t('users.columns.user') }}</th>
+                <th scope="col">{{ t('users.columns.plan') }}</th>
+                <th scope="col">{{ t('users.columns.joined') }}</th>
+                <th scope="col">{{ t('users.columns.lastActive') }}</th>
+                <th scope="col">{{ t('users.columns.status') }}</th>
+                <th scope="col" class="is-end">{{ t('users.columns.actions') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of users(); track user.id) {
+                <tr>
+                  <td>
+                    <div class="who">
+                      <app-avatar [name]="user.name" [size]="36" />
+                      <div>
+                        <p class="who__name"><bdi>{{ user.name }}</bdi></p>
+                        <p class="who__meta" dir="ltr">{{ user.email }}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="chip" [class]="'tone-' + planTone[user.plan]">
+                      {{ t('common.plans.' + user.plan) }}
+                    </span>
+                  </td>
+                  <td>{{ format.date(user.joinedAt) }}</td>
+                  <td class="first-up">{{ user.lastActiveAt | relativeTime }}</td>
+                  <td>
+                    <span class="chip" [class]="'tone-' + statusTone[user.status]">
+                      {{ t('common.userStatus.' + user.status) }}
+                    </span>
+                  </td>
+                  <td class="is-end">
+                    <div class="row-actions">
+                      <a
+                        class="row-action row-action--primary"
+                        [routerLink]="[user.id]"
+                        queryParamsHandling="preserve"
+                        [title]="t('common.view')"
+                      >
+                        <app-icon name="eye" [size]="14" />
+                        <span class="visually-hidden">{{ t('common.view') }}: {{ user.name }}</span>
+                      </a>
+                      <a
+                        class="row-action"
+                        [routerLink]="[user.id, 'edit']"
+                        queryParamsHandling="preserve"
+                        [title]="t('common.edit')"
+                      >
+                        <app-icon name="pencil" [size]="14" />
+                        <span class="visually-hidden">{{ t('common.edit') }}: {{ user.name }}</span>
+                      </a>
+                      @if (user.status === 'active') {
+                        <button
+                          type="button"
+                          class="row-action row-action--danger"
+                          [title]="t('users.deactivate')"
+                          (click)="askDeactivate(user)"
+                        >
+                          <app-icon name="power" [size]="14" />
+                          <span class="visually-hidden">{{ t('users.deactivate') }}: {{ user.name }}</span>
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          class="row-action row-action--success"
+                          [title]="t('users.activate.' + user.status)"
+                          (click)="activate(user)"
+                        >
+                          <app-icon name="check" [size]="14" />
+                          <span class="visually-hidden">
+                            {{ t('users.activate.' + user.status) }}: {{ user.name }}
+                          </span>
+                        </button>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>{{ filtered() ? t('common.noMatches') : t('users.empty') }}</p>
+          @if (filtered()) {
+            <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+          }
+        </div>
+      }
+    </section>
+  </div>
+
+  <app-confirm-dialog
+    [(open)]="confirmOpen"
+    [heading]="t('users.deactivateDialog.title')"
+    [text]="t('users.deactivateDialog.text', { name: deactivating()?.name ?? '' })"
+    [confirmLabel]="t('users.deactivate')"
+    [cancelLabel]="t('common.cancel')"
+    [danger]="true"
+    (confirm)="confirmDeactivate()"
+  />
+</ng-container>
+
+<!-- Details / edit / new user drawer -->
+<router-outlet />

@@ -1,0 +1,147 @@
+<ng-container *transloco="let t; prefix: 'admin'">
+  <header>
+    <h1 class="page-intro__title">{{ t('payments.title') }}</h1>
+    <p class="page-intro__text">{{ t('payments.subtitle') }}</p>
+  </header>
+
+  <!-- KPIs (last 30 days) -->
+  <section class="kpis" [attr.aria-label]="t('payments.kpisLabel')">
+    <app-stat-card
+      layout="inline"
+      icon="dollar"
+      tone="success"
+      [label]="t('payments.kpis.revenue')"
+      [value]="format.money(kpis().revenue)"
+    />
+    <app-stat-card
+      layout="inline"
+      icon="check"
+      tone="primary"
+      [label]="t('payments.kpis.paid')"
+      [value]="format.number(kpis().paid)"
+    />
+    <app-stat-card
+      layout="inline"
+      icon="close"
+      tone="danger"
+      [label]="t('payments.kpis.failed')"
+      [value]="format.number(kpis().failed)"
+    />
+    <app-stat-card
+      layout="inline"
+      icon="refresh"
+      tone="warning"
+      [label]="t('payments.kpis.refunded')"
+      [value]="format.money(kpis().refunded)"
+    />
+  </section>
+
+  <!-- Filters -->
+  <div class="card filters">
+    <div class="filters__field filters__field--wide">
+      <label class="label" for="payments-search">{{ t('payments.search') }}</label>
+      <div class="search-field">
+        <app-icon name="search" [size]="16" />
+        <input
+          id="payments-search"
+          class="input"
+          type="search"
+          autocomplete="off"
+          [placeholder]="t('payments.searchPlaceholder')"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+        />
+      </div>
+    </div>
+    <div class="filters__field">
+      <label class="label" for="payments-status">{{ t('payments.columns.status') }}</label>
+      <div class="select-field">
+        <select id="payments-status" class="input" (change)="status.set($any($event.target).value)">
+          <option value="" [selected]="!status()">{{ t('common.allStatuses') }}</option>
+          @for (s of statuses; track s) {
+            <option [value]="s" [selected]="status() === s">{{ t('payments.statuses.' + s) }}</option>
+          }
+        </select>
+        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+      </div>
+    </div>
+    <div class="filters__field">
+      <label class="label" for="payments-method">{{ t('payments.columns.method') }}</label>
+      <div class="select-field">
+        <select id="payments-method" class="input" (change)="method.set($any($event.target).value)">
+          <option value="" [selected]="!method()">{{ t('payments.allMethods') }}</option>
+          @for (m of methods; track m) {
+            <option [value]="m" [selected]="method() === m">{{ t('payments.methods.' + m) }}</option>
+          }
+        </select>
+        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Transactions -->
+  <section class="card table-card" aria-labelledby="payments-count">
+    <p class="table-card__head" id="payments-count" aria-live="polite">
+      {{ t('payments.count.' + plural(payments().length), { count: payments().length }) }}
+    </p>
+    @if (payments().length) {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ t('payments.columns.transaction') }}</th>
+              <th scope="col">{{ t('payments.columns.user') }}</th>
+              <th scope="col">{{ t('payments.columns.plan') }}</th>
+              <th scope="col">{{ t('payments.columns.method') }}</th>
+              <th scope="col">{{ t('payments.columns.date') }}</th>
+              <th scope="col">{{ t('payments.columns.amount') }}</th>
+              <th scope="col">{{ t('payments.columns.status') }}</th>
+              <th scope="col" class="is-end">{{ t('payments.columns.actions') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (payment of payments(); track payment.id) {
+              <tr>
+                <td>
+                  <a class="tx" dir="ltr" [routerLink]="[payment.id]">{{ payment.id }}</a>
+                </td>
+                <td class="is-strong"><bdi>{{ payment.user }}</bdi></td>
+                <td>{{ t('common.plans.' + payment.plan) }}</td>
+                <td>{{ t('payments.methods.' + payment.method) }}</td>
+                <td>{{ format.date(payment.at) }}</td>
+                <td class="is-strong">{{ format.money(payment.amount) }}</td>
+                <td>
+                  <span class="chip" [class]="'tone-' + statusTone[payment.status]">
+                    {{ t('payments.statuses.' + payment.status) }}
+                  </span>
+                </td>
+                <td class="is-end">
+                  <div class="row-actions">
+                    <a
+                      class="row-action row-action--primary"
+                      [routerLink]="[payment.id]"
+                      [title]="t('common.view')"
+                    >
+                      <app-icon name="eye" [size]="14" />
+                      <span class="visually-hidden">{{ t('common.view') }}: {{ payment.id }}</span>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <p>{{ t('common.noMatches') }}</p>
+        @if (filtered()) {
+          <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+        }
+      </div>
+    }
+  </section>
+</ng-container>
+
+<!-- Payment details drawer -->
+<router-outlet />

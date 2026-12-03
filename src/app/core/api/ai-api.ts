@@ -3,12 +3,15 @@ import { inject, Injectable, InjectionToken } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
   AiChapters,
+  AiChunkCount,
   AiMessage,
   AiQuiz,
   AiQuizResults,
   AiReview,
+  AiReviews,
   AiSession,
   AiUser,
+  AiWeakChapters,
   AiWeakPoints,
   AskRequest,
   AskResponse,
@@ -68,10 +71,15 @@ export class AiApi {
     return this.get(`/books/${enc(book)}/chapters`);
   }
 
-  chunkCount(book: string, chapters: readonly number[]): Promise<{ available_chunks: number }> {
-    let params = new HttpParams();
-    for (const c of chapters) params = params.append('chapters', c);
-    return this.get(`/books/${enc(book)}/chapters/chunk-count`, params);
+  /**
+   * How many text passages the chosen chapters have (none = the whole book). A quiz cannot
+   * have more questions than this. The server wants the chapters as one list: `1,2,3`.
+   */
+  chunkCount(book: string, chapters: readonly number[]): Promise<AiChunkCount> {
+    return this.get(
+      `/books/${enc(book)}/chapters/chunk-count`,
+      new HttpParams().set('chapters', chapters.join(',')),
+    );
   }
 
   bookReview(book: string, lang: string): Promise<AiReview> {
@@ -85,8 +93,8 @@ export class AiApi {
     );
   }
 
-  /** Reviews already generated for a book. */
-  reviews(book: string, lang: string): Promise<{ total: number; reviews: AiReview[] }> {
+  /** Reviews already generated for a book (a listing: it never writes new ones). */
+  reviews(book: string, lang: string): Promise<AiReviews> {
     return this.get(`/books/${enc(book)}/reviews`, new HttpParams().set('lang', lang));
   }
 
@@ -150,7 +158,8 @@ export class AiApi {
     return this.get(`/users/${enc(phone)}/weak-points`, new HttpParams().set('limit', limit));
   }
 
-  weakChapters(phone: string, limit = 50): Promise<unknown> {
+  /** The student's chapters ranked by failures (only points that have a chapter number). */
+  weakChapters(phone: string, limit = 50): Promise<AiWeakChapters> {
     return this.get(`/users/${enc(phone)}/weak-chapters`, new HttpParams().set('limit', limit));
   }
 

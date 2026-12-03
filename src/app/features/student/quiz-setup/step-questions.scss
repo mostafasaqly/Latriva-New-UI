@@ -166,6 +166,10 @@
 
 /* ---------- limit note ---------- */
 .note {
+  & + & {
+    margin-top: 12px;
+  }
+
   @include mx.type(xs);
   display: flex;
   align-items: flex-start;

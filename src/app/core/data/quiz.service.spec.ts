@@ -48,6 +48,27 @@ describe('QuizService', () => {
     expect(quiz.maxQuestions()).toBe(QUIZ_LIMITS.perChapter);
   });
 
+  it('warns when the books have fewer passages than questions', async () => {
+    api.chunkCount.mockResolvedValue({ book_name: 'Basic_Surgery', available_chunks: 1 });
+    quiz.toggleBook('Basic_Surgery');
+    await settle();
+    expect(api.chunkCount).toHaveBeenCalledWith('Basic_Surgery', []);
+    expect(quiz.available()).toBe(1);
+    expect(quiz.short()).toBe(true);
+  });
+
+  it('makes a weak-points quiz and "Try again" makes another one', async () => {
+    api.generateWeakPointQuiz.mockResolvedValue(QUIZ);
+    await quiz.startWeakPoints();
+    expect(api.generateWeakPointQuiz).toHaveBeenCalledWith(
+      expect.objectContaining({ phone: TEST_PHONE, num_questions: QUIZ_LIMITS.perChapter }),
+    );
+    expect(quiz.session()?.kind).toBe('weak');
+    await quiz.retry();
+    expect(api.generateWeakPointQuiz).toHaveBeenCalledTimes(2);
+    expect(api.generateQuiz).not.toHaveBeenCalled();
+  });
+
   it('asks the AI service for the quiz and maps its questions', async () => {
     quiz.toggleBook('Basic_Surgery');
     quiz.setDifficulty('hard');

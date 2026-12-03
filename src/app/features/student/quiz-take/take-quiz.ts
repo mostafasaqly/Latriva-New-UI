@@ -92,7 +92,7 @@ export class TakeQuiz {
 
   /** Writes the quiz again after a failure. */
   protected restart(): void {
-    void this.quiz.start().catch(() => undefined);
+    void this.quiz.restart().catch(() => undefined);
   }
 
   constructor() {

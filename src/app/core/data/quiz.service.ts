@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { AiApi } from '@core/api/ai-api';
 import { AiQuiz } from '@core/api/ai-api.models';
 import { AiUser } from '@core/api/ai-user';
@@ -39,6 +39,11 @@ export class QuizService {
   });
   private readonly _session = signal<QuizSession | null>(readSession());
   private readonly _status = signal<QuizStatus>('idle');
+  /** Text passages the chosen books and chapters have (null while unknown). */
+  private readonly _available = signal<number | null>(null);
+  /** What the last quiz was made from, so "Start again" asks for the same kind. */
+  private mode: 'draft' | 'weak' = 'draft';
+  private countRun = 0;
 
   readonly library = this.lib.books;
   readonly libraryState = this.lib.state;
@@ -79,6 +84,31 @@ export class QuizService {
   readonly ready = computed(
     () => this.books().length > 0 && this.chapters().length + this.wholeBooks().length > 0,
   );
+
+  /**
+   * Text passages the choices have (`GET /books/{book}/chapters/chunk-count`, summed over the
+   * books). The AI writes at most one question per passage, so a smaller number means a
+   * shorter quiz than asked. Null while unknown.
+   */
+  readonly available = this._available.asReadonly();
+
+  /** The quiz will likely be shorter than asked. */
+  readonly short = computed(() => {
+    const available = this._available();
+    return available !== null && available < this.questions();
+  });
+
+  constructor() {
+    effect(() => {
+      const parts = this.books().map((book) => ({
+        book: book.id,
+        chapters: this.chapters()
+          .filter((c) => book.chapters.includes(c))
+          .map((c) => c.number),
+      }));
+      untracked(() => void this.countPassages(parts));
+    });
+  }
 
   reloadLibrary(): void {
     void this.lib.reload();
@@ -142,6 +172,7 @@ export class QuizService {
   /** Asks the AI service for a quiz on the current choices. */
   start(): Promise<void> {
     if (!this.ready()) return Promise.resolve();
+    this.mode = 'draft';
     const draft = this._draft();
     const chapters = this.chapters();
     return this.generate(
@@ -156,8 +187,13 @@ export class QuizService {
   ensureSession(): void {
     const session = this._session();
     if ((!session || session.finishedAt) && this._status() !== 'starting') {
-      void this.start().catch(() => undefined); // the page shows the error state
+      void this.restart().catch(() => undefined); // the page shows the error state
     }
+  }
+
+  /** Asks again for the last kind of quiz (after a failure, or with no quiz running). */
+  restart(): Promise<void> {
+    return this.mode === 'weak' ? this.startWeakPoints() : this.start();
   }
 
   answer(option: number): void {
@@ -216,6 +252,7 @@ export class QuizService {
   retry(): Promise<void> {
     const session = this._session();
     if (!session) return Promise.resolve();
+    if (session.kind === 'weak') return this.startWeakPoints(session.questions.length);
     return this.generate(
       session.bookIds,
       session.chapterIds ?? [],
@@ -225,7 +262,8 @@ export class QuizService {
   }
 
   /** A quiz on the student's weak points (`POST /quiz/generate/weak-points`). */
-  async startWeakPoints(questions = QUIZ_LIMITS.perChapter): Promise<void> {
+  async startWeakPoints(questions: number = QUIZ_LIMITS.perChapter): Promise<void> {
+    this.mode = 'weak';
     await this.run(async (phone) => {
       const quiz = await this.api.generateWeakPointQuiz({
         phone,
@@ -233,7 +271,7 @@ export class QuizService {
         difficulty: this._draft().difficulty,
         max_weak_points: 10,
       });
-      return toSession(quiz, [], this._draft().difficulty);
+      return { ...toSession(quiz, [], this._draft().difficulty), kind: 'weak' as const };
     });
   }
 
@@ -271,6 +309,24 @@ export class QuizService {
       });
       return toSession(quiz, chapterIds, difficulty, bookIds);
     });
+  }
+
+  private async countPassages(
+    parts: readonly { book: string; chapters: readonly number[] }[],
+  ): Promise<void> {
+    const run = ++this.countRun;
+    this._available.set(null);
+    if (!parts.length) return;
+    try {
+      const counts = await Promise.all(
+        parts.map((p) => this.api.chunkCount(p.book, p.chapters)),
+      );
+      if (run === this.countRun) {
+        this._available.set(counts.reduce((sum, c) => sum + c.available_chunks, 0));
+      }
+    } catch {
+      // Unknown: no warning is shown.
+    }
   }
 
   private async run(make: (phone: string) => Promise<QuizSession>): Promise<void> {

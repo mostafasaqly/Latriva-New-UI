@@ -41,6 +41,21 @@ describe('ReviewService', () => {
     expect(service.generating()).toBe(false);
   });
 
+  it('uses a stored review instead of writing it again', async () => {
+    api.reviews.mockResolvedValue({
+      book_name: 'General_Surgery_2021',
+      language: 'en',
+      total: 1,
+      reviews: [review(0)],
+    });
+    const service = TestBed.inject(ReviewService);
+    await settle();
+    await settle();
+    expect(api.reviews).toHaveBeenCalledWith('General_Surgery_2021', 'en');
+    expect(api.bookReview).not.toHaveBeenCalled();
+    expect(service.sheet().recap).toBe('Recap 0');
+  });
+
   it('flags a sheet that could not be made', async () => {
     api.bookReview.mockRejectedValue(new Error('down'));
     const service = TestBed.inject(ReviewService);

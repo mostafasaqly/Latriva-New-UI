@@ -1,5 +1,5 @@
 import { AiWeakPoint } from '@core/api/ai-api.models';
-import { groupPoints, priorityOf } from './weak-chapters.service';
+import { groupPoints, priorityOf, rankChapters } from './weak-chapters.service';
 
 const point = (
   id: number,
@@ -51,5 +51,16 @@ describe('WeakChaptersService', () => {
     expect(whole.topics).toEqual(['Question 1', 'Question 2']);
     expect(chapter.chapter).toEqual({ id: 'GIT_1::4', number: 4, title: 'Chapter 4' });
     expect(chapter.accuracy).toBe(75);
+  });
+
+  it("puts the server's ranking first, then the lowest accuracy", () => {
+    const list = groupPoints(
+      [point(1, 'A', 1, 3, 1), point(2, 'B', 3, 1, 2), point(3, 'C', 1, 1, 5)],
+      () => undefined,
+    );
+    expect(rankChapters(list, []).map((c) => c.book.id)).toEqual(['B', 'C', 'A']);
+    expect(
+      rankChapters(list, [{ book_name: 'A', chapter_number: 1 }]).map((c) => c.book.id),
+    ).toEqual(['A', 'B', 'C']);
   });
 });

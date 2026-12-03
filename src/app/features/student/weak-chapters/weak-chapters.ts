@@ -10,13 +10,15 @@ import { StatCard } from '@shared/components/stat-card/stat-card';
 import { injectPlural } from '@shared/utils/plural';
 import { WeakChapterCard } from './weak-chapter-card';
 import { Select, SelectOption } from '@shared/components/select/select';
+import { Button } from '@shared/components/button/button';
+import { Icon } from '@shared/components/icon/icon';
 
 const ALL = '';
 
 /** Stitch: "Weak Chapters": chapters with the most mistakes, filterable, ranked by accuracy. */
 @Component({
   selector: 'app-student-weak-chapters',
-  imports: [Select, SelectOption, TranslocoDirective, Segmented, StatCard, WeakChapterCard],
+  imports: [Button, Icon, Select, SelectOption, TranslocoDirective, Segmented, StatCard, WeakChapterCard],
   providers: [provideTranslocoScope('student')],
   templateUrl: './weak-chapters.html',
   styleUrl: './weak-chapters.scss',
@@ -102,6 +104,16 @@ export class WeakChapters {
     this.course.set(ALL);
     this.book.set(ALL);
     this.priority.set(ALL);
+  }
+
+  /** Weak chapters before any filter: the weak-points quiz covers all of them. */
+  protected readonly weakCount = computed(() => this.weak.chapters().length);
+
+  /** A quiz the AI writes from the student's weak points (`POST /quiz/generate/weak-points`). */
+  protected quizWeakPoints(): void {
+    // The quiz page shows the wait (and any error) while the AI writes the questions.
+    void this.quiz.startWeakPoints().catch(() => undefined);
+    void this.router.navigate([ROLE_HOME.student, 'quiz', 'take']);
   }
 
   /** Sets up a quiz on this chapter and opens its last step (review and start). */

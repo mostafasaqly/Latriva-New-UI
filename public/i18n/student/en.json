@@ -153,6 +153,11 @@
       "maxText": {
         "one": "Based on {{ count }} chapter selected ({{ per }} questions each), capped at {{ cap }} per quiz on the Free plan.",
         "other": "Based on {{ count }} chapters selected ({{ per }} questions each), capped at {{ cap }} per quiz on the Free plan."
+      },
+      "shortTitle": "The quiz may be shorter",
+      "shortText": {
+        "one": "Your choices have only {{ count }} passage of text, and the AI writes at most one question from each.",
+        "other": "Your choices have only {{ count }} passages of text, and the AI writes at most one question from each."
       }
     },
     "summary": {
@@ -396,7 +401,8 @@
     "clearFilters": "Clear filters",
     "wholeBook": "Whole book",
     "loading": "Loading your weak chapters…",
-    "loadError": "Your weak chapters could not be loaded. Try again later."
+    "loadError": "Your weak chapters could not be loaded. Try again later.",
+    "quizWeak": "Quiz my weak points"
   },
   "analytics": {
     "title": "Analytics",

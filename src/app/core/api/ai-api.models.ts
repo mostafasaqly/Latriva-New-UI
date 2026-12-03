@@ -37,6 +37,12 @@ export interface AiChapters {
   readonly chapters: readonly (AiChapter | string)[];
 }
 
+/** `GET /books/{book}/chapters/chunk-count`. */
+export interface AiChunkCount {
+  readonly book_name: string;
+  readonly available_chunks: number;
+}
+
 export interface AskRequest {
   readonly question: string;
   readonly selected_books: readonly string[];
@@ -163,4 +169,32 @@ export interface AiReview {
   readonly language: string;
   readonly content: AiReviewContent;
   readonly cached?: boolean;
+}
+
+/** `GET /books/{book}/reviews`: the reviews written so far, in one language. */
+export interface AiReviews {
+  readonly book_name: string;
+  readonly language: string;
+  readonly total: number;
+  readonly reviews: readonly AiReview[];
+}
+
+/**
+ * One row of `GET /users/{phone}/weak-chapters`. The server only lists weak points that have a
+ * chapter number, and no book has chapters yet, so the list has always come back empty: the
+ * field names besides the book and chapter are a guess, and every one is optional.
+ */
+export interface AiWeakChapter {
+  readonly book_name?: string;
+  readonly chapter_number?: number | null;
+  readonly chapter_title?: string | null;
+  readonly fail_count?: number;
+  readonly total_fails?: number;
+  readonly total_failures?: number;
+}
+
+export interface AiWeakChapters {
+  readonly phone: string;
+  readonly total: number;
+  readonly weak_chapters: readonly AiWeakChapter[];
 }

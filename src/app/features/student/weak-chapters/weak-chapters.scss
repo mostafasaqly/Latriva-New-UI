@@ -7,6 +7,14 @@
   container: page / inline-size;
 }
 
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .intro__title {
   @include mx.type(2xl, bold);
   letter-spacing: -0.025em;

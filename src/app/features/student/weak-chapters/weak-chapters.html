@@ -1,7 +1,15 @@
 <ng-container *transloco="let t; prefix: 'student.weakChapters'">
   <header class="intro">
-    <h1 class="intro__title">{{ t('title') }}</h1>
-    <p class="intro__text">{{ t('subtitle') }}</p>
+    <div>
+      <h1 class="intro__title">{{ t('title') }}</h1>
+      <p class="intro__text">{{ t('subtitle') }}</p>
+    </div>
+    @if (weakCount()) {
+      <button appButton type="button" (click)="quizWeakPoints()">
+        <app-icon name="sparkle" [size]="16" />
+        {{ t('quizWeak') }}
+      </button>
+    }
   </header>
 
   <!-- Filters -->

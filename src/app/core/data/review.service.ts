@@ -9,7 +9,8 @@ import { ReviewRequest, ReviewSheet } from './review.models';
 /**
  * Last Night Review: the choices on the page (draft) and the sheet made from them by the AI
  * service (`/books/{book}/review` for the whole book, `/books/{book}/chapters/{n}/review` per
- * chapter). The sheet only changes on `generate()`.
+ * chapter). Reviews the server already wrote (`GET /books/{book}/reviews`) are used as they
+ * are; only the missing ones are asked for. The sheet only changes on `generate()`.
  */
 @Injectable({ providedIn: 'root' })
 export class ReviewService {
@@ -87,11 +88,19 @@ export class ReviewService {
     this._error.set(false);
     try {
       const numbers = this.chapters().map((c) => c.number);
-      const reviews = numbers.length
-        ? await Promise.all(
-            numbers.map((n) => this.api.chapterReview(request.bookId, n, request.language)),
-          )
-        : [await this.api.bookReview(request.bookId, request.language)];
+      const stored = await this.api
+        .reviews(request.bookId, request.language)
+        .then((res) => res.reviews)
+        .catch(() => []);
+      const reviews = await Promise.all(
+        (numbers.length ? numbers : [0]).map(
+          (n) =>
+            stored.find((r) => r.chapter_number === n) ??
+            (n
+              ? this.api.chapterReview(request.bookId, n, request.language)
+              : this.api.bookReview(request.bookId, request.language)),
+        ),
+      );
       // A newer request replaced this one while it was running.
       if (run !== this.run) return;
       this._sheet.set(buildSheet(request, reviews));

@@ -1,6 +1,6 @@
 import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { AiApi } from '@core/api/ai-api';
-import { AiWeakPoint } from '@core/api/ai-api.models';
+import { AiWeakChapter, AiWeakPoint } from '@core/api/ai-api.models';
 import { AiUser } from '@core/api/ai-user';
 import { bookTitle, chapterId, LibraryService, LoadState } from './library.service';
 import { Chapter, LibraryBook } from './quiz.models';
@@ -20,6 +20,11 @@ const TOPIC_LENGTH = 70;
  * (`GET /users/{phone}/weak-points`): wrong quiz answers and questions the books could not
  * answer, grouped by book and chapter. A point without a chapter counts for the whole book
  * (chapter number 0).
+ *
+ * When `GET /users/{phone}/weak-chapters` lists chapters, its order (most failures across
+ * every quiz and question, not only the points read here) ranks them; otherwise the lowest
+ * accuracy comes first. That list skips points without a chapter number, so it stays empty
+ * while the books have no chapters.
  */
 @Injectable({ providedIn: 'root' })
 export class WeakChaptersService {
@@ -28,13 +33,17 @@ export class WeakChaptersService {
   private readonly lib = inject(LibraryService);
 
   private readonly points = signal<readonly AiWeakPoint[]>([]);
+  private readonly ranking = signal<readonly AiWeakChapter[]>([]);
   private readonly _state = signal<LoadState>('loading');
 
   readonly library = this.lib.books;
   readonly state = this._state.asReadonly();
 
   readonly chapters = computed<WeakChapter[]>(() =>
-    groupPoints(this.points(), (id) => this.lib.book(id)).sort((a, b) => a.accuracy - b.accuracy),
+    rankChapters(
+      groupPoints(this.points(), (id) => this.lib.book(id)),
+      this.ranking(),
+    ),
   );
 
   constructor() {
@@ -48,8 +57,13 @@ export class WeakChaptersService {
     this._state.set('loading');
     try {
       const phone = await this.aiUser.ensure();
-      const res = await this.api.weakPoints(phone, 100);
+      const [res, ranked] = await Promise.all([
+        this.api.weakPoints(phone, 100),
+        // Only the order: the page still works without it.
+        this.api.weakChapters(phone, 100).catch(() => null),
+      ]);
       this.points.set(res.weak_points);
+      this.ranking.set(ranked?.weak_chapters ?? []);
       this._state.set('ready');
     } catch {
       this._state.set('error');
@@ -103,6 +117,21 @@ export function groupPoints(
       priority: priorityOf(accuracy),
     };
   });
+}
+
+/** The server's ranking first (in its order), then the rest by lowest accuracy. */
+export function rankChapters(
+  chapters: readonly WeakChapter[],
+  ranking: readonly AiWeakChapter[],
+): WeakChapter[] {
+  const rank = new Map<string, number>();
+  ranking.forEach((row, i) => {
+    const key = `${row.book_name ?? ''}::${row.chapter_number ?? 0}`;
+    if (!rank.has(key)) rank.set(key, i);
+  });
+  const rankOf = (c: WeakChapter) =>
+    rank.get(`${c.book.id}::${c.chapter.number}`) ?? Number.POSITIVE_INFINITY;
+  return [...chapters].sort((a, b) => rankOf(a) - rankOf(b) || a.accuracy - b.accuracy);
 }
 
 function shorten(text: string): string {

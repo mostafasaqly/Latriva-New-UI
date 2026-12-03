@@ -73,4 +73,16 @@
       </p>
     </div>
   </div>
+
+  @if (quiz.short()) {
+    <div class="note" role="status">
+      <span class="note__icon"><app-icon name="info-mark" [size]="14" [strokeWidth]="3" /></span>
+      <div>
+        <p class="note__title">{{ t('shortTitle') }}</p>
+        <p class="note__text">
+          {{ t('shortText.' + plural(quiz.available() ?? 0), { count: quiz.available() ?? 0 }) }}
+        </p>
+      </div>
+    </div>
+  }
 </ng-container>

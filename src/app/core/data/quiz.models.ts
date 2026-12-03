@@ -53,6 +53,8 @@ export interface QuizSession {
   readonly bookIds: readonly string[];
   /** Chapters the quiz was made from (empty = whole books), for "Try again". */
   readonly chapterIds?: readonly string[];
+  /** 'weak': made from the student's weak points, not from chosen books. */
+  readonly kind?: 'weak';
   readonly difficulty: Difficulty;
   readonly questions: readonly QuizQuestion[];
   /** Picked option per question, `null` while unanswered. */

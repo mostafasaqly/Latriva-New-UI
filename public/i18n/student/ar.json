@@ -124,7 +124,27 @@
       "required": "اختر كتابًا واحدًا على الأقل.",
       "loading": "جارٍ تحميل الكتب…",
       "error": "تعذّر تحميل الكتب.",
-      "retry": "حاول مرة أخرى"
+      "retry": "حاول مرة أخرى",
+      "search": "ابحث في الكتب",
+      "selected": "الكتب المختارة",
+      "remove": "إزالة {{ title }}",
+      "count": {
+        "zero": "لا توجد كتب",
+        "one": "كتاب واحد",
+        "two": "كتابان",
+        "few": "{{ count }} كتب",
+        "many": "{{ count }} كتابًا",
+        "other": "{{ count }} كتاب"
+      },
+      "matches": {
+        "zero": "{{ shown }} من {{ count }} كتاب",
+        "one": "{{ shown }} من كتاب واحد",
+        "two": "{{ shown }} من كتابين",
+        "few": "{{ shown }} من {{ count }} كتب",
+        "many": "{{ shown }} من {{ count }} كتابًا",
+        "other": "{{ shown }} من {{ count }} كتاب"
+      },
+      "noMatch": "لا توجد كتب تطابق «{{ query }}»."
     },
     "chapters": {
       "title": "اختر الفصول",

@@ -120,7 +120,19 @@
       "required": "Pick at least one book.",
       "loading": "Loading books…",
       "error": "The books could not be loaded.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "search": "Search books",
+      "selected": "Selected books",
+      "remove": "Remove {{ title }}",
+      "count": {
+        "one": "{{ count }} book",
+        "other": "{{ count }} books"
+      },
+      "matches": {
+        "one": "{{ shown }} of {{ count }} book",
+        "other": "{{ shown }} of {{ count }} books"
+      },
+      "noMatch": "No books match “{{ query }}”."
     },
     "chapters": {
       "title": "Select chapters",

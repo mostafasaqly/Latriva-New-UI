@@ -189,7 +189,10 @@ export class Select<T = unknown> implements ControlValueAccessor {
     // Top layer where supported; otherwise the fixed list still opens (see the .is-open style).
     list.showPopover?.();
     this.position();
-    const reposition = () => this.position();
+    // Follow the page when it scrolls, but not when the list itself scrolls.
+    const reposition = (event: Event) => {
+      if (event.target !== list) this.position();
+    };
     const outside = (event: PointerEvent) => {
       if (!this.host.nativeElement.contains(event.target as Node)) this.close(false);
     };
@@ -225,11 +228,14 @@ export class Select<T = unknown> implements ControlValueAccessor {
     const below = innerHeight - trigger.bottom - gap - margin;
     const above = trigger.top - gap - margin;
     list.style.minWidth = `${trigger.width}px`;
+    // Measuring the full height drops the list's scroll position: put it back afterwards.
+    const scrolled = list.scrollTop;
     list.style.maxHeight = '';
     const natural = Math.min(list.scrollHeight + 2, 320);
     const up = natural > below && above > below;
     const height = Math.min(natural, Math.max(up ? above : below, 120));
     list.style.maxHeight = `${height}px`;
+    list.scrollTop = scrolled;
     list.style.top = `${up ? trigger.top - gap - height : trigger.bottom + gap}px`;
     const width = list.offsetWidth;
     const rtl = getComputedStyle(this.host.nativeElement).direction === 'rtl';

@@ -38,6 +38,20 @@ function setup() {
 }
 
 describe('Select', () => {
+  it('keeps its place when the list itself scrolls, and follows the page', () => {
+    const { fixture, el, trigger } = setup();
+    trigger('grade').click();
+    fixture.detectChanges();
+    const list = el.querySelector<HTMLElement>('app-select:first-child .list')!;
+
+    list.style.maxHeight = '77px';
+    list.dispatchEvent(new Event('scroll'));
+    expect(list.style.maxHeight).toBe('77px');
+
+    document.dispatchEvent(new Event('scroll'));
+    expect(list.style.maxHeight).not.toBe('77px');
+  });
+
   it('shows the form value and writes the chosen option back to the form', () => {
     const { fixture, el, trigger } = setup();
     expect(trigger('grade').textContent).toContain('Grade 9');

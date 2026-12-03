@@ -37,7 +37,8 @@ describe('LinkRequestsService', () => {
   it('sends a pending request, keeps it, and refuses a second one for the same student', () => {
     const service = serviceFor('teacher');
     const request = { name: ' Omar Said ', contact: 'ST-20001', target: 'Grade 9 · Biology' };
-    expect(service.send(request)).toBe('sent');
+    // A second later than the newest mock request (dated "now"), so it sorts first every time.
+    expect(service.send(request, new Date(Date.now() + 1000))).toBe('sent');
     const [latest] = service.requests();
     expect([latest.name, latest.contact, latest.status]).toEqual(['Omar Said', 'ST-20001', 'pending']);
     expect(service.send({ ...request, contact: 'st-20001' })).toBe('duplicate');

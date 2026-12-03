@@ -17,7 +17,9 @@
 
   <div class="head">
     <div class="head__title">
-      <p class="head__chapter">{{ t('chapter', { n: it.chapter.number }) }}</p>
+      <p class="head__chapter">
+        {{ it.chapter.number ? t('chapter', { n: it.chapter.number }) : t('wholeBook') }}
+      </p>
       <h3 class="head__name">
         <bdi>{{ it.chapter.title }}</bdi>
       </h3>

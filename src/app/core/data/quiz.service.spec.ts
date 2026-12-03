@@ -1,95 +1,123 @@
 import { TestBed } from '@angular/core/testing';
-import { QUIZ_LIMITS, QuizService } from './quiz.service';
+import { provideFakeAi, settle, TEST_PHONE } from '../../../testing/ai-api.fake';
+import { optionIndex, QUIZ_LIMITS, QuizService, stripLetter } from './quiz.service';
+
+const QUIZ = {
+  quiz_session_id: 'qs-1',
+  difficulty: 'medium',
+  total_questions: 2,
+  questions: [
+    {
+      id: 1,
+      book_name: 'Basic_Surgery',
+      page: '[3]',
+      question: 'Q1?',
+      options: ['A) one', 'B) two', 'C) three', 'D) four'],
+    },
+    {
+      id: 2,
+      book_name: 'Basic_Surgery',
+      page: '[4]',
+      question: 'Q2?',
+      options: ['A) w', 'B) x', 'C) y', 'D) z'],
+    },
+  ],
+};
 
 describe('QuizService', () => {
   let quiz: QuizService;
+  let api: ReturnType<typeof provideFakeAi>;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     sessionStorage.clear();
+    api = provideFakeAi({ generateQuiz: vi.fn().mockResolvedValue(QUIZ) });
     quiz = TestBed.inject(QuizService);
+    await settle();
   });
 
-  it('starts with the Stitch selection', () => {
-    expect(quiz.books().map((b) => b.id)).toEqual(['biology-10', 'physics-10']);
-    expect(quiz.chapters().map((c) => c.title)).toEqual([
-      'Cell Division',
-      'Photosynthesis',
-      "Newton's Laws",
-    ]);
-    expect(quiz.maxQuestions()).toBe(15);
-    expect(quiz.questions()).toBe(10);
-    expect(quiz.minutes()).toBe(12);
-    expect(quiz.ready()).toBe(true);
+  it('lists the books of the AI service, without "all_books"', () => {
+    expect(quiz.library().map((b) => b.id)).toEqual(['General_Surgery_2021', 'Basic_Surgery']);
+    expect(quiz.library()[0].title).toBe('General Surgery 2021');
   });
 
-  it('drops the chapters of a removed book', () => {
-    quiz.toggleBook('physics-10');
-    expect(quiz.chapters().map((c) => c.id)).toEqual(['biology-10-2', 'biology-10-4']);
-    quiz.toggleBook('physics-10');
-    expect(quiz.chapters().length).toBe(2);
-  });
-
-  it('caps the question count by chapters and plan', () => {
-    quiz.setChapters(['biology-10-1']);
-    expect(quiz.maxQuestions()).toBe(QUIZ_LIMITS.min);
-    expect(quiz.questions()).toBe(5);
-
-    quiz.setChapters(quiz.library()[0].chapters.map((c) => c.id));
-    expect(quiz.maxQuestions()).toBe(QUIZ_LIMITS.planCap);
-    quiz.setQuestions(99);
-    expect(quiz.questions()).toBe(QUIZ_LIMITS.planCap);
-  });
-
-  it('is not ready without chapters', () => {
-    quiz.setChapters([]);
+  it('is ready with a book that has no chapters (the whole book)', () => {
     expect(quiz.ready()).toBe(false);
+    quiz.toggleBook('Basic_Surgery');
+    expect(quiz.wholeBooks().map((b) => b.id)).toEqual(['Basic_Surgery']);
+    expect(quiz.ready()).toBe(true);
+    expect(quiz.maxQuestions()).toBe(QUIZ_LIMITS.perChapter);
   });
 
-  it('starts a quiz with questions spread over the chapters', () => {
-    quiz.start();
+  it('asks the AI service for the quiz and maps its questions', async () => {
+    quiz.toggleBook('Basic_Surgery');
+    quiz.setDifficulty('hard');
+    await quiz.start();
+
+    expect(api.generateQuiz).toHaveBeenCalledWith({
+      phone: TEST_PHONE,
+      selected_books: ['Basic_Surgery'],
+      selected_chapters: [],
+      num_questions: 5,
+      difficulty: 'hard',
+    });
     const session = quiz.session()!;
-    expect(session.questions.length).toBe(10);
-    expect(session.questions.slice(0, 3).map((q) => q.chapterId)).toEqual([
-      'biology-10-2',
-      'biology-10-4',
-      'physics-10-2',
-    ]);
-    expect(session.questions[2].text).toContain('2 kg object');
-    expect(session.answers.every((a) => a === null)).toBe(true);
+    expect(session.remoteId).toBe('qs-1');
+    expect(session.questions[0]).toEqual(
+      expect.objectContaining({
+        remoteId: 1,
+        text: 'Q1?',
+        options: ['one', 'two', 'three', 'four'],
+        correctIndex: -1,
+      }),
+    );
+    expect(session.answers).toEqual([null, null]);
+    expect(quiz.status()).toBe('idle');
   });
 
-  it('records answers, moves between questions and keeps them after finishing', () => {
-    quiz.start();
-    quiz.answer(2);
+  it('marks the answers on finish and keeps the right options', async () => {
+    api.evaluate.mockImplementation(async ({ question_id }: { question_id: number }) => ({
+      question_id,
+      is_correct: question_id === 1,
+      correct_answer: question_id === 1 ? 'B) two' : 'D) z',
+      explanation: 'because',
+    }));
+    quiz.toggleBook('Basic_Surgery');
+    await quiz.start();
+    quiz.answer(1);
     quiz.goTo(1);
     quiz.answer(0);
-    quiz.goTo(99);
-    expect(quiz.session()!.current).toBe(9);
-    expect(quiz.session()!.answers.slice(0, 2)).toEqual([2, 0]);
+    await quiz.finish();
 
-    quiz.finish();
-    quiz.answer(1); // ignored once finished
-    expect(quiz.session()!.answers[9]).toBeNull();
-    expect(JSON.parse(sessionStorage.getItem('latriva.quiz')!).finishedAt).toBeTruthy();
+    expect(api.evaluate).toHaveBeenCalledWith({
+      quiz_session_id: 'qs-1',
+      question_id: 1,
+      student_answer: 'B',
+    });
+    expect(api.evaluate).toHaveBeenCalledWith({
+      quiz_session_id: 'qs-1',
+      question_id: 2,
+      student_answer: 'A',
+    });
+    const session = quiz.session()!;
+    expect(session.finishedAt).toBeTruthy();
+    expect(session.questions.map((q) => q.correctIndex)).toEqual([1, 3]);
+    expect(session.questions[0].explanation).toBe('because');
 
-    quiz.ensureSession(); // a finished quiz is replaced by a new one
-    expect(quiz.session()!.finishedAt).toBeUndefined();
-    quiz.discard();
+    quiz.answer(2); // ignored once finished
+    expect(quiz.session()!.answers).toEqual([1, 0]);
+  });
+
+  it('shows the error state when the quiz cannot be made', async () => {
+    api.generateQuiz.mockRejectedValue(new Error('down'));
+    quiz.toggleBook('Basic_Surgery');
+    await expect(quiz.start()).rejects.toThrow();
+    expect(quiz.status()).toBe('error');
     expect(quiz.session()).toBeNull();
   });
 
-  it('retries the same questions from a clean start', () => {
-    quiz.start();
-    const questions = quiz.session()!.questions;
-    quiz.answer(1);
-    quiz.goTo(3);
-    quiz.finish();
-
-    quiz.retry();
-    const again = quiz.session()!;
-    expect(again.questions).toEqual(questions);
-    expect(again.answers.every((a) => a === null)).toBe(true);
-    expect(again.current).toBe(0);
-    expect(again.finishedAt).toBeUndefined();
+  it('reads option letters and texts', () => {
+    expect(stripLetter('C) Some text')).toBe('Some text');
+    expect(optionIndex('B) two', ['one', 'two'])).toBe(1);
+    expect(optionIndex('two', ['one', 'two'])).toBe(1);
   });
 });

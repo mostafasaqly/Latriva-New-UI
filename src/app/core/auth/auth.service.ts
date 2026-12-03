@@ -6,6 +6,8 @@ export interface AppUser {
   readonly name: string;
   readonly email: string;
   readonly role: Role;
+  /** The AI service identifies users by phone; until sign up asks for it, the id is used. */
+  readonly phone?: string;
 }
 
 const STORAGE_KEY = 'latriva.session';

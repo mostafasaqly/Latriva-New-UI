@@ -13,15 +13,17 @@ import { Icon } from '@shared/components/icon/icon';
     /></span>
     <span class="text" *transloco="let t; prefix: 'student.chat'">
       <span class="book">{{ bookTitle() }}</span>
-      <span class="where">
-        {{
-          t('sourceWhere', {
-            chapter: source().chapter,
-            section: source().section,
-            page: source().page,
-          })
-        }}
-      </span>
+      @if (source().chapter !== undefined) {
+        <span class="where">
+          {{
+            t('sourceWhere', {
+              chapter: source().chapter,
+              section: source().section,
+              page: source().page,
+            })
+          }}
+        </span>
+      }
     </span>
   `,
   styles: `

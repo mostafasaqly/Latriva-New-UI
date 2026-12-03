@@ -105,8 +105,20 @@
         }
       </div>
     } @else {
-      <div class="card empty">
-        <p>{{ t('empty') }}</p>
+      <div class="card empty" aria-live="polite">
+        <p>
+          @switch (state()) {
+            @case ('loading') {
+              {{ t('loading') }}
+            }
+            @case ('error') {
+              {{ t('loadError') }}
+            }
+            @default {
+              {{ t('empty') }}
+            }
+          }
+        </p>
         @if (filtered()) {
           <button type="button" class="empty__clear" (click)="clearFilters()">
             {{ t('clearFilters') }}

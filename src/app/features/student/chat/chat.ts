@@ -2,6 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  effect,
   computed,
   ElementRef,
   inject,
@@ -80,15 +81,33 @@ export class Chat {
     () => this.chat.book(this.active()?.bookId ?? '')?.title ?? '',
   );
   protected readonly thinking = computed(() => this.chat.thinking() === this.active()?.id);
+  protected readonly busy = computed(
+    () => !!this.chat.busy() && this.chat.busy() === this.active()?.id,
+  );
+  protected readonly failed = computed(
+    () => !!this.active() && this.chat.error() === this.active()?.id,
+  );
+
+  constructor() {
+    // Messages of a chat are read from the server the first time it is shown.
+    effect(() => {
+      const id = this.active()?.id;
+      if (id) void this.chat.loadMessages(id);
+    });
+  }
 
   protected open(id: string): void {
     this.historyOpen.set(false);
     void this.router.navigate([], { queryParams: { c: id }, replaceUrl: true });
   }
 
-  protected newChat(): void {
-    const bookId = this.active()?.bookId ?? this.books()[0].id;
-    this.open(this.chat.create(bookId, this.transloco.translate('student.chat.untitled')));
+  protected async newChat(): Promise<void> {
+    const bookId = this.active()?.bookId ?? this.books()[0]?.id ?? '';
+    try {
+      this.open(await this.chat.create(bookId, this.transloco.translate('student.chat.untitled')));
+    } catch {
+      // The AI service is unreachable: the history stays as it was.
+    }
   }
 
   protected rename(event: { id: string; title: string }): void {
@@ -106,13 +125,19 @@ export class Chat {
     if (active) this.chat.setBook(active.id, bookId);
   }
 
-  protected send(text: string): void {
+  protected async send(text: string): Promise<void> {
     let id = this.active()?.id;
-    if (!id) {
-      id = this.chat.create(this.books()[0].id, text.slice(0, 40));
-      this.open(id);
+    try {
+      if (!id) {
+        id = await this.chat.create(this.books()[0]?.id ?? '', text.slice(0, 40));
+        this.open(id);
+      }
+    } catch {
+      return;
     }
-    this.chat.send(id, text, this.useGeneralKnowledge());
+    const sending = this.chat.send(id, text, this.useGeneralKnowledge());
+    this.scrollToEnd();
+    await sending;
     this.scrollToEnd();
   }
 
@@ -141,7 +166,5 @@ export class Chat {
       el?.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     };
     afterNextRender(scroll, { injector: this.injector });
-    // The mock reply lands a moment later.
-    setTimeout(() => afterNextRender(scroll, { injector: this.injector }), 1000);
   }
 }

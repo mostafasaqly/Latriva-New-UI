@@ -27,6 +27,7 @@ export class WeakChapters {
   private readonly quiz = inject(QuizService);
   private readonly weak = inject(WeakChaptersService);
   protected readonly plural = injectPlural();
+  protected readonly state = this.weak.state;
   protected readonly chatLink = `${ROLE_HOME.student}/chat`;
 
   protected readonly course = signal(ALL);

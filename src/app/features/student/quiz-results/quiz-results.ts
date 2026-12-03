@@ -150,7 +150,7 @@ export class QuizResults {
   }
 
   protected tryAgain(): void {
-    this.quiz.retry();
+    void this.quiz.retry().catch(() => undefined);
     void this.router.navigateByUrl(`${ROLE_HOME.student}/quiz/take`);
   }
 }

@@ -8,9 +8,10 @@ export interface Book {
 /** Where in a book an answer came from. */
 export interface SourceRef {
   readonly bookId: string;
-  readonly chapter: number;
-  readonly section: string;
-  readonly page: number;
+  /** Unknown when the AI service only names the book. */
+  readonly chapter?: number;
+  readonly section?: string;
+  readonly page?: number;
 }
 
 export interface AnswerStep {

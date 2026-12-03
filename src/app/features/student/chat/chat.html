@@ -118,13 +118,16 @@
             </p>
           </div>
         }
+        @if (failed()) {
+          <p class="field-error send-error" role="alert">{{ t('error') }}</p>
+        }
       </div>
     </div>
 
     <app-chat-composer
       class="composer"
       [bookTitle]="bookTitle()"
-      [busy]="thinking()"
+      [busy]="busy()"
       (send)="send($event)"
       (attach)="attach($event)"
     />

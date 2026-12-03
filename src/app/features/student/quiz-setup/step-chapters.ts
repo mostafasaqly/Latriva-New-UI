@@ -30,6 +30,9 @@ import { injectPlural } from '@shared/utils/plural';
       @for (book of quiz.books(); track book.id) {
         <fieldset class="group">
           <legend class="group__title">{{ book.title }}</legend>
+          @if (!book.chapters.length) {
+            <p class="group__whole">{{ t('chapters.wholeBook') }}</p>
+          }
           <div class="grid">
             @for (chapter of book.chapters; track chapter.id) {
               @let selected = selectedIds().has(chapter.id);
@@ -100,6 +103,11 @@ import { injectPlural } from '@shared/utils/plural';
       margin-bottom: 12px;
       padding: 0;
       color: var(--color-text);
+    }
+
+    .group__whole {
+      @include mx.type(sm);
+      color: var(--color-text-muted);
     }
 
     .grid {

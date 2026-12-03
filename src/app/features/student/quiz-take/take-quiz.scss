@@ -196,3 +196,52 @@
   @include mx.type(xs);
   color: var(--color-text-muted);
 }
+
+/* ---------- writing the quiz / failure ---------- */
+.state {
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.state__title {
+  @include mx.type(xl, bold);
+  color: var(--color-text-strong);
+}
+
+.state__text {
+  max-width: 440px;
+  color: var(--color-text-muted);
+}
+
+.state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.state__error {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.state__spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-border-subtle);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 3s;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

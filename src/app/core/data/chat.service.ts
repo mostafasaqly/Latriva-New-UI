@@ -1,62 +1,143 @@
-import { computed, Injectable, signal } from '@angular/core';
-import { Book, ChatMessage, Conversation } from './chat.models';
-import { BOOKS_MOCK, conversationsMock } from './mock/chat.mock';
-
-/** Delay of the fake assistant reply, so the "thinking" state can be seen. */
-const MOCK_REPLY_MS = 900;
+import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { AiApi } from '@core/api/ai-api';
+import { AiMessage, AiSession } from '@core/api/ai-api.models';
+import { AiUser } from '@core/api/ai-user';
+import { AssistantAnswer, Book, ChatMessage, Conversation, SourceRef } from './chat.models';
+import { bookTitle, LibraryService } from './library.service';
 
 /**
- * Conversations of the "AI Chat with Books" page.
- * TEMPORARY: everything lives in memory and replies are canned until the AI API exists.
- * Pages only call these methods and read the signals, so swapping in HTTP stays local to this file.
+ * What the AI service does not keep about a chat: its book, a new name, and whether it was
+ * removed. Kept in localStorage until the API can store them.
+ */
+interface LocalMeta {
+  readonly bookId?: string;
+  readonly title?: string;
+  readonly hidden?: boolean;
+}
+
+const META_KEY = 'latriva.chat.meta';
+/** Earlier messages sent with each question (the server does not remember the chat). */
+const HISTORY_LIMIT = 12;
+
+/**
+ * Conversations of the "AI Chat with Books" page, on the AI service: chats are its sessions
+ * (`/users/{phone}/sessions`), messages come from `/sessions/{id}/messages`, answers stream from
+ * `/ask/stream`. Attached files and in-chat quiz answers stay in the browser.
  */
 @Injectable({ providedIn: 'root' })
 export class ChatService {
-  private readonly _conversations = signal<Conversation[]>(conversationsMock());
+  private readonly api = inject(AiApi);
+  private readonly aiUser = inject(AiUser);
+  private readonly lib = inject(LibraryService);
+
+  private readonly _conversations = signal<Conversation[]>([]);
   private readonly _thinking = signal<string | null>(null);
+  private readonly _busy = signal<string | null>(null);
   private readonly _quizAnswers = signal<Readonly<Record<string, number>>>({});
+  private readonly _error = signal<string | null>(null);
+  private readonly _loading = signal(false);
+  private readonly loaded = new Set<string>();
+  private meta: Record<string, LocalMeta> = readMeta();
   private nextId = 0;
 
-  readonly books = signal<readonly Book[]>(BOOKS_MOCK).asReadonly();
-  /** Newest first. */
+  readonly books = computed<readonly Book[]>(() =>
+    this.lib.books().map((b) => ({ id: b.id, title: b.title })),
+  );
+  /** Newest first, without the removed ones. */
   readonly conversations = computed(() =>
     [...this._conversations()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
   );
   /** Id of the conversation waiting for a reply, if any. */
   readonly thinking = this._thinking.asReadonly();
+  /** Id of the conversation whose answer is still arriving, if any. */
+  readonly busy = this._busy.asReadonly();
   /** Option picked for each in-chat quiz question, by message id. */
   readonly quizAnswers = this._quizAnswers.asReadonly();
+  /** Id of the conversation whose last question failed, if any. */
+  readonly error = this._error.asReadonly();
+  readonly loading = this._loading.asReadonly();
+
+  constructor() {
+    // Load the chats of whoever is signed in.
+    effect(() => {
+      const phone = this.aiUser.phone();
+      untracked(() => {
+        this._conversations.set([]);
+        this.loaded.clear();
+        if (phone) void this.loadConversations();
+      });
+    });
+  }
 
   book(id: string): Book | undefined {
-    return this.books().find((book) => book.id === id);
+    return (
+      this.books().find((book) => book.id === id) ?? (id ? { id, title: bookTitle(id) } : undefined)
+    );
   }
 
   conversation(id: string): Conversation | undefined {
     return this._conversations().find((c) => c.id === id);
   }
 
-  create(bookId: string, title: string): string {
-    const id = this.uid('chat');
-    this._conversations.update((list) => [
-      { id, title, bookId, updatedAt: new Date().toISOString(), messages: [] },
-      ...list,
-    ]);
-    return id;
+  async loadConversations(): Promise<void> {
+    this._loading.set(true);
+    try {
+      const phone = await this.aiUser.ensure();
+      const sessions = await this.api.sessions(phone);
+      this._conversations.set(
+        sessions.filter((s) => !this.meta[s.id]?.hidden).map((s) => this.toConversation(s)),
+      );
+    } catch {
+      // Keeps the list empty; the page still lets the student start a chat.
+    } finally {
+      this._loading.set(false);
+    }
   }
 
+  /** Reads the messages of a chat the first time it is opened. */
+  async loadMessages(id: string): Promise<void> {
+    if (this.loaded.has(id)) return;
+    this.loaded.add(id);
+    try {
+      const messages = await this.api.messages(id);
+      this.patch(id, (c) => ({
+        // Messages sent while loading stay after the stored ones.
+        messages: [...messages.map((m, i) => toMessage(m, `${id}-${i}`)), ...c.messages],
+      }));
+    } catch {
+      this.loaded.delete(id);
+    }
+  }
+
+  async create(bookId: string, title: string): Promise<string> {
+    const phone = await this.aiUser.ensure();
+    const session = await this.api.createSession(phone, title);
+    this.saveMeta(session.id, { bookId });
+    this.loaded.add(session.id);
+    this._conversations.update((list) => [this.toConversation(session), ...list]);
+    return session.id;
+  }
+
+  /** Renamed in this browser only: the API has no endpoint for it yet. */
   rename(id: string, title: string): void {
     const clean = title.trim();
-    if (clean) this.patch(id, () => ({ title: clean }));
+    if (!clean) return;
+    this.saveMeta(id, { title: clean });
+    this.patch(id, () => ({ title: clean }));
   }
 
+  /** Hidden in this browser only: the API has no endpoint to delete a session yet. */
   remove(id: string): void {
+    this.saveMeta(id, { hidden: true });
     this._conversations.update((list) => list.filter((c) => c.id !== id));
   }
 
   setBook(id: string, bookId: string): void {
+    this.saveMeta(id, { bookId });
     this.patch(id, () => ({ bookId }));
   }
 
+  /** Shown in the chat only: the API has no upload endpoint yet. */
   attach(id: string, file: File): void {
     this.append(id, { id: this.uid('m'), kind: 'file', name: file.name, size: file.size });
   }
@@ -67,36 +148,104 @@ export class ChatService {
     );
   }
 
-  send(id: string, text: string, useGeneralKnowledge: boolean): void {
+  /** Sends a question and streams the answer into the chat. */
+  async send(id: string, text: string, useGeneralKnowledge: boolean): Promise<void> {
     const clean = text.trim();
     const conversation = this.conversation(id);
-    if (!clean || !conversation || this._thinking()) return;
+    if (!clean || !conversation || this._busy()) return;
 
+    const history = conversation.messages.flatMap((m) =>
+      m.kind === 'user'
+        ? [{ role: 'user', content: m.text }]
+        : m.kind === 'answer'
+          ? [{ role: 'assistant', content: m.intro }]
+          : [],
+    );
     this.append(id, { id: this.uid('m'), kind: 'user', text: clean });
     this._thinking.set(id);
+    this._busy.set(id);
+    this._error.set(null);
 
-    setTimeout(() => {
-      this.append(id, this.mockReply(conversation.bookId, useGeneralKnowledge));
+    const answerId = this.uid('m');
+    // Sources arrive before the first token of the answer.
+    let pendingSources: SourceRef[] = [];
+    let answer: AssistantAnswer | null = null;
+    const update = (change: (a: AssistantAnswer) => AssistantAnswer) => {
+      const next = change(answer ?? { id: answerId, kind: 'answer', intro: '', sources: [] });
+      if (!answer) {
+        this.append(id, next);
+        this._thinking.set(null);
+      } else {
+        this.replace(id, next);
+      }
+      answer = next;
+    };
+
+    try {
+      const phone = await this.aiUser.ensure();
+      await this.api.askStream(
+        {
+          question: clean,
+          selected_books: [conversation.bookId],
+          history: history.slice(-HISTORY_LIMIT),
+          session_id: id,
+          use_general_knowledge: useGeneralKnowledge,
+          phone,
+        },
+        (event) => {
+          if (event.type === 'meta') {
+            const sources = event.sources.map(toSource);
+            if (answer) update((a) => ({ ...a, sources }));
+            else pendingSources = sources;
+          } else {
+            update((a) => ({
+              ...a,
+              intro: a.intro + event.token,
+              sources: a.sources.length ? a.sources : pendingSources,
+            }));
+          }
+        },
+      );
+      if (!answer) throw new Error('Empty answer');
+    } catch {
+      this._error.set(id);
+    } finally {
       this._thinking.set(null);
-    }, MOCK_REPLY_MS);
+      this._busy.set(null);
+      this.patch(id, () => ({ updatedAt: new Date().toISOString() }));
+    }
   }
 
-  private mockReply(bookId: string, useGeneralKnowledge: boolean): ChatMessage {
-    const title = this.book(bookId)?.title ?? 'your book';
+  private toConversation(session: AiSession): Conversation {
+    const meta = this.meta[session.id] ?? {};
     return {
-      id: this.uid('m'),
-      kind: 'answer',
-      intro: useGeneralKnowledge
-        ? `Here is a short answer using ${title} and general knowledge. The AI service is not connected yet, so this reply is a placeholder.`
-        : `Here is what ${title} says about that. The AI service is not connected yet, so this reply is a placeholder.`,
-      sources: [{ bookId, chapter: 1, section: 'Introduction', page: 3 }],
+      id: session.id,
+      title: meta.title ?? session.name,
+      bookId: meta.bookId ?? this.lib.books()[0]?.id ?? '',
+      updatedAt: toIso(session.updated_at),
+      messages: [],
     };
+  }
+
+  private saveMeta(id: string, change: LocalMeta): void {
+    this.meta = { ...this.meta, [id]: { ...this.meta[id], ...change } };
+    try {
+      localStorage.setItem(META_KEY, JSON.stringify(this.meta));
+    } catch {
+      // Storage unavailable: the change lasts for this visit.
+    }
   }
 
   private append(id: string, message: ChatMessage): void {
     this.patch(id, (c) => ({
       messages: [...c.messages, message],
       updatedAt: new Date().toISOString(),
+    }));
+  }
+
+  private replace(id: string, message: ChatMessage): void {
+    this.patch(id, (c) => ({
+      messages: c.messages.map((m) => (m.id === message.id ? message : m)),
     }));
   }
 
@@ -108,5 +257,30 @@ export class ChatService {
 
   private uid(prefix: string): string {
     return `${prefix}-${Date.now().toString(36)}-${this.nextId++}`;
+  }
+}
+
+function toSource(bookName: string): SourceRef {
+  return { bookId: bookName };
+}
+
+/** Stored messages have no sources: the server keeps only the text. */
+function toMessage(message: AiMessage, id: string): ChatMessage {
+  return message.role === 'user'
+    ? { id, kind: 'user', text: message.content }
+    : { id, kind: 'answer', intro: message.content, sources: [] };
+}
+
+/** The server sends local times without a zone ("2026-12-03T11:25:18"): they are UTC. */
+function toIso(value: string): string {
+  return /[zZ]|[+-]\d\d:?\d\d$/.test(value) ? value : value.replace(' ', 'T') + 'Z';
+}
+
+function readMeta(): Record<string, LocalMeta> {
+  try {
+    const raw = localStorage.getItem(META_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, LocalMeta>) : {};
+  } catch {
+    return {};
   }
 }

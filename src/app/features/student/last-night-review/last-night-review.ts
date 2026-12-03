@@ -115,7 +115,9 @@ export class LastNightReview {
     );
     block(
       'facts',
-      sheet.facts.map((f) => `• ${f.text} (${t('chapterShort', { n: f.chapter })})`),
+      sheet.facts.map((f) =>
+        f.chapter ? `• ${f.text} (${t('chapterShort', { n: f.chapter })})` : `• ${f.text}`,
+      ),
     );
     block(
       'definitions',

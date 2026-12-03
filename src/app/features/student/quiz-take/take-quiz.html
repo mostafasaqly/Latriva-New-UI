@@ -1,119 +1,155 @@
 <ng-container *transloco="let t; prefix: 'student.quizTake'">
-  <header appFocusTopbar [exitLabel]="t('exit')" (exit)="exit()">
-    <p class="top__text">
-      <span class="visually-hidden">{{ t('quizOn') }}</span>
-      <bdi>{{ subjects() }}</bdi>
-      <span class="top__dot" aria-hidden="true">·</span>
-      {{ t('level.' + session().difficulty) }}
-    </p>
-  </header>
+  @if (hasSession()) {
+    <header appFocusTopbar [exitLabel]="t('exit')" (exit)="exit()">
+      <p class="top__text">
+        <span class="visually-hidden">{{ t('quizOn') }}</span>
+        <bdi>{{ subjects() }}</bdi>
+        <span class="top__dot" aria-hidden="true">·</span>
+        {{ t('level.' + session().difficulty) }}
+      </p>
+    </header>
 
-  <main class="main">
-    <div class="progress">
-      <div class="progress__row">
-        <span>{{ t('questionOf', { n: index() + 1, total: total() }) }}</span>
-        <span class="progress__pct">{{ percent() }}%</span>
+    <main class="main">
+      <div class="progress">
+        <div class="progress__row">
+          <span>{{ t('questionOf', { n: index() + 1, total: total() }) }}</span>
+          <span class="progress__pct">{{ percent() }}%</span>
+        </div>
+        <app-progress-bar [value]="percent()" [label]="t('progress')" />
       </div>
-      <app-progress-bar [value]="percent()" [label]="t('progress')" />
-    </div>
 
-    <section class="card question" aria-labelledby="quiz-question">
-      <h1 class="question__text" id="quiz-question" tabindex="-1" #questionTitle dir="auto">
-        {{ question().text }}
-      </h1>
-      @if (book(); as book) {
-        <p class="question__source">
-          <app-icon name="book-open" [size]="16" />
-          <span>
-            <strong
-              ><bdi>{{ book.title }}</bdi></strong
-            >
-            · {{ t('chapter', { n: chapter()?.number }) }} <bdi>{{ chapter()?.title }}</bdi>
-          </span>
-        </p>
+      <section class="card question" aria-labelledby="quiz-question">
+        <h1 class="question__text" id="quiz-question" tabindex="-1" #questionTitle dir="auto">
+          {{ question().text }}
+        </h1>
+        @if (book(); as book) {
+          <p class="question__source">
+            <app-icon name="book-open" [size]="16" />
+            <span>
+              <strong
+                ><bdi>{{ book.title }}</bdi></strong
+              >
+              @if (chapter(); as chapter) {
+                · {{ t('chapter', { n: chapter.number }) }} <bdi>{{ chapter.title }}</bdi>
+              }
+            </span>
+          </p>
+        }
+
+        <fieldset class="answers">
+          <legend class="answers__label">{{ t('chooseOne') }}</legend>
+          @for (option of question().options; track $index) {
+            <label
+              appAnswerOption
+              [letter]="letters[$index]"
+              [text]="option"
+              [name]="question().id"
+              [selected]="picked() === $index"
+              (picked)="pick($index)"
+            ></label>
+          }
+        </fieldset>
+      </section>
+
+      <div class="nav">
+        <button
+          appButton
+          variant="outline"
+          size="lg"
+          type="button"
+          class="nav__prev"
+          [disabled]="index() === 0"
+          (click)="go(index() - 1)"
+        >
+          <app-icon class="flip-rtl" name="arrow-left" [size]="16" />
+          {{ t('previous') }}
+        </button>
+        <button
+          appButton
+          size="xl"
+          type="button"
+          class="nav__next"
+          [disabled]="checking()"
+          (click)="next()"
+        >
+          {{ checking() ? t('checking') : isLast() ? t('finish') : t('next') }}
+          @if (!isLast()) {
+            <app-icon class="flip-rtl" name="arrow-right" [size]="16" />
+          }
+        </button>
+      </div>
+      @if (finishError()) {
+        <p class="field-error state__error" role="alert">{{ t('finishError') }}</p>
       }
+    </main>
 
-      <fieldset class="answers">
-        <legend class="answers__label">{{ t('chooseOne') }}</legend>
-        @for (option of question().options; track $index) {
-          <label
-            appAnswerOption
-            [letter]="letters[$index]"
-            [text]="option"
-            [name]="question().id"
-            [selected]="picked() === $index"
-            (picked)="pick($index)"
-          ></label>
+    <footer class="dots">
+      <nav [attr.aria-label]="t('questions')">
+        <ol class="dots__list">
+          @for (q of session().questions; track q.id; let i = $index) {
+            <li>
+              <button
+                type="button"
+                class="dot"
+                [class.is-answered]="session().answers[i] !== null"
+                [class.is-current]="i === index()"
+                [attr.aria-current]="i === index() ? 'step' : null"
+                [attr.aria-label]="bubbleLabel(i)"
+                (click)="go(i)"
+              >
+                {{ i + 1 }}
+              </button>
+            </li>
+          }
+        </ol>
+      </nav>
+      <p class="dots__status" aria-live="polite">
+        {{ t('answered', { answered: answered(), total: total() }) }}
+        @if (unanswered()) {
+          <span aria-hidden="true">·</span>
+          {{ t('unanswered.' + plural(unanswered()), { count: unanswered() }) }}
         }
-      </fieldset>
-    </section>
+      </p>
+    </footer>
 
-    <div class="nav">
-      <button
-        appButton
-        variant="outline"
-        size="lg"
-        type="button"
-        class="nav__prev"
-        [disabled]="index() === 0"
-        (click)="go(index() - 1)"
-      >
-        <app-icon class="flip-rtl" name="arrow-left" [size]="16" />
-        {{ t('previous') }}
-      </button>
-      <button appButton size="xl" type="button" class="nav__next" (click)="next()">
-        {{ isLast() ? t('finish') : t('next') }}
-        @if (!isLast()) {
-          <app-icon class="flip-rtl" name="arrow-right" [size]="16" />
-        }
-      </button>
-    </div>
-  </main>
-
-  <footer class="dots">
-    <nav [attr.aria-label]="t('questions')">
-      <ol class="dots__list">
-        @for (q of session().questions; track q.id; let i = $index) {
-          <li>
-            <button
-              type="button"
-              class="dot"
-              [class.is-answered]="session().answers[i] !== null"
-              [class.is-current]="i === index()"
-              [attr.aria-current]="i === index() ? 'step' : null"
-              [attr.aria-label]="bubbleLabel(i)"
-              (click)="go(i)"
-            >
-              {{ i + 1 }}
-            </button>
-          </li>
-        }
-      </ol>
-    </nav>
-    <p class="dots__status" aria-live="polite">
-      {{ t('answered', { answered: answered(), total: total() }) }}
-      @if (unanswered()) {
-        <span aria-hidden="true">·</span>
-        {{ t('unanswered.' + plural(unanswered()), { count: unanswered() }) }}
+    <app-confirm-dialog
+      [(open)]="exitOpen"
+      [heading]="t('exitDialog.title')"
+      [text]="t('exitDialog.text')"
+      [confirmLabel]="t('exitDialog.confirm')"
+      [cancelLabel]="t('exitDialog.cancel')"
+      [danger]="true"
+      (confirm)="leave()"
+    />
+    <app-confirm-dialog
+      [(open)]="finishOpen"
+      [heading]="t('finishDialog.title')"
+      [text]="t('finishDialog.text.' + plural(unanswered()), { count: unanswered() })"
+      [confirmLabel]="t('finishDialog.confirm')"
+      [cancelLabel]="t('finishDialog.cancel')"
+      (confirm)="submit()"
+    />
+  } @else {
+    <header appFocusTopbar [exitLabel]="t('exit')" (exit)="leave()">
+      <p class="top__text">{{ t('quizOn') }}</p>
+    </header>
+    <main class="main state" aria-live="polite">
+      @if (quiz.status() === 'error') {
+        <h1 class="state__title">{{ t('error.title') }}</h1>
+        <p class="state__text">{{ t('error.text') }}</p>
+        <div class="state__actions">
+          <button appButton size="lg" type="button" (click)="restart()">
+            {{ t('error.retry') }}
+          </button>
+          <button appButton variant="outline" size="lg" type="button" (click)="leave()">
+            {{ t('error.back') }}
+          </button>
+        </div>
+      } @else {
+        <span class="state__spinner" aria-hidden="true"></span>
+        <h1 class="state__title">{{ t('loading.title') }}</h1>
+        <p class="state__text">{{ t('loading.text') }}</p>
       }
-    </p>
-  </footer>
-
-  <app-confirm-dialog
-    [(open)]="exitOpen"
-    [heading]="t('exitDialog.title')"
-    [text]="t('exitDialog.text')"
-    [confirmLabel]="t('exitDialog.confirm')"
-    [cancelLabel]="t('exitDialog.cancel')"
-    [danger]="true"
-    (confirm)="leave()"
-  />
-  <app-confirm-dialog
-    [(open)]="finishOpen"
-    [heading]="t('finishDialog.title')"
-    [text]="t('finishDialog.text.' + plural(unanswered()), { count: unanswered() })"
-    [confirmLabel]="t('finishDialog.confirm')"
-    [cancelLabel]="t('finishDialog.cancel')"
-    (confirm)="submit()"
-  />
+    </main>
+  }
 </ng-container>

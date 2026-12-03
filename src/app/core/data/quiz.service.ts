@@ -1,12 +1,14 @@
-import { computed, Injectable, signal } from '@angular/core';
-import { LIBRARY_MOCK, QUIZ_DRAFT_MOCK } from './mock/library.mock';
-import { chapterQuestions } from './mock/questions.mock';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { AiApi } from '@core/api/ai-api';
+import { AiQuiz } from '@core/api/ai-api.models';
+import { AiUser } from '@core/api/ai-user';
+import { LibraryService } from './library.service';
 import { Difficulty, LibraryBook, QuizDraft, QuizQuestion, QuizSession } from './quiz.models';
 
 /** The quiz in progress survives a page reload (same tab only). */
 const SESSION_KEY = 'latriva.quiz';
 
-/** Quiz size rules (Free plan). */
+/** Quiz size rules. */
 export const QUIZ_LIMITS = {
   min: 5,
   perChapter: 5,
@@ -14,19 +16,37 @@ export const QUIZ_LIMITS = {
   minutesPerQuestion: 1.2,
 } as const;
 
+const LETTERS = 'ABCDEFGH';
+
+export type QuizStatus = 'idle' | 'starting' | 'finishing' | 'error';
+
 /**
- * The student's library and the quiz being set up. Lives at the root so the quiz page that
- * follows the wizard can read the same draft. TEMPORARY: mock data until the API exists.
+ * The quiz being set up and taken. Questions are written by the AI service
+ * (`POST /quiz/generate`), answers are marked there on finish (`POST /quiz/evaluate`)
+ * and the results read back (`GET /quiz/{id}/results`).
  */
 @Injectable({ providedIn: 'root' })
 export class QuizService {
-  private readonly _draft = signal<QuizDraft>(QUIZ_DRAFT_MOCK);
-  private readonly _session = signal<QuizSession | null>(readSession());
+  private readonly api = inject(AiApi);
+  private readonly aiUser = inject(AiUser);
+  private readonly lib = inject(LibraryService);
 
-  readonly library = signal<readonly LibraryBook[]>(LIBRARY_MOCK).asReadonly();
+  private readonly _draft = signal<QuizDraft>({
+    bookIds: [],
+    chapterIds: [],
+    difficulty: 'medium',
+    questions: 10,
+  });
+  private readonly _session = signal<QuizSession | null>(readSession());
+  private readonly _status = signal<QuizStatus>('idle');
+
+  readonly library = this.lib.books;
+  readonly libraryState = this.lib.state;
   readonly draft = this._draft.asReadonly();
   /** The quiz being taken, or the last finished one (for its results). */
   readonly session = this._session.asReadonly();
+  /** Waiting for the AI service, or its last call failed. */
+  readonly status = this._status.asReadonly();
 
   /** Selected books, in library order. */
   readonly books = computed(() => {
@@ -40,13 +60,14 @@ export class QuizService {
     return this.books().flatMap((book) => book.chapters.filter((ch) => ids.has(ch.id)));
   });
 
-  /** Most questions the chosen chapters allow, within the plan cap. */
-  readonly maxQuestions = computed(() =>
-    Math.max(
-      QUIZ_LIMITS.min,
-      Math.min(this.chapters().length * QUIZ_LIMITS.perChapter, QUIZ_LIMITS.planCap),
-    ),
-  );
+  /** Selected books that have no chapters: the quiz covers the whole book. */
+  readonly wholeBooks = computed(() => this.books().filter((book) => !book.chapters.length));
+
+  /** Most questions the choices allow, within the plan cap. */
+  readonly maxQuestions = computed(() => {
+    const parts = this.chapters().length + this.wholeBooks().length;
+    return Math.max(QUIZ_LIMITS.min, Math.min(parts * QUIZ_LIMITS.perChapter, QUIZ_LIMITS.planCap));
+  });
 
   /** Question count that will be used (the request clamped to the allowed range). */
   readonly questions = computed(() =>
@@ -55,23 +76,26 @@ export class QuizService {
 
   readonly minutes = computed(() => Math.round(this.questions() * QUIZ_LIMITS.minutesPerQuestion));
 
-  readonly ready = computed(() => this.books().length > 0 && this.chapters().length > 0);
+  readonly ready = computed(
+    () => this.books().length > 0 && this.chapters().length + this.wholeBooks().length > 0,
+  );
+
+  reloadLibrary(): void {
+    void this.lib.reload();
+  }
 
   toggleBook(id: string): void {
     this._draft.update((draft) => {
       if (!draft.bookIds.includes(id)) return { ...draft, bookIds: [...draft.bookIds, id] };
       // Dropping a book also drops its chapters.
-      const chapterIds = new Set(
-        this.library()
-          .find((b) => b.id === id)
-          ?.chapters.map((c) => c.id),
-      );
+      const chapterIds = new Set(this.lib.book(id)?.chapters.map((c) => c.id));
       return {
         ...draft,
         bookIds: draft.bookIds.filter((b) => b !== id),
         chapterIds: draft.chapterIds.filter((c) => !chapterIds.has(c)),
       };
     });
+    void this.lib.loadChapters(this._draft().bookIds);
   }
 
   toggleChapter(id: string): void {
@@ -88,14 +112,16 @@ export class QuizService {
     this._draft.update((draft) => ({
       ...draft,
       bookIds: [bookId],
-      chapterIds: [chapterId],
+      chapterIds: chapterId ? [chapterId] : [],
       questions: QUIZ_LIMITS.perChapter,
     }));
+    void this.lib.loadChapters([bookId]);
   }
 
   /** Starts a quiz setup on one book, with its chapters still to pick (e.g. from search). */
   focusBook(bookId: string): void {
     this._draft.update((draft) => ({ ...draft, bookIds: [bookId], chapterIds: [] }));
+    void this.lib.loadChapters([bookId]);
   }
 
   setChapters(ids: readonly string[]): void {
@@ -113,46 +139,25 @@ export class QuizService {
 
   /* ---------- taking the quiz ---------- */
 
-  /** Builds a quiz from the current choices: questions spread evenly over the chapters. */
-  start(): void {
+  /** Asks the AI service for a quiz on the current choices. */
+  start(): Promise<void> {
+    if (!this.ready()) return Promise.resolve();
+    const draft = this._draft();
     const chapters = this.chapters();
-    if (!chapters.length) return;
-    const total = this.questions();
-    const perChapter = Math.ceil(total / chapters.length);
-    const pools = chapters.map((chapter) => {
-      const book = this.books().find((b) => chapter.id.startsWith(b.id + '-'))!;
-      return chapterQuestions(book, chapter, perChapter).map(
-        ([text, options, correctIndex, explanation], i): QuizQuestion => ({
-          id: `${chapter.id}-q${i + 1}`,
-          text,
-          options,
-          correctIndex,
-          explanation,
-          bookId: book.id,
-          chapterId: chapter.id,
-        }),
-      );
-    });
-    // Round robin: one question from each chapter in turn.
-    const questions = Array.from({ length: perChapter }, (_, i) => pools.map((pool) => pool[i]))
-      .flat()
-      .slice(0, total);
-
-    this.saveSession({
-      id: crypto.randomUUID(),
-      bookIds: this._draft().bookIds,
-      difficulty: this._draft().difficulty,
-      questions,
-      answers: questions.map(() => null),
-      current: 0,
-      startedAt: new Date().toISOString(),
-    });
+    return this.generate(
+      draft.bookIds,
+      chapters.map((c) => c.id),
+      draft.difficulty,
+      this.questions(),
+    );
   }
 
   /** Makes sure a quiz is running (e.g. the quiz page was opened directly). */
   ensureSession(): void {
     const session = this._session();
-    if (!session || session.finishedAt) this.start();
+    if ((!session || session.finishedAt) && this._status() !== 'starting') {
+      void this.start().catch(() => undefined); // the page shows the error state
+    }
   }
 
   answer(option: number): void {
@@ -169,22 +174,66 @@ export class QuizService {
     }));
   }
 
-  finish(): void {
-    this.updateSession((s) => ({ ...s, finishedAt: new Date().toISOString() }));
+  /** Sends the answers to be marked, then reads the results. Resolves once they are shown. */
+  async finish(): Promise<void> {
+    const session = this._session();
+    if (!session || session.finishedAt || !session.remoteId) return;
+    this._status.set('finishing');
+    try {
+      const remoteId = session.remoteId;
+      const marked = await Promise.all(
+        session.questions.map((q, i) => {
+          const answer = session.answers[i];
+          return answer === null || q.remoteId === undefined
+            ? null
+            : this.api.evaluate({
+                quiz_session_id: remoteId,
+                question_id: q.remoteId,
+                student_answer: LETTERS[answer],
+              });
+        }),
+      );
+      const results = await this.api.quizResults(remoteId).catch(() => null);
+      const questions = session.questions.map((q, i) => {
+        const fromResults = results?.questions.find((r) => r.id === q.remoteId);
+        const correct = marked[i]?.correct_answer ?? fromResults?.correct_answer;
+        const explanation = marked[i]?.explanation ?? fromResults?.explanation ?? undefined;
+        return {
+          ...q,
+          correctIndex: correct ? optionIndex(correct, q.options) : q.correctIndex,
+          ...(explanation ? { explanation } : {}),
+        };
+      });
+      this.saveSession({ ...session, questions, finishedAt: new Date().toISOString() });
+      this._status.set('idle');
+    } catch (error) {
+      this._status.set('error');
+      throw error;
+    }
   }
 
-  /** Takes the same questions again, from the start. */
-  retry(): void {
+  /** "Try again": a new quiz on the same books, chapters, level and size. */
+  retry(): Promise<void> {
     const session = this._session();
-    if (!session) return;
-    this.saveSession({
-      id: crypto.randomUUID(),
-      bookIds: session.bookIds,
-      difficulty: session.difficulty,
-      questions: session.questions,
-      answers: session.questions.map(() => null),
-      current: 0,
-      startedAt: new Date().toISOString(),
+    if (!session) return Promise.resolve();
+    return this.generate(
+      session.bookIds,
+      session.chapterIds ?? [],
+      session.difficulty,
+      session.questions.length,
+    );
+  }
+
+  /** A quiz on the student's weak points (`POST /quiz/generate/weak-points`). */
+  async startWeakPoints(questions = QUIZ_LIMITS.perChapter): Promise<void> {
+    await this.run(async (phone) => {
+      const quiz = await this.api.generateWeakPointQuiz({
+        phone,
+        num_questions: questions,
+        difficulty: this._draft().difficulty,
+        max_weak_points: 10,
+      });
+      return toSession(quiz, [], this._draft().difficulty);
     });
   }
 
@@ -195,7 +244,47 @@ export class QuizService {
 
   /** Library entry of a book or chapter id. */
   bookOf(id: string): LibraryBook | undefined {
-    return this.library().find((b) => id === b.id || id.startsWith(b.id + '-'));
+    return this.lib.bookOf(id);
+  }
+
+  private generate(
+    bookIds: readonly string[],
+    chapterIds: readonly string[],
+    difficulty: Difficulty,
+    count: number,
+  ): Promise<void> {
+    const numbers = chapterIds
+      .map(
+        (id) =>
+          this.library()
+            .flatMap((b) => b.chapters)
+            .find((c) => c.id === id)?.number,
+      )
+      .filter((n): n is number => n !== undefined);
+    return this.run(async (phone) => {
+      const quiz = await this.api.generateQuiz({
+        phone,
+        selected_books: bookIds,
+        selected_chapters: [...new Set(numbers)],
+        num_questions: count,
+        difficulty,
+      });
+      return toSession(quiz, chapterIds, difficulty, bookIds);
+    });
+  }
+
+  private async run(make: (phone: string) => Promise<QuizSession>): Promise<void> {
+    this.saveSession(null);
+    this._status.set('starting');
+    try {
+      const session = await make(await this.aiUser.ensure());
+      if (!session.questions.length) throw new Error('The quiz has no questions');
+      this.saveSession(session);
+      this._status.set('idle');
+    } catch (error) {
+      this._status.set('error');
+      throw error;
+    }
   }
 
   private updateSession(change: (session: QuizSession) => QuizSession): void {
@@ -212,6 +301,48 @@ export class QuizService {
       // Storage full or blocked: the quiz still works, it just won't survive a reload.
     }
   }
+}
+
+function toSession(
+  quiz: AiQuiz,
+  chapterIds: readonly string[],
+  difficulty: Difficulty,
+  bookIds?: readonly string[],
+): QuizSession {
+  const questions = quiz.questions.map((q): QuizQuestion => ({
+    id: `${quiz.quiz_session_id}-${q.id}`,
+    remoteId: q.id,
+    text: q.question,
+    options: q.options.map(stripLetter),
+    // Unknown until the answers are marked.
+    correctIndex: -1,
+    bookId: q.book_name,
+    chapterId: '',
+  }));
+  return {
+    id: quiz.quiz_session_id,
+    remoteId: quiz.quiz_session_id,
+    bookIds: bookIds?.length ? [...bookIds] : [...new Set(questions.map((q) => q.bookId))],
+    chapterIds: [...chapterIds],
+    difficulty,
+    questions,
+    answers: questions.map(() => null),
+    current: 0,
+    startedAt: new Date().toISOString(),
+  };
+}
+
+/** "B) Some text" -> "Some text". */
+export function stripLetter(option: string): string {
+  return option.replace(/^\s*[A-H][).:-]\s*/, '');
+}
+
+/** Index of the right option from the server's answer ("B) Some text", "B" or the text). */
+export function optionIndex(answer: string, options: readonly string[]): number {
+  const letter = /^\s*([A-H])(?:[).:-]|\s*$)/.exec(answer)?.[1];
+  if (letter) return LETTERS.indexOf(letter);
+  const text = stripLetter(answer).trim().toLowerCase();
+  return options.findIndex((o) => o.trim().toLowerCase() === text);
 }
 
 function readSession(): QuizSession | null {

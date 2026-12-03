@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { AssistantAnswer } from '@core/data/chat.models';
+import { bookTitle as toBookTitle } from '@core/data/library.service';
 import { Icon } from '@shared/components/icon/icon';
 import { SourceChip } from './source-chip';
 
@@ -35,7 +36,7 @@ import { SourceChip } from './source-chip';
           <span class="sources__label">{{ t('sources') }}</span>
           <div class="sources__list">
             @for (source of message().sources; track $index) {
-              <app-source-chip [source]="source" [bookTitle]="bookTitle()" />
+              <app-source-chip [source]="source" [bookTitle]="titleOf(source.bookId)" />
             }
           </div>
         </div>
@@ -84,6 +85,8 @@ import { SourceChip } from './source-chip';
       background: var(--color-surface);
       line-height: 1.625;
       color: var(--color-text-body);
+      white-space: pre-line;
+      overflow-wrap: anywhere;
 
       @include bp.down(md) {
         @include mx.type(xs);
@@ -192,6 +195,11 @@ import { SourceChip } from './source-chip';
 export class AnswerMessage {
   readonly message = input.required<AssistantAnswer>();
   readonly bookTitle = input.required<string>();
+
+  /** Each source can come from another book than the chat's. */
+  protected titleOf(bookId: string): string {
+    return bookId ? toBookTitle(bookId) : this.bookTitle();
+  }
   readonly quizLink = input.required<string>();
 
   protected readonly helpful = signal(false);

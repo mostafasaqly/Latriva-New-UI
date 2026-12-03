@@ -64,7 +64,7 @@ export class QuizSetup {
 
   /** Furthest step the current choices allow (0-based). */
   private readonly reachable = computed(() =>
-    !this.quiz.books().length ? 0 : !this.quiz.chapters().length ? 1 : STEPS.length - 1,
+    !this.quiz.books().length ? 0 : !this.quiz.ready() ? 1 : STEPS.length - 1,
   );
 
   /** Current step, 0-based. */
@@ -89,7 +89,8 @@ export class QuizSetup {
   protected start(): void {
     if (!this.quiz.ready()) return;
     // Always a fresh quiz from the current choices (an unfinished one is replaced).
-    this.quiz.start();
+    // The quiz page shows the wait (and any error) while the AI writes the questions.
+    void this.quiz.start().catch(() => undefined);
     void this.router.navigate(['take'], { relativeTo: this.route });
   }
 }

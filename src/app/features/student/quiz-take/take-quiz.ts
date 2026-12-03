@@ -44,7 +44,7 @@ const LETTERS = 'ABCDEFGH';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TakeQuiz {
-  private readonly quiz = inject(QuizService);
+  protected readonly quiz = inject(QuizService);
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly injector = inject(Injector);
@@ -54,6 +54,15 @@ export class TakeQuiz {
   protected readonly letters = LETTERS;
   protected readonly exitOpen = signal(false);
   protected readonly finishOpen = signal(false);
+  /** The answers could not be marked: the student can send them again. */
+  protected readonly finishError = signal(false);
+
+  /** A quiz to answer is on screen (not while it is being written, or after a failure). */
+  protected readonly hasSession = computed(() => {
+    const session = this.quiz.session();
+    return !!session && !session.finishedAt;
+  });
+  protected readonly checking = computed(() => this.quiz.status() === 'finishing');
 
   protected readonly session = computed(() => this.quiz.session()!);
   protected readonly index = computed(() => this.session().current);
@@ -80,6 +89,11 @@ export class TakeQuiz {
   protected readonly chapter = computed(() =>
     this.book()?.chapters.find((c) => c.id === this.question().chapterId),
   );
+
+  /** Writes the quiz again after a failure. */
+  protected restart(): void {
+    void this.quiz.start().catch(() => undefined);
+  }
 
   constructor() {
     this.quiz.ensureSession();
@@ -112,9 +126,15 @@ export class TakeQuiz {
     void this.router.navigateByUrl(`${ROLE_HOME.student}/quiz`);
   }
 
-  protected submit(): void {
-    this.quiz.finish();
-    void this.router.navigateByUrl(`${ROLE_HOME.student}/quiz/results`);
+  protected async submit(): Promise<void> {
+    if (this.checking()) return;
+    this.finishError.set(false);
+    try {
+      await this.quiz.finish();
+      void this.router.navigateByUrl(`${ROLE_HOME.student}/quiz/results`);
+    } catch {
+      this.finishError.set(true);
+    }
   }
 
   /** Accessible name of a question bubble: "Question 4, answered". */

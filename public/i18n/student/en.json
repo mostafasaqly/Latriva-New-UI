@@ -86,7 +86,8 @@
     "disclaimer": "Latriva can make mistakes. Check important facts in your book.",
     "thinking": "Latriva is writing an answer…",
     "emptyTitle": "Ask anything about {{ book }}",
-    "emptyText": "Answers come from your book, with the chapter and page they are based on."
+    "emptyText": "Answers come from your book, with the chapter and page they are based on.",
+    "error": "The answer could not be loaded. Check your connection and send again."
   },
   "quizSetup": {
     "title": "Set up your quiz",
@@ -115,7 +116,10 @@
     "books": {
       "title": "Select your books",
       "text": "Choose one or more books to be quizzed on.",
-      "required": "Pick at least one book."
+      "required": "Pick at least one book.",
+      "loading": "Loading books…",
+      "error": "The books could not be loaded.",
+      "retry": "Try again"
     },
     "chapters": {
       "title": "Select chapters",
@@ -124,7 +128,8 @@
       "selectAll": "Select all",
       "selectWeak": "Select weak chapters",
       "clear": "Clear",
-      "weak": "Weak"
+      "weak": "Weak",
+      "wholeBook": "No chapters for this book yet: the quiz covers the whole book."
     },
     "difficulty": {
       "title": "Choose difficulty",
@@ -198,7 +203,20 @@
       },
       "confirm": "Finish anyway",
       "cancel": "Keep answering"
-    }
+    },
+    "loading": {
+      "title": "Writing your quiz…",
+      "text": "The AI is preparing questions from your books. This takes a few seconds."
+    },
+    "checking": "Checking your answers…",
+    "error": {
+      "title": "The quiz could not be made",
+      "text": "The quiz service did not answer. Try again in a moment.",
+      "retry": "Try again",
+      "back": "Back to quiz setup"
+    },
+    "finishError": "Your answers could not be checked. Try again.",
+    "wholeBook": "Whole book"
   },
   "quizResults": {
     "title": "Quiz results",
@@ -285,7 +303,8 @@
       "definitions": "Definitions",
       "recap": "Quick Recap",
       "flow": "Flowchart Summary"
-    }
+    },
+    "error": "The review could not be made. Press “Regenerate Review” to try again."
   },
   "dailyReview": {
     "title": "Daily Review",
@@ -374,7 +393,10 @@
     "practiceLabel": "Practice {{ title }}",
     "askAiLabel": "Ask AI about {{ title }}",
     "empty": "No weak chapters match these filters.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "wholeBook": "Whole book",
+    "loading": "Loading your weak chapters…",
+    "loadError": "Your weak chapters could not be loaded. Try again later."
   },
   "analytics": {
     "title": "Analytics",

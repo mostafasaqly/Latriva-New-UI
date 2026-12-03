@@ -13,6 +13,8 @@
         @if (review.generating()) {
           <span class="spinner" aria-hidden="true"></span>
           {{ t('updating') }}
+        } @else if (review.error()) {
+          <span class="tag__error" role="alert">{{ t('error') }}</span>
         } @else {
           <app-icon name="check" [size]="14" [strokeWidth]="2.5" />
           {{ t('ready') }}
@@ -97,7 +99,9 @@
                   ><app-icon name="check" [size]="12" [strokeWidth]="2.5"
                 /></span>
                 <span class="fact__text">{{ fact.text }}</span>
-                <span class="fact__tag">{{ t('chapterShort', { n: fact.chapter }) }}</span>
+                @if (fact.chapter) {
+                  <span class="fact__tag">{{ t('chapterShort', { n: fact.chapter }) }}</span>
+                }
               </li>
             }
           </ul>

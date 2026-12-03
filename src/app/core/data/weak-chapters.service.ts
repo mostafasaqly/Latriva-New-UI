@@ -1,31 +1,111 @@
-import { computed, Injectable, signal } from '@angular/core';
-import { LIBRARY_MOCK } from './mock/library.mock';
-import { weakChaptersMock } from './mock/weak-chapters.mock';
-import { Priority, WeakChapter, WeakChapterStats } from './weak-chapters.models';
+import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { AiApi } from '@core/api/ai-api';
+import { AiWeakPoint } from '@core/api/ai-api.models';
+import { AiUser } from '@core/api/ai-user';
+import { bookTitle, chapterId, LibraryService, LoadState } from './library.service';
+import { Chapter, LibraryBook } from './quiz.models';
+import { Priority, WeakChapter } from './weak-chapters.models';
 
 /** Below 60% accuracy a chapter is high priority, below 70% medium, else low. */
 export function priorityOf(accuracy: number): Priority {
   return accuracy < 60 ? 'high' : accuracy < 70 ? 'medium' : 'low';
 }
 
+/** Topics shown on a card: the first questions the student got wrong, shortened. */
+const TOPICS = 4;
+const TOPIC_LENGTH = 70;
+
 /**
- * The student's weak chapters, lowest accuracy first. TEMPORARY: mock stats until the API
- * exists; the page only reads `chapters`.
+ * The student's weak chapters, lowest accuracy first, from the AI service's weak points
+ * (`GET /users/{phone}/weak-points`): wrong quiz answers and questions the books could not
+ * answer, grouped by book and chapter. A point without a chapter counts for the whole book
+ * (chapter number 0).
  */
 @Injectable({ providedIn: 'root' })
 export class WeakChaptersService {
-  private readonly stats = signal<readonly WeakChapterStats[]>(weakChaptersMock());
-  readonly library = signal(LIBRARY_MOCK).asReadonly();
+  private readonly api = inject(AiApi);
+  private readonly aiUser = inject(AiUser);
+  private readonly lib = inject(LibraryService);
+
+  private readonly points = signal<readonly AiWeakPoint[]>([]);
+  private readonly _state = signal<LoadState>('loading');
+
+  readonly library = this.lib.books;
+  readonly state = this._state.asReadonly();
 
   readonly chapters = computed<WeakChapter[]>(() =>
-    this.stats()
-      .flatMap((stats) => {
-        const book = this.library().find((b) => stats.chapterId.startsWith(b.id + '-'));
-        const chapter = book?.chapters.find((c) => c.id === stats.chapterId);
-        return book && chapter
-          ? [{ ...stats, book, chapter, priority: priorityOf(stats.accuracy) }]
-          : [];
-      })
-      .sort((a, b) => a.accuracy - b.accuracy),
+    groupPoints(this.points(), (id) => this.lib.book(id)).sort((a, b) => a.accuracy - b.accuracy),
   );
+
+  constructor() {
+    effect(() => {
+      const phone = this.aiUser.phone();
+      untracked(() => (phone ? void this.reload() : this.points.set([])));
+    });
+  }
+
+  async reload(): Promise<void> {
+    this._state.set('loading');
+    try {
+      const phone = await this.aiUser.ensure();
+      const res = await this.api.weakPoints(phone, 100);
+      this.points.set(res.weak_points);
+      this._state.set('ready');
+    } catch {
+      this._state.set('error');
+    }
+  }
+}
+
+export function groupPoints(
+  points: readonly AiWeakPoint[],
+  findBook: (id: string) => LibraryBook | undefined,
+): WeakChapter[] {
+  const groups = new Map<string, AiWeakPoint[]>();
+  for (const point of points) {
+    const key = `${point.book_name}::${point.chapter_number ?? 0}`;
+    groups.set(key, [...(groups.get(key) ?? []), point]);
+  }
+  return [...groups.values()].map((list) => {
+    const first = list[0];
+    const number = first.chapter_number ?? 0;
+    const book: LibraryBook = findBook(first.book_name) ?? {
+      id: first.book_name,
+      title: bookTitle(first.book_name),
+      subject: bookTitle(first.book_name),
+      chapters: [],
+    };
+    const chapter: Chapter = book.chapters.find((c) => c.number === number) ?? {
+      // Empty id: practising it means a quiz on the whole book.
+      id: number ? chapterId(book.id, number) : '',
+      number,
+      title: first.chapter_title ?? book.title,
+    };
+    const missed = list.reduce((sum, p) => sum + p.fail_count, 0);
+    const answered = missed + list.reduce((sum, p) => sum + p.pass_count, 0);
+    const accuracy = answered ? Math.round(((answered - missed) / answered) * 100) : 0;
+    const lastSeen =
+      list
+        .map((p) => p.last_seen)
+        .sort()
+        .at(-1) ?? first.last_seen;
+    return {
+      chapterId: chapter.id,
+      accuracy,
+      // The AI service has no spaced-repetition mastery: accuracy stands in for it.
+      mastery: accuracy,
+      missed,
+      answered,
+      lastPracticed: lastSeen.slice(0, 10),
+      topics: list.slice(0, TOPICS).map((p) => shorten(p.original_question)),
+      book,
+      chapter,
+      priority: priorityOf(accuracy),
+    };
+  });
+}
+
+function shorten(text: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  return clean.length > TOPIC_LENGTH ? clean.slice(0, TOPIC_LENGTH - 1).trimEnd() + '…' : clean;
 }

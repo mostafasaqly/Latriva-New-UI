@@ -1,63 +1,68 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { AiReview } from '@core/api/ai-api.models';
 import { LanguageService } from '@core/i18n/language.service';
-import { LIBRARY_MOCK } from './mock/library.mock';
-import { buildSheet, REVIEW_LIMITS, ReviewService } from './review.service';
+import { provideFakeAi, settle } from '../../../testing/ai-api.fake';
+import { buildSheet, ReviewService } from './review.service';
+
+const review = (chapter: number): AiReview => ({
+  book_name: 'General_Surgery_2021',
+  chapter_number: chapter,
+  chapter_title: chapter ? `Chapter ${chapter}` : 'Whole Book',
+  language: 'en',
+  content: {
+    key_concepts: [{ title: 'Shock', summary: 'Low perfusion.' }],
+    high_yield_facts: ['Fact one'],
+    definitions: { Wound: 'An injury.' },
+    quick_recap: `Recap ${chapter}`,
+  },
+});
 
 describe('ReviewService', () => {
-  let service: ReviewService;
+  let api: ReturnType<typeof provideFakeAi>;
 
   beforeEach(() => {
-    vi.useFakeTimers();
+    api = provideFakeAi({
+      bookReview: vi.fn().mockResolvedValue(review(0)),
+      chapterReview: vi.fn((_b: string, n: number) => Promise.resolve(review(n))),
+    });
     TestBed.configureTestingModule({
       providers: [{ provide: LanguageService, useValue: { language: signal('en') } }],
     });
-    service = TestBed.inject(ReviewService);
   });
 
-  afterEach(() => vi.useRealTimers());
-
-  it('starts with the Stitch sheet (Biology, chapters 4 and 5)', () => {
-    const sheet = service.sheet();
-    expect(sheet.bookId).toBe('biology-10');
-    expect(sheet.chapterIds).toEqual(['biology-10-4', 'biology-10-5']);
-    expect(sheet.concepts.length).toBe(4);
-    expect(sheet.definitions.map((d) => d.term)).toEqual([
-      'Chlorophyll',
-      'ATP',
-      'Stomata',
-      'Mitochondria',
-    ]);
-    expect(sheet.flow.length).toBe(7);
-    expect(sheet.facts.at(-1)?.chapter).toBe(5);
-  });
-
-  it('changing the book clears the chapters', () => {
-    service.setBook('physics-10');
-    expect(service.draft().chapterIds).toEqual([]);
-    expect(service.chapters()).toEqual([]);
-  });
-
-  it('only changes the sheet when generated', async () => {
-    service.setLanguage('ar');
-    service.toggleChapter('biology-10-5');
-    expect(service.sheet().language).not.toBe('ar');
-
-    const done = service.generate();
-    expect(service.generating()).toBe(true);
-    vi.runAllTimers();
-    await done;
-
+  it('starts on the first book and makes its whole-book sheet', async () => {
+    const service = TestBed.inject(ReviewService);
+    await settle();
+    await settle();
+    expect(service.draft().bookId).toBe('General_Surgery_2021');
+    expect(api.bookReview).toHaveBeenCalledWith('General_Surgery_2021', 'en');
+    expect(service.sheet().concepts).toEqual([{ title: 'Shock', text: 'Low perfusion.' }]);
     expect(service.generating()).toBe(false);
-    expect(service.sheet().language).toBe('ar');
-    expect(service.sheet().chapterIds).toEqual(['biology-10-4']);
   });
 
-  it('no chapters covers the whole book, within the limits', () => {
-    const sheet = buildSheet({ bookId: 'math-10', chapterIds: [], language: 'en' }, LIBRARY_MOCK);
-    expect(sheet.chapterIds).toEqual([]);
-    expect(sheet.concepts.length).toBe(REVIEW_LIMITS.concepts);
-    expect(sheet.facts.length).toBe(REVIEW_LIMITS.facts);
-    expect(sheet.flow.length).toBe(6);
+  it('flags a sheet that could not be made', async () => {
+    api.bookReview.mockRejectedValue(new Error('down'));
+    const service = TestBed.inject(ReviewService);
+    await settle();
+    await settle();
+    expect(service.error()).toBe(true);
+  });
+
+  it('merges chapter reviews into one sheet', () => {
+    const sheet = buildSheet(
+      { bookId: 'General_Surgery_2021', chapterIds: ['x::1', 'x::2'], language: 'en' },
+      [review(1), review(2)],
+    );
+    expect(sheet.facts).toEqual([
+      { text: 'Fact one', chapter: 1 },
+      { text: 'Fact one', chapter: 2 },
+    ]);
+    expect(sheet.definitions).toEqual([
+      { term: 'Wound', text: 'An injury.' },
+      { term: 'Wound', text: 'An injury.' },
+    ]);
+    expect(sheet.recap).toBe('Recap 1\n\nRecap 2');
+    expect(sheet.flow).toEqual([]);
   });
 });

@@ -32,10 +32,14 @@ export interface QuizDraft {
 /** One multiple-choice question of a quiz. */
 export interface QuizQuestion {
   readonly id: string;
+  /** Question id on the AI service. */
+  readonly remoteId?: number;
   readonly text: string;
   readonly options: readonly string[];
+  /** -1 until the answers are marked. */
   readonly correctIndex: number;
   readonly bookId: string;
+  /** Empty when the question is about the whole book. */
   readonly chapterId: string;
   /** Why the right answer is right (shown on the results page). */
   readonly explanation?: string;
@@ -44,7 +48,11 @@ export interface QuizQuestion {
 /** A quiz being taken (or just finished). */
 export interface QuizSession {
   readonly id: string;
+  /** quiz_session_id on the AI service. */
+  readonly remoteId?: string;
   readonly bookIds: readonly string[];
+  /** Chapters the quiz was made from (empty = whole books), for "Try again". */
+  readonly chapterIds?: readonly string[];
   readonly difficulty: Difficulty;
   readonly questions: readonly QuizQuestion[];
   /** Picked option per question, `null` while unanswered. */

@@ -9,7 +9,8 @@ export interface BarDatum {
 
 /**
  * Small column chart (Stitch "Weekly progress"): value above each bar, label below,
- * one highlighted bar and an optional dashed goal line. Values are visible text, so the
+ * one highlighted bar and an optional dashed goal line; hovering a bar shows its label and value.
+ * Values are visible text, so the
  * chart reads fine with a screen reader; `ariaLabel` names it.
  */
 @Component({
@@ -33,6 +34,9 @@ export interface BarDatum {
             [style.height.%]="(bar.value / scale()) * 100"
           >
             <span class="value">{{ bar.display ?? bar.value }}</span>
+            <span class="tip" aria-hidden="true"
+              >{{ bar.label }} · {{ bar.display ?? bar.value }}</span
+            >
           </span>
         </div>
       }
@@ -107,6 +111,31 @@ export interface BarDatum {
     .bar.is-highlighted,
     :host(.bars--solid) .bar {
       background: var(--color-primary);
+    }
+
+    /* Hover: the bar darkens and its label + value replace the value text. */
+    .tip {
+      @include mx.chart-tip;
+      bottom: calc(100% + 4px);
+    }
+
+    .col:hover {
+      .bar:not(.is-highlighted) {
+        background: var(--bar-hover-color, var(--color-primary-accent));
+      }
+
+      .bar.is-highlighted,
+      :host(.bars--solid) & .bar {
+        background: var(--color-primary-hover);
+      }
+
+      .value {
+        visibility: hidden;
+      }
+
+      .tip {
+        @include mx.chart-tip-visible;
+      }
     }
 
     .goal {

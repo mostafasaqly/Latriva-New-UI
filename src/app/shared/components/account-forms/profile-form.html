@@ -42,14 +42,11 @@
     @if (withGrade()) {
       <div class="field">
         <label class="label" for="settings-grade">{{ t('grade') }}</label>
-        <div class="select-field">
-          <select id="settings-grade" class="input" formControlName="grade">
-            @for (grade of grades; track grade) {
-              <option [ngValue]="grade">{{ t('gradeValue', { n: grade }) }}</option>
-            }
-          </select>
-          <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-        </div>
+        <app-select inputId="settings-grade" formControlName="grade">
+          @for (grade of grades; track grade) {
+            <app-option [value]="grade">{{ t('gradeValue', { n: grade }) }}</app-option>
+          }
+        </app-select>
       </div>
     }
   </div>

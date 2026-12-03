@@ -28,6 +28,7 @@ import { ConfirmDialog } from '@shared/components/confirm-dialog/confirm-dialog'
 import { Icon } from '@shared/components/icon/icon';
 import { StatCard } from '@shared/components/stat-card/stat-card';
 import { injectFormat, ROLE_TONE } from '../admin';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 /** Limits a plan card edits; empty means unlimited. */
 const LIMITS = ['quizzes', 'chat', 'books'] as const;
@@ -38,7 +39,17 @@ const LIMITS = ['quizzes', 'chat', 'books'] as const;
  */
 @Component({
   selector: 'app-admin-subscriptions',
-  imports: [ReactiveFormsModule, TranslocoDirective, Avatar, Button, ConfirmDialog, Icon, StatCard],
+  imports: [
+    Select,
+    SelectOption,
+    ReactiveFormsModule,
+    TranslocoDirective,
+    Avatar,
+    Button,
+    ConfirmDialog,
+    Icon,
+    StatCard,
+  ],
   providers: [provideTranslocoScope('admin')],
   templateUrl: './subscriptions.html',
   styleUrl: './subscriptions.scss',
@@ -79,9 +90,14 @@ export class AdminSubscriptions {
   }
 
   private planGroup() {
-    const limit = () => this.fb.control<number | null>(null, [Validators.min(1), Validators.max(100000)]);
+    const limit = () =>
+      this.fb.control<number | null>(null, [Validators.min(1), Validators.max(100000)]);
     return this.fb.group({
-      price: this.fb.control<number | null>(null, [Validators.required, Validators.min(0), Validators.max(10000)]),
+      price: this.fb.control<number | null>(null, [
+        Validators.required,
+        Validators.min(0),
+        Validators.max(10000),
+      ]),
       quizzes: limit(),
       chat: limit(),
       books: limit(),

@@ -9,37 +9,21 @@
     <div class="filters__selects">
       <div class="field">
         <label class="label field__label" for="weak-course">{{ t('course') }}</label>
-        <div class="select">
-          <select
-            id="weak-course"
-            class="input select__control"
-            [value]="course()"
-            (change)="setCourse($any($event.target).value)"
-          >
-            <option value="" [selected]="!course()">{{ t('allCourses') }}</option>
-            @for (subject of courses(); track subject) {
-              <option [value]="subject" [selected]="subject === course()">{{ subject }}</option>
-            }
-          </select>
-          <app-icon class="select__icon" name="chevron-down" [size]="14" />
-        </div>
+        <app-select inputId="weak-course" [value]="course()" (valueChange)="setCourse($event)">
+          <app-option value="">{{ t('allCourses') }}</app-option>
+          @for (subject of courses(); track subject) {
+            <app-option [value]="subject">{{ subject }}</app-option>
+          }
+        </app-select>
       </div>
       <div class="field">
         <label class="label field__label" for="weak-book">{{ t('book') }}</label>
-        <div class="select">
-          <select
-            id="weak-book"
-            class="input select__control"
-            [value]="book()"
-            (change)="book.set($any($event.target).value)"
-          >
-            <option value="" [selected]="!book()">{{ t('allBooks') }}</option>
-            @for (item of books(); track item.id) {
-              <option [value]="item.id" [selected]="item.id === book()">{{ item.title }}</option>
-            }
-          </select>
-          <app-icon class="select__icon" name="chevron-down" [size]="14" />
-        </div>
+        <app-select inputId="weak-book" [value]="book()" (valueChange)="book.set($event)">
+          <app-option value="">{{ t('allBooks') }}</app-option>
+          @for (item of books(); track item.id) {
+            <app-option [value]="item.id">{{ item.title }}</app-option>
+          }
+        </app-select>
       </div>
     </div>
     <div class="field">

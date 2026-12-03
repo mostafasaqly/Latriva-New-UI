@@ -9,7 +9,13 @@ import {
   untracked,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FormArray, FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { map } from 'rxjs';
@@ -18,6 +24,7 @@ import { AdminCatalogService } from '@core/data/admin/admin-catalog.service';
 import { Button } from '@shared/components/button/button';
 import { Drawer } from '@shared/components/drawer/drawer';
 import { Icon } from '@shared/components/icon/icon';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 const MAX_PDF_BYTES = 50 * 1024 * 1024;
 /** Simulated time for the server to process an uploaded PDF. */
@@ -29,7 +36,7 @@ const PROCESSING_MS = 4000;
  */
 @Component({
   selector: 'app-book-drawer',
-  imports: [ReactiveFormsModule, TranslocoDirective, Button, Drawer, Icon],
+  imports: [Select, SelectOption, ReactiveFormsModule, TranslocoDirective, Button, Drawer, Icon],
   providers: [provideTranslocoScope('admin')],
   templateUrl: './book-drawer.html',
   styleUrl: './book-drawer.scss',
@@ -118,7 +125,10 @@ export class BookDrawer {
 
   /** Names typed so far, empty rows left out. */
   private chapterNames(): string[] {
-    return this.chapters.getRawValue().map((c) => c.trim()).filter(Boolean);
+    return this.chapters
+      .getRawValue()
+      .map((c) => c.trim())
+      .filter(Boolean);
   }
 
   protected readonly chaptersError = signal(false);

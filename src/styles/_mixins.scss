@@ -52,3 +52,33 @@
     color: $hover;
   }
 }
+
+/// Hover tooltip of the charts: a dark pill centred above its (positioned) anchor. Hidden until
+/// the chart shows it with `@include mx.chart-tip-visible;`.
+@mixin chart-tip {
+  @include type(xs, semibold);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 3;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    visibility var(--duration-fast);
+  pointer-events: none;
+}
+
+@mixin chart-tip-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}

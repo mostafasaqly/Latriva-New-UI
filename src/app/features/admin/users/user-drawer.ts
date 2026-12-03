@@ -24,9 +24,9 @@ import { Avatar } from '@shared/components/avatar/avatar';
 import { Button } from '@shared/components/button/button';
 import { ConfirmDialog } from '@shared/components/confirm-dialog/confirm-dialog';
 import { Drawer } from '@shared/components/drawer/drawer';
-import { Icon } from '@shared/components/icon/icon';
 import { RelativeTimePipe } from '@shared/pipes/relative-time.pipe';
 import { injectFormat, ROLE_TONE } from '../admin';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -38,13 +38,14 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 @Component({
   selector: 'app-user-drawer',
   imports: [
+    Select,
+    SelectOption,
     ReactiveFormsModule,
     TranslocoDirective,
     Avatar,
     Button,
     ConfirmDialog,
     Drawer,
-    Icon,
     RelativeTimePipe,
   ],
   providers: [provideTranslocoScope('admin')],
@@ -141,7 +142,10 @@ export class UserDrawer {
       this.host.nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return;
     }
-    const id = this.mode() === 'new' ? this.data.add(draft) : (this.data.update(this.id()!, draft), this.id()!);
+    const id =
+      this.mode() === 'new'
+        ? this.data.add(draft)
+        : (this.data.update(this.id()!, draft), this.id()!);
     // Show the saved account; its tab follows its role.
     void this.router.navigate(['/admin/users', id], {
       queryParams: { role: draft.role },

@@ -31,26 +31,9 @@
 }
 
 /* ---------- book select ---------- */
-.select {
-  position: relative;
-}
-
-.select__control {
-  @include mx.type(sm, medium);
-  height: 44px;
-  padding-block: 0;
-  padding-inline: 14px 40px;
-  appearance: none;
-  cursor: pointer;
-}
-
-.select__icon {
-  position: absolute;
-  inset-inline-end: 12px;
-  top: 50%;
-  color: var(--color-text-subtle);
-  transform: translateY(-50%);
-  pointer-events: none;
+// 44px high, like the language control next to it.
+app-select {
+  --select-padding-block: 11px;
 }
 
 .lang {

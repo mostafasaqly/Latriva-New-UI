@@ -18,6 +18,7 @@ import { Tabs } from '@shared/components/tabs/tabs';
 import { RelativeTimePipe } from '@shared/pipes/relative-time.pipe';
 import { injectPlural } from '@shared/utils/plural';
 import { injectFormat, ROLE_TONE } from '../admin';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 /**
  * Admin "Users": accounts by role, filtered by search, status and plan. The filters live in the
@@ -26,6 +27,8 @@ import { injectFormat, ROLE_TONE } from '../admin';
 @Component({
   selector: 'app-admin-users',
   imports: [
+    Select,
+    SelectOption,
     RouterLink,
     RouterOutlet,
     TranslocoDirective,
@@ -77,9 +80,7 @@ export class AdminUsers {
       );
   });
 
-  protected readonly filtered = computed(
-    () => !!(this.search() || this.status() || this.plan()),
-  );
+  protected readonly filtered = computed(() => !!(this.search() || this.status() || this.plan()));
 
   protected setFilter(name: 'role' | 'q' | 'status' | 'plan', value: string): void {
     void this.router.navigate([], {
@@ -117,6 +118,10 @@ export class AdminUsers {
   }
 }
 
-function pick<T extends string, F>(value: string | null, allowed: readonly T[], fallback: F): T | F {
+function pick<T extends string, F>(
+  value: string | null,
+  allowed: readonly T[],
+  fallback: F,
+): T | F {
   return allowed.includes(value as T) ? (value as T) : fallback;
 }

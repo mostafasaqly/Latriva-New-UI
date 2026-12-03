@@ -26,7 +26,9 @@
             (change)="pick($event)"
           />
           @if (fileError(); as kind) {
-            <p class="field-error" id="book-pdf-error" role="alert">{{ t('bookDrawer.errors.file.' + kind) }}</p>
+            <p class="field-error" id="book-pdf-error" role="alert">
+              {{ t('bookDrawer.errors.file.' + kind) }}
+            </p>
           }
         </div>
 
@@ -47,21 +49,24 @@
 
         <div>
           <label class="label" for="book-description">{{ t('bookDrawer.description') }}</label>
-          <textarea id="book-description" class="input" rows="3" maxlength="500" formControlName="description"></textarea>
+          <textarea
+            id="book-description"
+            class="input"
+            rows="3"
+            maxlength="500"
+            formControlName="description"
+          ></textarea>
         </div>
 
         <div class="course-row">
           <div>
             <label class="label" for="book-course">{{ t('bookDrawer.course') }}</label>
-            <div class="select-field">
-              <select id="book-course" class="input" formControlName="courseId">
-                <option value="">{{ t('books.noCourse') }}</option>
-                @for (c of courses(); track c.id) {
-                  <option [value]="c.id">{{ c.name }}</option>
-                }
-              </select>
-              <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-            </div>
+            <app-select inputId="book-course" formControlName="courseId">
+              <app-option value="">{{ t('books.noCourse') }}</app-option>
+              @for (c of courses(); track c.id) {
+                <app-option [value]="c.id">{{ c.name }}</app-option>
+              }
+            </app-select>
           </div>
           <div>
             <label class="label" for="book-price">{{ t('bookDrawer.price') }}</label>
@@ -92,7 +97,9 @@
         <!-- Chapters -->
         <fieldset class="chapters">
           <div class="chapters__head">
-            <legend class="label">{{ t('bookDrawer.chapters', { count: chapters.length }) }}</legend>
+            <legend class="label">
+              {{ t('bookDrawer.chapters', { count: chapters.length }) }}
+            </legend>
             <button appButton type="button" variant="outline" size="sm" (click)="addChapter()">
               {{ t('bookDrawer.addChapter') }}
             </button>
@@ -101,7 +108,11 @@
             <p class="field-error" role="alert">{{ t('bookDrawer.errors.chapters') }}</p>
           }
           <ol class="chapters__list" formArrayName="chapters">
-            @for (control of chapters.controls; track control; let i = $index, first = $first, last = $last) {
+            @for (
+              control of chapters.controls;
+              track control;
+              let i = $index, first = $first, last = $last
+            ) {
               <li class="chapter">
                 <span class="chapter__number" aria-hidden="true">{{ i + 1 }}</span>
                 <label class="visually-hidden" [for]="'chapter-' + i">
@@ -117,15 +128,21 @@
                 />
                 <button type="button" class="row-action" [disabled]="first" (click)="move(i, -1)">
                   <app-icon name="chevron-up" [size]="14" />
-                  <span class="visually-hidden">{{ t('bookDrawer.moveUp', { number: i + 1 }) }}</span>
+                  <span class="visually-hidden">{{
+                    t('bookDrawer.moveUp', { number: i + 1 })
+                  }}</span>
                 </button>
                 <button type="button" class="row-action" [disabled]="last" (click)="move(i, 1)">
                   <app-icon name="chevron-down" [size]="14" />
-                  <span class="visually-hidden">{{ t('bookDrawer.moveDown', { number: i + 1 }) }}</span>
+                  <span class="visually-hidden">{{
+                    t('bookDrawer.moveDown', { number: i + 1 })
+                  }}</span>
                 </button>
                 <button type="button" class="row-action row-action--danger" (click)="remove(i)">
                   <app-icon name="close" [size]="14" />
-                  <span class="visually-hidden">{{ t('bookDrawer.removeChapter', { number: i + 1 }) }}</span>
+                  <span class="visually-hidden">{{
+                    t('bookDrawer.removeChapter', { number: i + 1 })
+                  }}</span>
                 </button>
               </li>
             }
@@ -142,7 +159,9 @@
           {{ isNew() ? t('bookDrawer.create') : t('common.save') }}
         </button>
       }
-      <button appButton type="button" variant="outline" (click)="close()">{{ t('common.cancel') }}</button>
+      <button appButton type="button" variant="outline" (click)="close()">
+        {{ t('common.cancel') }}
+      </button>
     </div>
   </app-drawer>
 </ng-container>

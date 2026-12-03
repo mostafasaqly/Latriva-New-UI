@@ -16,11 +16,22 @@ import { Icon } from '@shared/components/icon/icon';
 import { injectPlural } from '@shared/utils/plural';
 import { Tone } from '@shared/utils/tone';
 import { injectFormat } from '../admin';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 /** Admin "Books" (Stitch "Admin Books"): the library, its PDFs and chapters. */
 @Component({
   selector: 'app-admin-books',
-  imports: [FormsModule, RouterLink, RouterOutlet, TranslocoDirective, Button, ConfirmDialog, Icon],
+  imports: [
+    Select,
+    SelectOption,
+    FormsModule,
+    RouterLink,
+    RouterOutlet,
+    TranslocoDirective,
+    Button,
+    ConfirmDialog,
+    Icon,
+  ],
   providers: [provideTranslocoScope('admin')],
   templateUrl: './books.html',
   styleUrl: './books.scss',
@@ -53,7 +64,9 @@ export class AdminBooks {
       );
   });
 
-  protected readonly filtered = computed(() => !!(this.search() || this.course() || this.fileStatus()));
+  protected readonly filtered = computed(
+    () => !!(this.search() || this.course() || this.fileStatus()),
+  );
 
   protected courseName(book: Book): string | null {
     return this.courseById().get(book.courseId)?.name ?? null;

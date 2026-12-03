@@ -15,11 +15,22 @@ import { ConfirmDialog } from '@shared/components/confirm-dialog/confirm-dialog'
 import { Icon } from '@shared/components/icon/icon';
 import { injectPlural } from '@shared/utils/plural';
 import { injectFormat } from '../admin';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 /** Admin "Courses" (Stitch "Admin Courses"): books grouped by subject and grade, published or not. */
 @Component({
   selector: 'app-admin-courses',
-  imports: [FormsModule, RouterLink, RouterOutlet, TranslocoDirective, Button, ConfirmDialog, Icon],
+  imports: [
+    Select,
+    SelectOption,
+    FormsModule,
+    RouterLink,
+    RouterOutlet,
+    TranslocoDirective,
+    Button,
+    ConfirmDialog,
+    Icon,
+  ],
   providers: [provideTranslocoScope('admin')],
   templateUrl: './courses.html',
   styleUrl: './courses.scss',

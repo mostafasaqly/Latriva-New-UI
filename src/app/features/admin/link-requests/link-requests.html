@@ -32,14 +32,26 @@
       (valueChange)="setTab($event)"
     />
     @if (tab() === 'pending' && verified().length) {
-      <button appButton type="button" variant="outline" size="sm" class="approve-all" (click)="approveVerified()">
+      <button
+        appButton
+        type="button"
+        variant="outline"
+        size="sm"
+        class="approve-all"
+        (click)="approveVerified()"
+      >
         <app-icon name="check" [size]="14" />
         {{ t('requests.approveAll', { count: verified().length }) }}
       </button>
     }
   </div>
 
-  <div id="requests-panel" role="tabpanel" class="panel" [attr.aria-labelledby]="'requests-panel-tab-' + tab()">
+  <div
+    id="requests-panel"
+    role="tabpanel"
+    class="panel"
+    [attr.aria-labelledby]="'requests-panel-tab-' + tab()"
+  >
     <p class="notice" role="status">
       @if (notice(); as count) {
         <app-icon name="check-circle" [size]="16" />
@@ -65,15 +77,12 @@
       </div>
       <div class="filters__field">
         <label class="label" for="requests-kind">{{ t('requests.type') }}</label>
-        <div class="select-field">
-          <select id="requests-kind" class="input" [ngModel]="kind()" (ngModelChange)="kind.set($event)">
-            <option value="">{{ t('requests.allTypes') }}</option>
-            @for (k of kinds; track k) {
-              <option [value]="k">{{ t('requests.kinds.' + k) }}</option>
-            }
-          </select>
-          <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-        </div>
+        <app-select inputId="requests-kind" [value]="kind()" (valueChange)="kind.set($event)">
+          <app-option value="">{{ t('requests.allTypes') }}</app-option>
+          @for (k of kinds; track k) {
+            <app-option [value]="k">{{ t('requests.kinds.' + k) }}</app-option>
+          }
+        </app-select>
       </div>
     </div>
 
@@ -86,7 +95,17 @@
             </span>
             <span class="request__when">
               <span class="request__time">{{ r.at | relativeTime }}</span>
-              <span class="chip" [class]="'tone-' + (r.status === 'pending' ? 'warning' : r.status === 'approved' ? 'success' : 'danger')">
+              <span
+                class="chip"
+                [class]="
+                  'tone-' +
+                  (r.status === 'pending'
+                    ? 'warning'
+                    : r.status === 'approved'
+                      ? 'success'
+                      : 'danger')
+                "
+              >
                 {{ t('requests.status.' + r.status) }}
               </span>
             </span>
@@ -94,9 +113,15 @@
 
           <div class="people">
             <div class="person">
-              <app-avatar [name]="r.requester.name" [tone]="r.kind === 'parent' ? 'warning' : 'success'" [size]="40" />
+              <app-avatar
+                [name]="r.requester.name"
+                [tone]="r.kind === 'parent' ? 'warning' : 'success'"
+                [size]="40"
+              />
               <div class="person__text">
-                <h2 class="person__name"><bdi>{{ r.requester.name }}</bdi></h2>
+                <h2 class="person__name">
+                  <bdi>{{ r.requester.name }}</bdi>
+                </h2>
                 <p class="person__meta">
                   {{ t('common.roles.' + r.kind) }} · <bdi dir="ltr">{{ r.requester.email }}</bdi>
                 </p>
@@ -107,7 +132,9 @@
             <div class="person">
               <app-avatar [name]="r.student.name" [size]="40" />
               <div class="person__text">
-                <p class="person__name"><bdi>{{ r.student.name }}</bdi></p>
+                <p class="person__name">
+                  <bdi>{{ r.student.name }}</bdi>
+                </p>
                 <p class="person__meta">{{ t('requests.grade', { grade: r.student.grade }) }}</p>
               </div>
             </div>
@@ -120,7 +147,9 @@
                 <p class="details__value">{{ t('requests.relationships.' + r.relationship) }}</p>
               } @else {
                 <p class="details__label">{{ t('requests.classAndSchool') }}</p>
-                <p class="details__value"><bdi>{{ r.classLabel }}</bdi></p>
+                <p class="details__value">
+                  <bdi>{{ r.classLabel }}</bdi>
+                </p>
               }
               @if (r.message) {
                 <p class="details__message">“{{ r.message }}”</p>
@@ -153,7 +182,13 @@
                 {{ t('requests.approve') }}
                 <span class="visually-hidden">: {{ r.requester.name }} → {{ r.student.name }}</span>
               </button>
-              <button appButton type="button" variant="outline-danger" size="sm" (click)="askReject(r)">
+              <button
+                appButton
+                type="button"
+                variant="outline-danger"
+                size="sm"
+                (click)="askReject(r)"
+              >
                 <app-icon name="close" [size]="16" />
                 {{ t('requests.reject') }}
                 <span class="visually-hidden">: {{ r.requester.name }} → {{ r.student.name }}</span>
@@ -170,7 +205,9 @@
         <li class="card empty-state">
           <p>{{ search() || kind() ? t('common.noMatches') : t('requests.empty.' + tab()) }}</p>
           @if (search() || kind()) {
-            <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+            <button type="button" class="link" (click)="clearFilters()">
+              {{ t('common.clearFilters') }}
+            </button>
           }
         </li>
       }
@@ -193,14 +230,11 @@
   >
     <div class="reject-reason">
       <label class="label" for="reject-reason">{{ t('requests.rejectDialog.reason') }}</label>
-      <div class="select-field">
-        <select id="reject-reason" class="input" [ngModel]="reason()" (ngModelChange)="reason.set($event)">
-          @for (key of reasons; track key) {
-            <option [value]="key">{{ t('requests.reasons.' + key) }}</option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select inputId="reject-reason" [value]="reason()" (valueChange)="reason.set($event)">
+        @for (key of reasons; track key) {
+          <app-option [value]="key">{{ t('requests.reasons.' + key) }}</app-option>
+        }
+      </app-select>
     </div>
   </app-confirm-dialog>
 </ng-container>

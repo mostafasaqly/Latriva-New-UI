@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, effect, ElementRef, inject, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  ElementRef,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
@@ -13,6 +21,7 @@ import { Segmented, SegmentedItem } from '@shared/components/segmented/segmented
 import { SettingRow } from '@shared/components/settings-section/setting-row';
 import { SettingsSection } from '@shared/components/settings-section/settings-section';
 import { Switch } from '@shared/components/switch/switch';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 type Preference = 'currency' | 'trialDays' | 'defaultLanguage' | 'sessionMinutes';
 
@@ -31,6 +40,8 @@ const PREFERENCES: ReadonlyArray<{ key: Preference; options: readonly (string | 
 @Component({
   selector: 'app-admin-settings',
   imports: [
+    Select,
+    SelectOption,
     ReactiveFormsModule,
     TranslocoDirective,
     Button,
@@ -73,7 +84,8 @@ export class AdminSettings {
     effect(() => {
       const s = this.settings();
       untracked(() => {
-        if (!this.form.dirty) this.form.reset({ name: s.name, supportEmail: s.supportEmail, url: s.url });
+        if (!this.form.dirty)
+          this.form.reset({ name: s.name, supportEmail: s.supportEmail, url: s.url });
       });
     });
     this.form.valueChanges.subscribe(() => this.platformSaved.set(false));
@@ -87,11 +99,17 @@ export class AdminSettings {
   protected savePlatform(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.host.nativeElement.querySelector<HTMLElement>('.platform [aria-invalid="true"]')?.focus();
+      this.host.nativeElement
+        .querySelector<HTMLElement>('.platform [aria-invalid="true"]')
+        ?.focus();
       return;
     }
     const value = this.form.getRawValue();
-    this.store.save({ name: value.name.trim(), supportEmail: value.supportEmail.trim(), url: value.url.trim() });
+    this.store.save({
+      name: value.name.trim(),
+      supportEmail: value.supportEmail.trim(),
+      url: value.url.trim(),
+    });
     this.form.markAsPristine();
     this.platformSaved.set(true);
   }
@@ -103,7 +121,7 @@ export class AdminSettings {
 
   protected readonly preferenceSaved = signal(false);
 
-  protected setPreference(key: Preference, raw: string): void {
+  protected setPreference(key: Preference, raw: string | number): void {
     const numeric = key === 'trialDays' || key === 'sessionMinutes';
     this.store.save({ [key]: numeric ? Number(raw) : raw } as Partial<PlatformSettings>);
     this.preferenceSaved.set(true);

@@ -19,12 +19,16 @@
               [formControlName]="field"
               [type]="field === 'supportEmail' ? 'email' : field === 'url' ? 'url' : 'text'"
               [attr.dir]="field === 'name' ? null : 'ltr'"
-              [attr.autocomplete]="field === 'name' ? 'organization' : field === 'supportEmail' ? 'email' : 'url'"
+              [attr.autocomplete]="
+                field === 'name' ? 'organization' : field === 'supportEmail' ? 'email' : 'url'
+              "
               [attr.aria-invalid]="invalid(key)"
               [attr.aria-describedby]="invalid(key) ? id + '-error' : null"
             />
             @if (invalid(key)) {
-              <p class="field-error" [id]="id + '-error'">{{ t('settings.platform.errors.' + field) }}</p>
+              <p class="field-error" [id]="id + '-error'">
+                {{ t('settings.platform.errors.' + field) }}
+              </p>
             }
           </div>
         }
@@ -42,7 +46,11 @@
   </section>
 
   <!-- Language -->
-  <section appSettingsSection [heading]="t('settings.language.title')" [description]="t('settings.language.text')">
+  <section
+    appSettingsSection
+    [heading]="t('settings.language.title')"
+    [description]="t('settings.language.text')"
+  >
     <app-segmented
       sectionAction
       size="sm"
@@ -78,17 +86,20 @@
       @for (pref of preferences; track pref.key) {
         @let id = 'pref-' + pref.key;
         <div [class.preferences__wide]="pref.key === 'sessionMinutes'">
-          <label class="label" [for]="id">{{ t('settings.preferences.' + pref.key + '.label') }}</label>
-          <div class="select-field">
-            <select class="input" [id]="id" (change)="setPreference(pref.key, $any($event.target).value)">
-              @for (option of pref.options; track option) {
-                <option [value]="option" [selected]="settings()[pref.key] === option">
-                  {{ t('settings.preferences.' + pref.key + '.options.' + option) }}
-                </option>
-              }
-            </select>
-            <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-          </div>
+          <label class="label" [for]="id">{{
+            t('settings.preferences.' + pref.key + '.label')
+          }}</label>
+          <app-select
+            [inputId]="id"
+            [value]="settings()[pref.key]"
+            (valueChange)="setPreference(pref.key, $event)"
+          >
+            @for (option of pref.options; track option) {
+              <app-option [value]="option">
+                {{ t('settings.preferences.' + pref.key + '.options.' + option) }}
+              </app-option>
+            }
+          </app-select>
         </div>
       }
     </div>
@@ -101,14 +112,25 @@
   </section>
 
   <!-- Admin security -->
-  <section appSettingsSection [heading]="t('settings.security.title')" [description]="t('settings.security.text')">
+  <section
+    appSettingsSection
+    [heading]="t('settings.security.title')"
+    [description]="t('settings.security.text')"
+  >
     <div sectionAction class="security__actions">
       @if (!passwordOpen()) {
         <button appButton variant="outline" size="sm" type="button" (click)="openPassword()">
           {{ t('settings.security.changePassword') }}
         </button>
       }
-      <button appButton variant="outline" size="sm" type="button" class="sign-out" (click)="signOut()">
+      <button
+        appButton
+        variant="outline"
+        size="sm"
+        type="button"
+        class="sign-out"
+        (click)="signOut()"
+      >
         {{ t('settings.security.signOut') }}
       </button>
     </div>

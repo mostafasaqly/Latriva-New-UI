@@ -24,39 +24,33 @@
 
   <section appSettingsSection [heading]="t('study.title')" [description]="t('study.text')">
     <app-setting-row [heading]="t('study.goal')" [hint]="t('study.goalHint')">
-      <div class="select-field row-select">
-        <select
-          class="input"
-          [attr.aria-label]="t('study.goal')"
-          [value]="s.dailyGoal"
-          (change)="store.update({ dailyGoal: +$any($event.target).value })"
-        >
-          @for (goal of goals; track goal) {
-            <option [value]="goal" [selected]="goal === s.dailyGoal">
-              {{ t('study.minutes', { value: goal }) }}
-            </option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select
+        class="row-select"
+        [label]="t('study.goal')"
+        [value]="s.dailyGoal"
+        (valueChange)="store.update({ dailyGoal: +$event })"
+      >
+        @for (goal of goals; track goal) {
+          <app-option [value]="goal">
+            {{ t('study.minutes', { value: goal }) }}
+          </app-option>
+        }
+      </app-select>
     </app-setting-row>
     <app-setting-row [heading]="t('study.reminder')" [hint]="t('study.reminderHint')">
-      <div class="select-field row-select">
-        <select
-          class="input"
-          [attr.aria-label]="t('study.reminder')"
-          [value]="s.reminderTime"
-          [disabled]="!s.notifications.dailyReminder"
-          (change)="store.update({ reminderTime: $any($event.target).value })"
-        >
-          @for (time of times; track time) {
-            <option [value]="time" [selected]="time === s.reminderTime">
-              {{ timeLabel(time) }}
-            </option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select
+        class="row-select"
+        [label]="t('study.reminder')"
+        [value]="s.reminderTime"
+        [disabled]="!s.notifications.dailyReminder"
+        (valueChange)="store.update({ reminderTime: $event })"
+      >
+        @for (time of times; track time) {
+          <app-option [value]="time">
+            {{ timeLabel(time) }}
+          </app-option>
+        }
+      </app-select>
     </app-setting-row>
   </section>
 

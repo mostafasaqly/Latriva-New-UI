@@ -228,8 +228,8 @@
 
 .content {
   flex: 1;
+  // Full width on every screen: pages lay themselves out with container queries.
   width: 100%;
-  max-width: 1280px;
   padding: 32px;
 
   &:focus {

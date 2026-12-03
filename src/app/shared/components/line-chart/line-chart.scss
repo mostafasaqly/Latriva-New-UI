@@ -96,23 +96,48 @@ svg {
   width: 0;
   transform: translateY(50%);
 
-  &::before {
+  &:hover {
+    z-index: 2;
+  }
+}
+
+.dot__mark {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 2.5px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: transform var(--duration-fast) var(--ease-standard);
+
+  // Bigger hover target than the dot itself.
+  &::after {
     content: '';
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border: 2.5px solid var(--color-primary);
-    border-radius: 50%;
-    background: var(--color-surface);
+    position: absolute;
+    inset: -12px;
   }
 
-  &.is-last::before {
+  .is-last > & {
     width: 11px;
     height: 11px;
     border: 2px solid var(--color-surface);
     background: var(--color-primary);
     box-shadow: 0 0 0 1px var(--color-primary-soft-border);
   }
+
+  &:hover {
+    transform: scale(1.35);
+  }
+}
+
+// Hover: label and value of the point above it.
+.tip {
+  @include mx.chart-tip;
+}
+
+.dot__mark:hover + .tip {
+  @include mx.chart-tip-visible;
 }
 
 .latest {

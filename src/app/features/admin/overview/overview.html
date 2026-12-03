@@ -53,7 +53,11 @@
           (valueChange)="range.set($any($event))"
         />
       </div>
-      <app-bar-chart class="revenue__chart" [data]="bars()" [ariaLabel]="t('overview.revenue.title')" />
+      <app-bar-chart
+        class="revenue__chart"
+        [data]="bars()"
+        [ariaLabel]="t('overview.revenue.title')"
+      />
     </section>
 
     <!-- Plans -->
@@ -104,7 +108,9 @@
                   <a class="who" [routerLink]="['/admin/users', user.id]">
                     <app-avatar [name]="user.name" [tone]="roleTone[user.role]" [size]="28" />
                     <span>
-                      <span class="who__name recent__name"><bdi>{{ user.name }}</bdi></span>
+                      <span class="who__name recent__name"
+                        ><bdi>{{ user.name }}</bdi></span
+                      >
                       <span class="who__meta recent__email" dir="ltr">{{ user.email }}</span>
                     </span>
                   </a>
@@ -183,19 +189,15 @@
     <div class="announce">
       <div>
         <label class="label" for="announce-audience">{{ t('overview.announce.audience') }}</label>
-        <div class="select-field">
-          <select
-            id="announce-audience"
-            class="input"
-            [ngModel]="audience()"
-            (ngModelChange)="audience.set($event)"
-          >
-            @for (a of audiences; track a) {
-              <option [value]="a">{{ t('overview.announce.audiences.' + a) }}</option>
-            }
-          </select>
-          <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-        </div>
+        <app-select
+          inputId="announce-audience"
+          [value]="audience()"
+          (valueChange)="audience.set($event)"
+        >
+          @for (a of audiences; track a) {
+            <app-option [value]="a">{{ t('overview.announce.audiences.' + a) }}</app-option>
+          }
+        </app-select>
       </div>
       <div>
         <label class="label" for="announce-message">{{ t('overview.announce.message') }}</label>

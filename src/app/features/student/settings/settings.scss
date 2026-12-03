@@ -27,11 +27,7 @@
 .row-select {
   flex: none;
   width: 160px;
-
-  .input {
-    @include mx.type(sm, medium);
-    padding-block: 9px;
-  }
+  --select-padding-block: 9px;
 
   @container page (width < 440px) {
     width: 128px;

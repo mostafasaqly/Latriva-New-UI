@@ -13,6 +13,7 @@ import { Icon } from '@shared/components/icon/icon';
 import { StatCard } from '@shared/components/stat-card/stat-card';
 import { injectPlural } from '@shared/utils/plural';
 import { injectFormat } from '../admin';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 const MONTH_MS = 30 * 864e5;
 
@@ -22,7 +23,7 @@ const MONTH_MS = 30 * 864e5;
  */
 @Component({
   selector: 'app-admin-payments',
-  imports: [RouterLink, RouterOutlet, TranslocoDirective, Icon, StatCard],
+  imports: [Select, SelectOption, RouterLink, RouterOutlet, TranslocoDirective, Icon, StatCard],
   providers: [provideTranslocoScope('admin')],
   templateUrl: './payments.html',
   styleUrl: './payments.scss',

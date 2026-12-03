@@ -17,6 +17,7 @@ import { SettingsSection } from '@shared/components/settings-section/settings-se
 import { Switch } from '@shared/components/switch/switch';
 import { PasswordForm } from '@shared/components/account-forms/password-form';
 import { ProfileForm } from '@shared/components/account-forms/profile-form';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 /**
  * Student settings. Stitch has no screen for it, so it follows "Admin Settings": one card per
@@ -25,6 +26,8 @@ import { ProfileForm } from '@shared/components/account-forms/profile-form';
 @Component({
   selector: 'app-student-settings',
   imports: [
+    Select,
+    SelectOption,
     TranslocoDirective,
     Button,
     Icon,

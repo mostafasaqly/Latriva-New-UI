@@ -42,7 +42,9 @@
         <h2 class="section-title" id="pricing-title">{{ t('subscriptions.pricing.title') }}</h2>
         <p class="section-text">{{ t('subscriptions.pricing.subtitle') }}</p>
       </div>
-      <button appButton type="submit" size="sm" form="pricing-form">{{ t('subscriptions.pricing.save') }}</button>
+      <button appButton type="submit" size="sm" form="pricing-form">
+        {{ t('subscriptions.pricing.save') }}
+      </button>
     </div>
     <p class="notice" role="status">
       @if (saved()) {
@@ -61,9 +63,13 @@
           [attr.aria-labelledby]="'plan-' + plan.id + '-name'"
         >
           <div class="plan__head">
-            <h3 class="plan__name" [id]="'plan-' + plan.id + '-name'">{{ t('common.plans.' + plan.id) }}</h3>
+            <h3 class="plan__name" [id]="'plan-' + plan.id + '-name'">
+              {{ t('common.plans.' + plan.id) }}
+            </h3>
             @if (isRecommended) {
-              <span class="chip tone-warning plan__badge">{{ t('subscriptions.pricing.recommended') }}</span>
+              <span class="chip tone-warning plan__badge">{{
+                t('subscriptions.pricing.recommended')
+              }}</span>
             }
           </div>
 
@@ -79,7 +85,9 @@
           </dl>
 
           <div class="plan__field">
-            <label class="label" [for]="'plan-' + plan.id + '-price'">{{ t('subscriptions.pricing.price') }}</label>
+            <label class="label" [for]="'plan-' + plan.id + '-price'">{{
+              t('subscriptions.pricing.price')
+            }}</label>
             <div class="money-field" dir="ltr">
               <span aria-hidden="true">$</span>
               <input
@@ -91,7 +99,9 @@
                 formControlName="price"
                 [id]="'plan-' + plan.id + '-price'"
                 [attr.aria-invalid]="invalid(plan.id, 'price')"
-                [attr.aria-describedby]="invalid(plan.id, 'price') ? 'plan-' + plan.id + '-price-error' : null"
+                [attr.aria-describedby]="
+                  invalid(plan.id, 'price') ? 'plan-' + plan.id + '-price-error' : null
+                "
               />
             </div>
             @if (invalid(plan.id, 'price')) {
@@ -104,7 +114,9 @@
           @for (limit of limits; track limit) {
             @let id = 'plan-' + plan.id + '-' + limit;
             <div class="plan__field">
-              <label class="label" [for]="id">{{ t('subscriptions.pricing.limits.' + limit) }}</label>
+              <label class="label" [for]="id">{{
+                t('subscriptions.pricing.limits.' + limit)
+              }}</label>
               <input
                 class="input"
                 type="number"
@@ -118,7 +130,9 @@
                 [attr.aria-describedby]="invalid(plan.id, limit) ? id + '-error' : null"
               />
               @if (invalid(plan.id, limit)) {
-                <p class="field-error" [id]="id + '-error'">{{ t('subscriptions.pricing.errors.limit') }}</p>
+                <p class="field-error" [id]="id + '-error'">
+                  {{ t('subscriptions.pricing.errors.limit') }}
+                </p>
               }
             </div>
           }
@@ -135,7 +149,13 @@
             @if (isRecommended) {
               <app-icon name="check" [size]="14" />
             }
-            {{ t(isRecommended ? 'subscriptions.pricing.isRecommended' : 'subscriptions.pricing.markRecommended') }}
+            {{
+              t(
+                isRecommended
+                  ? 'subscriptions.pricing.isRecommended'
+                  : 'subscriptions.pricing.markRecommended'
+              )
+            }}
           </button>
         </fieldset>
       }
@@ -161,27 +181,21 @@
     </div>
     <div class="filters__field">
       <label class="label" for="subs-plan">{{ t('subscriptions.columns.plan') }}</label>
-      <div class="select-field">
-        <select id="subs-plan" class="input" (change)="plan.set($any($event.target).value)">
-          <option value="" [selected]="!plan()">{{ t('users.allPlans') }}</option>
-          @for (p of planIds; track p) {
-            <option [value]="p" [selected]="plan() === p">{{ t('common.plans.' + p) }}</option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select inputId="subs-plan" [value]="plan()" (valueChange)="plan.set($event)">
+        <app-option value="">{{ t('users.allPlans') }}</app-option>
+        @for (p of planIds; track p) {
+          <app-option [value]="p">{{ t('common.plans.' + p) }}</app-option>
+        }
+      </app-select>
     </div>
     <div class="filters__field">
       <label class="label" for="subs-status">{{ t('subscriptions.columns.status') }}</label>
-      <div class="select-field">
-        <select id="subs-status" class="input" (change)="status.set($any($event.target).value)">
-          <option value="" [selected]="!status()">{{ t('common.allStatuses') }}</option>
-          @for (s of statuses; track s) {
-            <option [value]="s" [selected]="status() === s">{{ t('subscriptions.statuses.' + s) }}</option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select inputId="subs-status" [value]="status()" (valueChange)="status.set($event)">
+        <app-option value="">{{ t('common.allStatuses') }}</app-option>
+        @for (s of statuses; track s) {
+          <app-option [value]="s">{{ t('subscriptions.statuses.' + s) }}</app-option>
+        }
+      </app-select>
     </div>
   </div>
 
@@ -209,13 +223,17 @@
                   <div class="who">
                     <app-avatar [name]="sub.name" [tone]="roleTone[sub.role]" [size]="32" />
                     <div>
-                      <p class="who__name"><bdi>{{ sub.name }}</bdi></p>
+                      <p class="who__name">
+                        <bdi>{{ sub.name }}</bdi>
+                      </p>
                       <p class="who__meta">{{ t('common.roles.' + sub.role) }}</p>
                     </div>
                   </div>
                 </td>
                 <td>
-                  <span class="chip" [class]="'tone-' + planTone[sub.plan]">{{ t('common.plans.' + sub.plan) }}</span>
+                  <span class="chip" [class]="'tone-' + planTone[sub.plan]">{{
+                    t('common.plans.' + sub.plan)
+                  }}</span>
                 </td>
                 <td>{{ t('subscriptions.billing.' + sub.billing) }}</td>
                 <td>{{ sub.renewsAt ? format.date(sub.renewsAt) : t('common.none') }}</td>
@@ -227,12 +245,25 @@
                 </td>
                 <td class="is-end">
                   @if (sub.status === 'cancelled') {
-                    <button appButton type="button" variant="outline" size="sm" class="reactivate" (click)="reactivate(sub)">
+                    <button
+                      appButton
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      class="reactivate"
+                      (click)="reactivate(sub)"
+                    >
                       {{ t('subscriptions.reactivate') }}
                       <span class="visually-hidden">: {{ sub.name }}</span>
                     </button>
                   } @else {
-                    <button appButton type="button" variant="outline-danger" size="sm" (click)="askCancel(sub)">
+                    <button
+                      appButton
+                      type="button"
+                      variant="outline-danger"
+                      size="sm"
+                      (click)="askCancel(sub)"
+                    >
                       {{ t('common.cancel') }}
                       <span class="visually-hidden">: {{ sub.name }}</span>
                     </button>
@@ -247,7 +278,9 @@
       <div class="empty-state">
         <p>{{ t('common.noMatches') }}</p>
         @if (filtered()) {
-          <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+          <button type="button" class="link" (click)="clearFilters()">
+            {{ t('common.clearFilters') }}
+          </button>
         }
       </div>
     }

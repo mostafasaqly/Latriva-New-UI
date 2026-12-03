@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 
 export interface DonutSegment {
   readonly value: number;
   /** Any CSS colour, usually a token: `var(--color-primary)`. */
   readonly color: string;
+  /** Shown in the middle while the segment is hovered, e.g. "3,100" over "Basic · 25%". */
+  readonly label?: string;
+  readonly display?: string;
 }
 
 const RADIUS = 38;
@@ -11,7 +14,8 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 /**
  * Ring chart with a big figure in the middle (Stitch admin "Subscriptions · Users by plan").
- * Decorative: the page lists the same numbers as text next to it.
+ * Hovering a segment puts its own figure and label in the middle. Decorative for screen
+ * readers: the page lists the same numbers as text next to it.
  */
 @Component({
   selector: 'app-donut',
@@ -20,18 +24,27 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
       <circle class="track" cx="50" cy="50" [attr.r]="radius" />
       @for (arc of arcs(); track $index) {
         <circle
+          class="arc"
           cx="50"
           cy="50"
           [attr.r]="radius"
+          [class.is-dimmed]="hovered() !== null && hovered() !== $index"
           [style.stroke]="arc.color"
+          (pointerenter)="hovered.set($index)"
+          (pointerleave)="hovered.set(null)"
           [attr.stroke-dasharray]="arc.length + ' ' + circumference"
           [attr.stroke-dashoffset]="-arc.start"
         />
       }
     </svg>
     <p class="center">
-      <span class="center__value">{{ value() }}</span>
-      <span class="center__label">{{ label() }}</span>
+      @if (active(); as segment) {
+        <span class="center__value is-segment">{{ segment.display ?? segment.value }}</span>
+        <span class="center__label">{{ segment.label }}</span>
+      } @else {
+        <span class="center__value">{{ value() }}</span>
+        <span class="center__label">{{ label() }}</span>
+      }
     </p>
   `,
   styles: `
@@ -64,8 +77,25 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
       stroke: var(--color-surface-sunken);
     }
 
+    .arc {
+      pointer-events: visibleStroke;
+      cursor: default;
+      transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        stroke-width var(--duration-fast) var(--ease-standard);
+
+      &:hover {
+        stroke-width: 18;
+      }
+
+      &.is-dimmed {
+        opacity: 0.35;
+      }
+    }
+
     .center {
       position: absolute;
+      pointer-events: none;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -75,6 +105,10 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
     .center__value {
       @include mx.type(2xl, bold);
       color: var(--color-text);
+
+      &.is-segment {
+        @include mx.type(base, bold);
+      }
     }
 
     .center__label {
@@ -88,6 +122,13 @@ export class Donut {
   readonly segments = input.required<readonly DonutSegment[]>();
   readonly value = input.required<string>();
   readonly label = input('');
+
+  /** Index of the segment under the pointer. */
+  protected readonly hovered = signal<number | null>(null);
+  protected readonly active = computed(() => {
+    const index = this.hovered();
+    return index === null ? null : this.segments()[index];
+  });
 
   protected readonly radius = RADIUS;
   protected readonly circumference = CIRCUMFERENCE;

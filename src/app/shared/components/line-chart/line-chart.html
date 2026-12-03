@@ -33,7 +33,12 @@
         [class.is-last]="last"
         [style.inset-inline-start.%]="point.x"
         [style.bottom.%]="point.y"
-      ></span>
+      >
+        <span class="dot__mark"></span>
+        <span class="tip" dir="auto"
+          >{{ point.label }} · <span dir="ltr">{{ point.value }}{{ suffix() }}</span></span
+        >
+      </span>
     }
   </div>
 

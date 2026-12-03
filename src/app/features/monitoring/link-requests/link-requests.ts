@@ -23,6 +23,7 @@ import { injectPlural } from '@shared/utils/plural';
 import { Tone } from '@shared/utils/tone';
 import { injectMonitorRole, STUDENTS_PATH } from '../monitoring';
 import { RequestProgress } from './request-progress';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 const STATUS_TONE: Readonly<Record<LinkRequestStatus, Tone>> = {
   pending: 'warning',
@@ -39,6 +40,8 @@ type Field = 'name' | 'contact';
 @Component({
   selector: 'app-link-requests',
   imports: [
+    Select,
+    SelectOption,
     ReactiveFormsModule,
     RouterLink,
     TranslocoDirective,
@@ -95,7 +98,11 @@ export class LinkRequests {
   protected error(name: Field): 'required' | 'pattern' | null {
     const control = this.form.controls[name];
     if (!control.touched) return null;
-    return control.hasError('required') ? 'required' : control.hasError('pattern') ? 'pattern' : null;
+    return control.hasError('required')
+      ? 'required'
+      : control.hasError('pattern')
+        ? 'pattern'
+        : null;
   }
 
   protected send(): void {

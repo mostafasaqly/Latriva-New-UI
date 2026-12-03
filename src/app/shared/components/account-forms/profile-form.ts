@@ -5,6 +5,7 @@ import { AuthService } from '@core/auth/auth.service';
 import { GRADES, StudentSettingsService } from '@core/data/student-settings.service';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 /**
  * Name and email (plus the grade for students, `[withGrade]`), saved together. Used by the
@@ -12,7 +13,7 @@ import { Icon } from '@shared/components/icon/icon';
  */
 @Component({
   selector: 'app-profile-form',
-  imports: [ReactiveFormsModule, TranslocoDirective, Button, Icon],
+  imports: [Select, SelectOption, ReactiveFormsModule, TranslocoDirective, Button, Icon],
   templateUrl: './profile-form.html',
   styleUrl: './settings-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

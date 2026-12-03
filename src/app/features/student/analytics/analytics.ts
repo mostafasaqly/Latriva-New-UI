@@ -109,15 +109,17 @@ export class Analytics {
   }
 
   /** Value and change of a KPI as display text. */
-  protected kpiText(kpi: Kpi, t: Translate): { value: string; delta: string } {
+  protected kpiText(kpi: Kpi, t: Translate): { value: string; delta: string; trend: string[] } {
     if (kpi.key === 'studyTime') {
       return {
         value: t('duration', split(kpi.value)),
+        trend: kpi.trend.map((v) => t('duration', split(v))),
         delta: t('delta.studyTime', { value: t('duration', split(kpi.delta)) }),
       };
     }
     return {
       value: kpi.key === 'accuracy' ? `${kpi.value}%` : String(kpi.value),
+      trend: kpi.trend.map((v) => (kpi.key === 'accuracy' ? `${v}%` : String(v))),
       delta: t('delta.' + kpi.key, { value: kpi.delta }),
     };
   }

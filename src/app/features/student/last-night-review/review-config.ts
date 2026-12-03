@@ -6,11 +6,12 @@ import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
 import { Segmented, SegmentedItem } from '@shared/components/segmented/segmented';
 import { injectPlural } from '@shared/utils/plural';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 /** Settings card: book, review language, chapters, and the button that makes the sheet. */
 @Component({
   selector: 'app-review-config',
-  imports: [TranslocoDirective, Button, Icon, Segmented],
+  imports: [Select, SelectOption, TranslocoDirective, Button, Icon, Segmented],
   templateUrl: './review-config.html',
   styleUrl: './review-config.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

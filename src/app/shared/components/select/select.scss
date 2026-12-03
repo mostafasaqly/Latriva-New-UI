@@ -1,0 +1,127 @@
+@use 'mixins' as mx;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* ---------- trigger (looks like `.input`) ---------- */
+.trigger {
+  @include mx.type(sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-block: var(--select-padding-block, 12px);
+  padding-inline: 16px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-border-strong);
+  }
+
+  &:focus-visible,
+  :host(.is-open) & {
+    border-color: transparent;
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-primary-accent);
+  }
+
+  &:disabled {
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+
+  :host(.is-invalid) & {
+    border-color: var(--color-danger);
+  }
+}
+
+.trigger__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.is-placeholder {
+    color: var(--color-text-subtle);
+  }
+}
+
+.trigger__icon {
+  flex: none;
+  color: var(--color-text-subtle);
+  transition: transform var(--duration-fast) var(--ease-standard);
+
+  :host(.is-open) & {
+    transform: rotate(180deg);
+  }
+}
+
+/* Inline: small pill for toolbars. */
+:host(.select--inline) {
+  display: inline-block;
+
+  .trigger {
+    @include mx.type(xs, medium);
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-input);
+    color: var(--color-text-strong);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-muted);
+    }
+  }
+}
+
+/* ---------- list (top layer popover) ---------- */
+.list {
+  position: fixed;
+  inset: auto;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevated);
+  color: var(--color-text);
+  display: none;
+
+  :host(.is-open) & {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    animation: list-in var(--duration-fast) var(--ease-standard);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+@keyframes list-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list {
+    animation: none;
+  }
+}

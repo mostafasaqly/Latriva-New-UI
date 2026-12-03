@@ -19,22 +19,17 @@
       </div>
     </div>
     <div class="field field--grade">
-      <label class="label field__label" for="monitor-grade">{{ t('overview.filters.grade') }}</label>
-      <div class="select-field">
-        <select
-          id="monitor-grade"
-          class="input select"
-          (change)="setGrade($any($event.target).value)"
-        >
-          <option value="" [selected]="grade() === null">{{ t('overview.filters.allGrades') }}</option>
-          @for (value of grades(); track value) {
-            <option [value]="value" [selected]="value === grade()">
-              {{ t('grade', { grade: value }) }}
-            </option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="14" />
-      </div>
+      <label class="label field__label" for="monitor-grade">{{
+        t('overview.filters.grade')
+      }}</label>
+      <app-select inputId="monitor-grade" [value]="grade() ?? ''" (valueChange)="setGrade($event)">
+        <app-option value="">{{ t('overview.filters.allGrades') }}</app-option>
+        @for (value of grades(); track value) {
+          <app-option [value]="value">
+            {{ t('grade', { grade: value }) }}
+          </app-option>
+        }
+      </app-select>
     </div>
     <div class="field">
       <span class="label field__label" id="monitor-status">
@@ -57,7 +52,11 @@
     <header class="block__head">
       <h2 class="section-title" id="students-title">{{ t('overview.list.' + role) }}</h2>
       <p class="block__count" aria-live="polite">
-        {{ t('overview.count.' + role + '.' + plural(filtered().length), { count: filtered().length }) }}
+        {{
+          t('overview.count.' + role + '.' + plural(filtered().length), {
+            count: filtered().length,
+          })
+        }}
       </p>
     </header>
 

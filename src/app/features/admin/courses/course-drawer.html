@@ -25,31 +25,31 @@
         <div class="row">
           <div>
             <label class="label" for="course-grade">{{ t('courses.grade') }}</label>
-            <div class="select-field">
-              <select id="course-grade" class="input" formControlName="grade">
-                @for (g of grades; track g) {
-                  <option [ngValue]="g">{{ t('courses.gradeValue', { grade: g }) }}</option>
-                }
-              </select>
-              <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-            </div>
+            <app-select inputId="course-grade" formControlName="grade">
+              @for (g of grades; track g) {
+                <app-option [value]="g">{{ t('courses.gradeValue', { grade: g }) }}</app-option>
+              }
+            </app-select>
           </div>
           <div>
             <label class="label" for="course-subject">{{ t('courseDrawer.subject') }}</label>
-            <div class="select-field">
-              <select id="course-subject" class="input" formControlName="subject">
-                @for (s of subjects; track s) {
-                  <option [value]="s">{{ t('courses.subjects.' + s) }}</option>
-                }
-              </select>
-              <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-            </div>
+            <app-select inputId="course-subject" formControlName="subject">
+              @for (s of subjects; track s) {
+                <app-option [value]="s">{{ t('courses.subjects.' + s) }}</app-option>
+              }
+            </app-select>
           </div>
         </div>
 
         <div>
           <label class="label" for="course-description">{{ t('courseDrawer.description') }}</label>
-          <textarea id="course-description" class="input" rows="4" maxlength="500" formControlName="description"></textarea>
+          <textarea
+            id="course-description"
+            class="input"
+            rows="4"
+            maxlength="500"
+            formControlName="description"
+          ></textarea>
         </div>
 
         <fieldset class="books">
@@ -85,7 +85,9 @@
           {{ isNew() ? t('courseDrawer.create') : t('common.save') }}
         </button>
       }
-      <button appButton type="button" variant="outline" (click)="close()">{{ t('common.cancel') }}</button>
+      <button appButton type="button" variant="outline" (click)="close()">
+        {{ t('common.cancel') }}
+      </button>
     </div>
   </app-drawer>
 </ng-container>

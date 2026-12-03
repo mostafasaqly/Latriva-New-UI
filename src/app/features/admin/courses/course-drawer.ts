@@ -17,7 +17,7 @@ import { Course, GRADES, Subject, SUBJECTS } from '@core/data/admin/admin.models
 import { AdminCatalogService } from '@core/data/admin/admin-catalog.service';
 import { Button } from '@shared/components/button/button';
 import { Drawer } from '@shared/components/drawer/drawer';
-import { Icon } from '@shared/components/icon/icon';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 /**
  * Stitch "Admin Edit Course Drawer" (also used to create a course): name, grade, subject,
@@ -25,7 +25,7 @@ import { Icon } from '@shared/components/icon/icon';
  */
 @Component({
   selector: 'app-course-drawer',
-  imports: [ReactiveFormsModule, TranslocoDirective, Button, Drawer, Icon],
+  imports: [Select, SelectOption, ReactiveFormsModule, TranslocoDirective, Button, Drawer],
   providers: [provideTranslocoScope('admin')],
   templateUrl: './course-drawer.html',
   styleUrl: './course-drawer.scss',
@@ -73,7 +73,13 @@ export class CourseDrawer {
       description: course?.description ?? '',
     });
     this.bookIds.set(
-      new Set(course ? this.books().filter((b) => b.courseId === course.id).map((b) => b.id) : []),
+      new Set(
+        course
+          ? this.books()
+              .filter((b) => b.courseId === course.id)
+              .map((b) => b.id)
+          : [],
+      ),
     );
   }
 

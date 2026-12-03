@@ -55,27 +55,21 @@
     </div>
     <div class="filters__field">
       <label class="label" for="payments-status">{{ t('payments.columns.status') }}</label>
-      <div class="select-field">
-        <select id="payments-status" class="input" (change)="status.set($any($event.target).value)">
-          <option value="" [selected]="!status()">{{ t('common.allStatuses') }}</option>
-          @for (s of statuses; track s) {
-            <option [value]="s" [selected]="status() === s">{{ t('payments.statuses.' + s) }}</option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select inputId="payments-status" [value]="status()" (valueChange)="status.set($event)">
+        <app-option value="">{{ t('common.allStatuses') }}</app-option>
+        @for (s of statuses; track s) {
+          <app-option [value]="s">{{ t('payments.statuses.' + s) }}</app-option>
+        }
+      </app-select>
     </div>
     <div class="filters__field">
       <label class="label" for="payments-method">{{ t('payments.columns.method') }}</label>
-      <div class="select-field">
-        <select id="payments-method" class="input" (change)="method.set($any($event.target).value)">
-          <option value="" [selected]="!method()">{{ t('payments.allMethods') }}</option>
-          @for (m of methods; track m) {
-            <option [value]="m" [selected]="method() === m">{{ t('payments.methods.' + m) }}</option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select inputId="payments-method" [value]="method()" (valueChange)="method.set($event)">
+        <app-option value="">{{ t('payments.allMethods') }}</app-option>
+        @for (m of methods; track m) {
+          <app-option [value]="m">{{ t('payments.methods.' + m) }}</app-option>
+        }
+      </app-select>
     </div>
   </div>
 
@@ -105,7 +99,9 @@
                 <td>
                   <a class="tx" dir="ltr" [routerLink]="[payment.id]">{{ payment.id }}</a>
                 </td>
-                <td class="is-strong"><bdi>{{ payment.user }}</bdi></td>
+                <td class="is-strong">
+                  <bdi>{{ payment.user }}</bdi>
+                </td>
                 <td>{{ t('common.plans.' + payment.plan) }}</td>
                 <td>{{ t('payments.methods.' + payment.method) }}</td>
                 <td>{{ format.date(payment.at) }}</td>
@@ -136,7 +132,9 @@
       <div class="empty-state">
         <p>{{ t('common.noMatches') }}</p>
         @if (filtered()) {
-          <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+          <button type="button" class="link" (click)="clearFilters()">
+            {{ t('common.clearFilters') }}
+          </button>
         }
       </div>
     }

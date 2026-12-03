@@ -5,18 +5,18 @@ import { ROLE_HOME } from '@core/auth/role';
 import { QuizService } from '@core/data/quiz.service';
 import { Priority, PRIORITIES, WeakChapter } from '@core/data/weak-chapters.models';
 import { WeakChaptersService } from '@core/data/weak-chapters.service';
-import { Icon } from '@shared/components/icon/icon';
 import { Segmented, SegmentedItem } from '@shared/components/segmented/segmented';
 import { StatCard } from '@shared/components/stat-card/stat-card';
 import { injectPlural } from '@shared/utils/plural';
 import { WeakChapterCard } from './weak-chapter-card';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 const ALL = '';
 
 /** Stitch: "Weak Chapters": chapters with the most mistakes, filterable, ranked by accuracy. */
 @Component({
   selector: 'app-student-weak-chapters',
-  imports: [TranslocoDirective, Icon, Segmented, StatCard, WeakChapterCard],
+  imports: [Select, SelectOption, TranslocoDirective, Segmented, StatCard, WeakChapterCard],
   providers: [provideTranslocoScope('student')],
   templateUrl: './weak-chapters.html',
   styleUrl: './weak-chapters.scss',

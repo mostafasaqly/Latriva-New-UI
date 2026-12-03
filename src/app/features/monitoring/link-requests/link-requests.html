@@ -33,7 +33,9 @@
         </div>
 
         <div class="field">
-          <label class="label" for="request-contact">{{ t('requests.form.contact.' + role) }}</label>
+          <label class="label" for="request-contact">{{
+            t('requests.form.contact.' + role)
+          }}</label>
           <input
             id="request-contact"
             class="input"
@@ -53,14 +55,11 @@
 
         <div class="field">
           <label class="label" for="request-target">{{ t('requests.form.target.' + role) }}</label>
-          <div class="select-field">
-            <select id="request-target" class="input" formControlName="target">
-              @for (target of targets; track target) {
-                <option [value]="target">{{ targetLabel(target, t) }}</option>
-              }
-            </select>
-            <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-          </div>
+          <app-select inputId="request-target" formControlName="target">
+            @for (target of targets; track target) {
+              <app-option [value]="target">{{ targetLabel(target, t) }}</app-option>
+            }
+          </app-select>
         </div>
       </div>
 
@@ -116,9 +115,12 @@
           <div class="request__head">
             <app-avatar [name]="request.name" [size]="40" />
             <div class="request__id">
-              <h3 class="request__name"><bdi>{{ request.name }}</bdi></h3>
+              <h3 class="request__name">
+                <bdi>{{ request.name }}</bdi>
+              </h3>
               <p class="request__meta">
-                <bdi>{{ targetLabel(request.target, t) }}</bdi> · <bdi dir="ltr">{{ request.contact }}</bdi>
+                <bdi>{{ targetLabel(request.target, t) }}</bdi> ·
+                <bdi dir="ltr">{{ request.contact }}</bdi>
               </p>
             </div>
             <div class="request__status">

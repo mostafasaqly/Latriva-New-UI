@@ -19,6 +19,7 @@ import { Icon } from '@shared/components/icon/icon';
 import { Tabs } from '@shared/components/tabs/tabs';
 import { RelativeTimePipe } from '@shared/pipes/relative-time.pipe';
 import { injectPlural } from '@shared/utils/plural';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 const KINDS: readonly AdminRequestKind[] = ['parent', 'teacher'];
 
@@ -29,6 +30,8 @@ const KINDS: readonly AdminRequestKind[] = ['parent', 'teacher'];
 @Component({
   selector: 'app-admin-link-requests',
   imports: [
+    Select,
+    SelectOption,
     FormsModule,
     TranslocoDirective,
     Avatar,

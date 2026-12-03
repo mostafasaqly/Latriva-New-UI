@@ -17,7 +17,12 @@
     (valueChange)="setFilter('role', $event)"
   />
 
-  <div id="users-panel" role="tabpanel" class="panel" [attr.aria-labelledby]="'users-panel-tab-' + role()">
+  <div
+    id="users-panel"
+    role="tabpanel"
+    class="panel"
+    [attr.aria-labelledby]="'users-panel-tab-' + role()"
+  >
     <!-- Filters -->
     <div class="card filters">
       <div class="filters__field filters__field--wide">
@@ -37,27 +42,29 @@
       </div>
       <div class="filters__field">
         <label class="label" for="users-status">{{ t('users.status') }}</label>
-        <div class="select-field">
-          <select id="users-status" class="input" (change)="setFilter('status', $any($event.target).value)">
-            <option value="" [selected]="!status()">{{ t('common.allStatuses') }}</option>
-            @for (s of statuses; track s) {
-              <option [value]="s" [selected]="status() === s">{{ t('common.userStatus.' + s) }}</option>
-            }
-          </select>
-          <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-        </div>
+        <app-select
+          inputId="users-status"
+          [value]="status() ?? ''"
+          (valueChange)="setFilter('status', $event)"
+        >
+          <app-option value="">{{ t('common.allStatuses') }}</app-option>
+          @for (s of statuses; track s) {
+            <app-option [value]="s">{{ t('common.userStatus.' + s) }}</app-option>
+          }
+        </app-select>
       </div>
       <div class="filters__field">
         <label class="label" for="users-plan">{{ t('users.plan') }}</label>
-        <div class="select-field">
-          <select id="users-plan" class="input" (change)="setFilter('plan', $any($event.target).value)">
-            <option value="" [selected]="!plan()">{{ t('users.allPlans') }}</option>
-            @for (p of plans; track p) {
-              <option [value]="p" [selected]="plan() === p">{{ t('common.plans.' + p) }}</option>
-            }
-          </select>
-          <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-        </div>
+        <app-select
+          inputId="users-plan"
+          [value]="plan() ?? ''"
+          (valueChange)="setFilter('plan', $event)"
+        >
+          <app-option value="">{{ t('users.allPlans') }}</app-option>
+          @for (p of plans; track p) {
+            <app-option [value]="p">{{ t('common.plans.' + p) }}</app-option>
+          }
+        </app-select>
       </div>
     </div>
 
@@ -86,7 +93,9 @@
                     <div class="who">
                       <app-avatar [name]="user.name" [size]="36" />
                       <div>
-                        <p class="who__name"><bdi>{{ user.name }}</bdi></p>
+                        <p class="who__name">
+                          <bdi>{{ user.name }}</bdi>
+                        </p>
                         <p class="who__meta" dir="ltr">{{ user.email }}</p>
                       </div>
                     </div>
@@ -131,7 +140,9 @@
                           (click)="askDeactivate(user)"
                         >
                           <app-icon name="power" [size]="14" />
-                          <span class="visually-hidden">{{ t('users.deactivate') }}: {{ user.name }}</span>
+                          <span class="visually-hidden"
+                            >{{ t('users.deactivate') }}: {{ user.name }}</span
+                          >
                         </button>
                       } @else {
                         <button
@@ -157,7 +168,9 @@
         <div class="empty-state">
           <p>{{ filtered() ? t('common.noMatches') : t('users.empty') }}</p>
           @if (filtered()) {
-            <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+            <button type="button" class="link" (click)="clearFilters()">
+              {{ t('common.clearFilters') }}
+            </button>
           }
         </div>
       }

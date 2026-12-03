@@ -165,6 +165,8 @@ Recorded here so later pages reuse them instead of rebuilding.
 | Icons activity, upload, megaphone, power, dollar, user-plus, chevron-up; tokens `--color-chart-muted`, `--color-plan-*` | admin |
 | `core/data/admin`: models, `stored()` (localStorage signal), mock seed, `AdminUsersService`, `AdminCatalogService`, `AdminBillingService`, `AdminRequestsService`, `AdminSettingsService` (+ specs) | admin pages |
 | Sidebar card for admin (“Add a user” → `/admin/users/new`) | admin shell |
+| `app-select` + `app-option` (`shared/components/select`): the only dropdown in the app — replaces every native `<select>`. Select-only combobox (arrows, Home/End, Enter/Space, Escape, Tab, type-ahead), list in the top layer (not clipped by drawers / dialogs, flips above near the bottom, RTL-aligned), works with `formControlName` / `ngModel` or `[value]` + `(valueChange)`, `variant="inline"` for toolbars, `--select-padding-block` for shorter fields | every form and filter |
+| Chart hover values: shared `chart-tip` mixin (dark pill); bar chart (label · value), line chart (date · value), donut (segment figure and label in the middle), sparkline (nearest point, `labels` for formatted text) | every chart |
 
 ## Notes / differences kept on purpose
 - **Sign Up — mobile/tablet (≤ 900px):** Stitch stacks the full brand panel above the form, which pushes the form off the first screen. We hide the brand panel at ≤ 900px and show the form first.
@@ -236,3 +238,4 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Admin Subscriptions:** plan limits left empty mean unlimited; prices and the recommended plan save together (“Save pricing”), and the MRR figures follow. Cancel asks first; Reactivate sets a new renewal date. KPI cards use the shared stat card (with icons).
 - **Admin Payments:** the first KPI is “Revenue, last 30 days” (Stitch: “this month”, which would read $0 early in a month with relative mock dates). Refund only for paid payments (confirm); the receipt downloads as a text file until the API exists. Processing fee = 2.9% + $0.30.
 - **Admin Settings:** platform form validates email and URL; preferences save on change; language segmented switches the UI language; security reuses the shared password form.
+- **All roles — full width:** the shell content is no longer capped at 1280px (nor Link Requests 1040px / Last Night Review 1152px): pages fill wide screens and adapt with container queries. Reading widths stay where they help (chat messages, flashcards, quiz question).

@@ -8,6 +8,7 @@ import { Segmented, SegmentedItem } from '@shared/components/segmented/segmented
 import { injectPlural } from '@shared/utils/plural';
 import { injectMonitorRole, STATUS_FILTERS, StatusFilter, STUDENTS_PATH } from '../monitoring';
 import { StudentCard } from './student-card';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 type Translate = (key: string, params?: Record<string, unknown>) => string;
 
@@ -18,7 +19,7 @@ type Translate = (key: string, params?: Record<string, unknown>) => string;
  */
 @Component({
   selector: 'app-student-list',
-  imports: [TranslocoDirective, Button, Icon, Segmented, StudentCard],
+  imports: [Select, SelectOption, TranslocoDirective, Button, Icon, Segmented, StudentCard],
   templateUrl: './student-list.html',
   styleUrl: './student-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,8 +59,8 @@ export class StudentList {
     return STATUS_FILTERS.map((value) => ({ value, label: t('status.' + value) }));
   }
 
-  protected setGrade(value: string): void {
-    this.grade.set(value ? Number(value) : null);
+  protected setGrade(value: unknown): void {
+    this.grade.set(value === '' || value == null ? null : Number(value));
   }
 
   protected setStatus(value: string): void {

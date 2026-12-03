@@ -53,31 +53,14 @@
   color: var(--color-text-muted);
 }
 
-.select {
-  position: relative;
-}
-
-.select__control {
-  @include mx.type(xs, medium);
+// 36px high, like the segmented control next to them.
+app-select {
+  --select-padding-block: 7px;
   min-width: 160px;
-  height: 36px;
-  padding-block: 0;
-  padding-inline: 16px 36px;
-  appearance: none;
-  cursor: pointer;
 
   @container page (width < 520px) {
     min-width: 0;
   }
-}
-
-.select__icon {
-  position: absolute;
-  inset-inline-end: 12px;
-  top: 50%;
-  color: var(--color-text-subtle);
-  transform: translateY(-50%);
-  pointer-events: none;
 }
 
 /* ---------- overview ---------- */

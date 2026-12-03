@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { provideTranslocoScope, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AdminBillingService } from '@core/data/admin/admin-billing.service';
@@ -16,7 +17,9 @@ import { Segmented } from '@shared/components/segmented/segmented';
 import { RelativeTimePipe } from '@shared/pipes/relative-time.pipe';
 import { injectPlural } from '@shared/utils/plural';
 import { Tone } from '@shared/utils/tone';
+import { filter } from 'rxjs';
 import { injectFormat, ROLE_TONE } from '../admin';
+import { Select, SelectOption } from '@shared/components/select/select';
 
 const RECENT = 6;
 
@@ -39,7 +42,13 @@ const QUICK_ACTIONS: readonly QuickAction[] = [
   { key: 'addUser', icon: 'user-plus', tone: 'primary', link: ['/admin/users/new'] },
   { key: 'uploadBook', icon: 'upload', tone: 'success', link: ['/admin/books/new'] },
   { key: 'createCourse', icon: 'plus', tone: 'primary', link: ['/admin/courses/new'] },
-  { key: 'refund', icon: 'refresh', tone: 'warning', link: ['/admin/payments'], query: { status: 'paid' } },
+  {
+    key: 'refund',
+    icon: 'refresh',
+    tone: 'warning',
+    link: ['/admin/payments'],
+    query: { status: 'paid' },
+  },
   { key: 'announce', icon: 'megaphone', tone: 'primary' },
   { key: 'export', icon: 'download', tone: 'neutral' },
 ];
@@ -50,6 +59,8 @@ export const AUDIENCES = ['all', 'student', 'teacher', 'parent'] as const;
 @Component({
   selector: 'app-admin-overview',
   imports: [
+    Select,
+    SelectOption,
     FormsModule,
     RouterLink,
     TranslocoDirective,
@@ -114,7 +125,9 @@ export class AdminOverview {
     if (!first?.value) return null;
     return {
       change: this.format.change(Math.round((this.latest() / first.value - 1) * 100)),
-      month: new Intl.DateTimeFormat(this.locale(), { month: 'short' }).format(new Date(first.month)),
+      month: new Intl.DateTimeFormat(this.locale(), { month: 'short' }).format(
+        new Date(first.month),
+      ),
     };
   });
 
@@ -122,13 +135,32 @@ export class AdminOverview {
   protected readonly distribution = computed(() => {
     const rows = this.billing.distribution();
     const total = rows.reduce((sum, r) => sum + r.users, 0) || 1;
-    return rows.map((r) => ({ ...r, share: Math.round((r.users / total) * 100), color: PLAN_COLOR[r.plan] }));
+    return rows.map((r) => ({
+      ...r,
+      share: Math.round((r.users / total) * 100),
+      color: PLAN_COLOR[r.plan],
+    }));
   });
 
-  /** Clockwise from the top, most expensive plan first (as in Stitch): free fills the rest. */
-  protected readonly segments = computed<DonutSegment[]>(() =>
-    [...this.distribution()].reverse().map((r) => ({ value: r.users, color: r.color })),
+  private readonly translationsLoaded = toSignal(
+    this.transloco.events$.pipe(filter((e) => e.type === 'translationLoadSuccess')),
   );
+
+  /**
+   * Clockwise from the top, most expensive plan first (as in Stitch): free fills the rest.
+   * Hovering a segment shows its plan, users and share in the middle of the donut.
+   */
+  protected readonly segments = computed<DonutSegment[]>(() => {
+    // Plan names: read again when the language changes and once its admin texts have loaded.
+    this.language();
+    this.translationsLoaded();
+    return [...this.distribution()].reverse().map((r) => ({
+      value: r.users,
+      color: r.color,
+      label: `${this.transloco.translate(`admin.common.plans.${r.plan}`)} · ${r.share}%`,
+      display: this.format.number(r.users),
+    }));
+  });
 
   protected readonly paying = computed(() => 100 - (this.distribution()[0]?.share ?? 0));
 

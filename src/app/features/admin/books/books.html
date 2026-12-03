@@ -22,27 +22,25 @@
     </div>
     <div class="filters__field">
       <label class="label" for="books-course">{{ t('books.course') }}</label>
-      <div class="select-field">
-        <select id="books-course" class="input" [ngModel]="course()" (ngModelChange)="course.set($event)">
-          <option value="">{{ t('books.allCourses') }}</option>
-          @for (c of courses(); track c.id) {
-            <option [value]="c.id">{{ c.name }}</option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select inputId="books-course" [value]="course()" (valueChange)="course.set($event)">
+        <app-option value="">{{ t('books.allCourses') }}</app-option>
+        @for (c of courses(); track c.id) {
+          <app-option [value]="c.id">{{ c.name }}</app-option>
+        }
+      </app-select>
     </div>
     <div class="filters__field">
       <label class="label" for="books-file">{{ t('books.fileStatus') }}</label>
-      <div class="select-field">
-        <select id="books-file" class="input" [ngModel]="fileStatus()" (ngModelChange)="fileStatus.set($event)">
-          <option value="">{{ t('books.allFiles') }}</option>
-          @for (s of fileStatuses; track s) {
-            <option [value]="s">{{ t('books.files.' + s) }}</option>
-          }
-        </select>
-        <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-      </div>
+      <app-select
+        inputId="books-file"
+        [value]="fileStatus()"
+        (valueChange)="fileStatus.set($event)"
+      >
+        <app-option value="">{{ t('books.allFiles') }}</app-option>
+        @for (s of fileStatuses; track s) {
+          <app-option [value]="s">{{ t('books.files.' + s) }}</app-option>
+        }
+      </app-select>
     </div>
     <a appButton class="filters__action" routerLink="new">
       <app-icon name="plus" [size]="16" />
@@ -76,7 +74,9 @@
                       <app-icon name="book-open" [size]="16" />
                     </span>
                     <div>
-                      <p class="who__name book-title"><bdi>{{ book.title }}</bdi></p>
+                      <p class="who__name book-title">
+                        <bdi>{{ book.title }}</bdi>
+                      </p>
                       <p class="who__meta" dir="ltr">{{ book.file || t('common.none') }}</p>
                     </div>
                   </div>
@@ -89,7 +89,9 @@
                   }
                 </td>
                 <td class="is-strong">{{ book.chapters.length }}</td>
-                <td class="is-strong">{{ book.price ? format.money(book.price) : t('common.free') }}</td>
+                <td class="is-strong">
+                  {{ book.price ? format.money(book.price) : t('common.free') }}
+                </td>
                 <td>
                   <span class="chip" [class]="'tone-' + fileTone[book.fileStatus]">
                     {{ t('books.files.' + book.fileStatus) }}
@@ -97,7 +99,11 @@
                 </td>
                 <td class="is-end">
                   <div class="row-actions">
-                    <a class="row-action row-action--primary" [routerLink]="[book.id]" [title]="t('common.edit')">
+                    <a
+                      class="row-action row-action--primary"
+                      [routerLink]="[book.id]"
+                      [title]="t('common.edit')"
+                    >
                       <app-icon name="pencil" [size]="14" />
                       <span class="visually-hidden">{{ t('common.edit') }}: {{ book.title }}</span>
                     </a>
@@ -108,7 +114,9 @@
                       (click)="askDelete(book)"
                     >
                       <app-icon name="trash" [size]="14" />
-                      <span class="visually-hidden">{{ t('common.delete') }}: {{ book.title }}</span>
+                      <span class="visually-hidden"
+                        >{{ t('common.delete') }}: {{ book.title }}</span
+                      >
                     </button>
                   </div>
                 </td>
@@ -121,7 +129,9 @@
       <div class="empty-state">
         <p>{{ filtered() ? t('common.noMatches') : t('books.empty') }}</p>
         @if (filtered()) {
-          <button type="button" class="link" (click)="clearFilters()">{{ t('common.clearFilters') }}</button>
+          <button type="button" class="link" (click)="clearFilters()">
+            {{ t('common.clearFilters') }}
+          </button>
         }
       </div>
     }

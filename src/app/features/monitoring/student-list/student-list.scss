@@ -51,19 +51,19 @@
   pointer-events: none;
 }
 
-.search__input,
-.select {
+.search__input {
   @include mx.type(sm);
   height: 40px;
   padding-block: 0;
 }
 
-.search__input {
-  padding-inline: 36px 12px;
+// Same 40px height as the search field.
+app-select {
+  --select-padding-block: 9px;
 }
 
-.select {
-  padding-inline-start: 12px;
+.search__input {
+  padding-inline: 36px 12px;
 }
 
 .status-filter {

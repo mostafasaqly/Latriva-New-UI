@@ -36,47 +36,47 @@
             (input)="emailTaken.set(false)"
           />
           @if (error('email'); as kind) {
-            <p class="field-error" id="user-email-error">{{ t('userDrawer.errors.email.' + kind) }}</p>
+            <p class="field-error" id="user-email-error">
+              {{ t('userDrawer.errors.email.' + kind) }}
+            </p>
           }
         </div>
         <div>
           <label class="label" for="user-phone">{{ t('userDrawer.fields.phone') }}</label>
-          <input id="user-phone" class="input" type="tel" dir="ltr" formControlName="phone" autocomplete="off" />
+          <input
+            id="user-phone"
+            class="input"
+            type="tel"
+            dir="ltr"
+            formControlName="phone"
+            autocomplete="off"
+          />
         </div>
         <div class="form__row">
           <div>
             <label class="label" for="user-role">{{ t('userDrawer.fields.role') }}</label>
-            <div class="select-field">
-              <select id="user-role" class="input" formControlName="role">
-                @for (r of roles; track r) {
-                  <option [value]="r">{{ t('common.roles.' + r) }}</option>
-                }
-              </select>
-              <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-            </div>
+            <app-select inputId="user-role" formControlName="role">
+              @for (r of roles; track r) {
+                <app-option [value]="r">{{ t('common.roles.' + r) }}</app-option>
+              }
+            </app-select>
           </div>
           <div>
             <label class="label" for="user-plan">{{ t('userDrawer.fields.plan') }}</label>
-            <div class="select-field">
-              <select id="user-plan" class="input" formControlName="plan">
-                @for (p of plans; track p) {
-                  <option [value]="p">{{ t('common.plans.' + p) }}</option>
-                }
-              </select>
-              <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-            </div>
+            <app-select inputId="user-plan" formControlName="plan">
+              @for (p of plans; track p) {
+                <app-option [value]="p">{{ t('common.plans.' + p) }}</app-option>
+              }
+            </app-select>
           </div>
         </div>
         <div>
           <label class="label" for="user-status">{{ t('userDrawer.fields.status') }}</label>
-          <div class="select-field">
-            <select id="user-status" class="input" formControlName="status">
-              @for (s of statuses; track s) {
-                <option [value]="s">{{ t('common.userStatus.' + s) }}</option>
-              }
-            </select>
-            <app-icon class="select-field__icon" name="chevron-down" [size]="16" />
-          </div>
+          <app-select inputId="user-status" formControlName="status">
+            @for (s of statuses; track s) {
+              <app-option [value]="s">{{ t('common.userStatus.' + s) }}</app-option>
+            }
+          </app-select>
         </div>
       </form>
     } @else if (user(); as user) {
@@ -84,7 +84,9 @@
       <div class="profile">
         <app-avatar [name]="user.name" [size]="64" />
         <div>
-          <p class="profile__name"><bdi>{{ user.name }}</bdi></p>
+          <p class="profile__name">
+            <bdi>{{ user.name }}</bdi>
+          </p>
           <p class="profile__role">{{ t('common.roles.' + user.role) }}</p>
           <span class="chip" [class]="'tone-' + statusTone[user.status]">
             {{ t('common.userStatus.' + user.status) }}
@@ -168,7 +170,12 @@
       } @else if (user(); as user) {
         <button appButton type="button" (click)="edit()">{{ t('common.edit') }}</button>
         @if (user.status === 'active') {
-          <button appButton type="button" variant="outline-danger" (click)="deactivateOpen.set(true)">
+          <button
+            appButton
+            type="button"
+            variant="outline-danger"
+            (click)="deactivateOpen.set(true)"
+          >
             {{ t('users.deactivate') }}
           </button>
         } @else {

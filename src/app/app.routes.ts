@@ -38,6 +38,26 @@ export const routes: Routes = [
   },
 
   {
+    path: 'access-denied',
+    data: { titleKey: 'titles.accessDenied', kind: 'forbidden' },
+    loadComponent: () => import('@features/status/status-page').then((m) => m.StatusPage),
+  },
+  {
+    path: 'subscription-expired',
+    data: { titleKey: 'titles.subscriptionExpired', kind: 'expired' },
+    loadComponent: () => import('@features/status/status-page').then((m) => m.StatusPage),
+  },
+  {
+    path: 'error',
+    data: { titleKey: 'titles.serverError', kind: 'server' },
+    loadComponent: () => import('@features/status/status-page').then((m) => m.StatusPage),
+  },
+  {
+    path: 'offline',
+    data: { titleKey: 'titles.offline', kind: 'offline' },
+    loadComponent: () => import('@features/status/status-page').then((m) => m.StatusPage),
+  },
+  {
     path: 'terms',
     data: { titleKey: 'titles.terms' },
     loadComponent: () => import('@features/shared-pages/terms').then((m) => m.Terms),

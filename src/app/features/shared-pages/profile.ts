@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ToastService } from '@shared/components/toast/toast.service';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
 import { Avatar } from '@shared/components/avatar/avatar';
@@ -20,12 +21,12 @@ import { Icon } from '@shared/components/icon/icon';
         <h2 class="card__title">{{ t('details') }}</h2>
         <div class="two"><div><label class="label" for="pf-n">{{ t('name') }}</label><input id="pf-n" class="input" [value]="name()" (input)="name.set($any($event.target).value)" /></div>
           <div><label class="label" for="pf-e">{{ t('email') }}</label><input id="pf-e" class="input" type="email" [value]="auth.user()?.email" disabled /></div></div>
-        <div class="cp-row"><button appButton type="submit" [disabled]="!name().trim()"><app-icon name="check" [size]="16" />{{ t('save') }}</button>@if (saved()) { <span class="chip tone-success" role="status">{{ t('saved') }}</span> }</div>
+        <div class="cp-row"><button appButton type="submit" [disabled]="!name().trim()"><app-icon name="check" [size]="16" />{{ t('save') }}</button></div>
       </form></div>
-      <form class="card cp-card" (submit)="$event.preventDefault(); pwd.value = ''; pwdSaved.set(true)">
+      <form class="card cp-card" (submit)="$event.preventDefault(); pwd.value = ''; toast.saved()">
         <h2 class="card__title">{{ t('password') }}</h2>
         <div><label class="label" for="pf-p">{{ t('newPassword') }}</label><input #pwd id="pf-p" class="input" type="password" minlength="8" autocomplete="new-password" required /></div>
-        <div class="cp-row"><button appButton variant="outline" type="submit">{{ t('update') }}</button>@if (pwdSaved()) { <span class="chip tone-success" role="status">{{ t('saved') }}</span> }</div>
+        <div class="cp-row"><button appButton variant="outline" type="submit">{{ t('update') }}</button></div>
       </form></div>
     </ng-container>`,
   styles: `
@@ -35,8 +36,8 @@ import { Icon } from '@shared/components/icon/icon';
   `,
 })
 export class Profile {
+  protected readonly toast = inject(ToastService);
   protected readonly auth = inject(AuthService);
   protected readonly name = signal(this.auth.user()?.name ?? '');
-  protected readonly saved = signal(false); protected readonly pwdSaved = signal(false);
-  protected save(): void { this.auth.updateProfile({ name: this.name().trim(), email: this.auth.user()?.email ?? '' }); this.saved.set(true); }
+  protected save(): void { this.auth.updateProfile({ name: this.name().trim(), email: this.auth.user()?.email ?? '' }); this.toast.saved(); }
 }

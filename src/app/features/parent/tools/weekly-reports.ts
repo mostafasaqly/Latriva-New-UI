@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Avatar } from '@shared/components/avatar/avatar';
 import { Button } from '@shared/components/button/button';
@@ -18,7 +19,7 @@ const ICON = { excelling: 'check-circle', onTrack: 'trending-up', attention: 'al
 /** Stitch: "Weekly Reports": automated summaries of each child's study time, accuracy and focus areas. */
 @Component({
   selector: 'app-parent-weekly-reports',
-  imports: [Avatar, Button, Icon, Select, SelectOption, StatCard, TranslocoDirective],
+  imports: [RouterLink, Avatar, Button, Icon, Select, SelectOption, StatCard, TranslocoDirective],
   providers: [provideTranslocoScope('parent')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -40,7 +41,7 @@ const ICON = { excelling: 'check-circle', onTrack: 'trending-up', attention: 'al
           <li class="card cp-card">
             <div class="cp-row wrap"><app-avatar [name]="k.name" /><div class="cp-row__main"><p class="cp-row"><strong class="cp-title">{{ k.name }}</strong><span class="cp-meta">{{ t('grade', { n: k.grade }) }}</span><span class="chip" [class]="'tone-' + tone[k.status]"><app-icon [name]="icon[k.status]" [size]="14" />{{ t('status.' + k.status) }}</span></p>
               <p class="cp-meta stats"><span><app-icon name="target" [size]="14" /><strong>{{ k.acc }}%</strong> {{ t('accuracyShort') }}</span><span><app-icon name="clock" [size]="14" /><strong>{{ k.time }}</strong> {{ t('studied') }}</span><span class="chip tone-warning"><app-icon name="flame" [size]="14" />{{ t('streak', { count: k.streak }) }}</span></p></div>
-              <button appButton size="sm" type="button">{{ t('view') }}</button><button appButton variant="soft" size="sm" type="button"><app-icon name="mail" [size]="16" />{{ t('send') }}</button></div>
+              <a appButton size="sm" routerLink="/parent/children">{{ t('view') }}</a><button appButton variant="soft" size="sm" type="button"><app-icon name="mail" [size]="16" />{{ t('send') }}</button></div>
             <p class="cp-row foot">@if (k.strengths.length) { <span class="cp-meta">{{ t('strengths') }}</span><span class="chip tone-success">{{ k.strengths.join(' & ') }}</span> }<span class="cp-meta">{{ t('focus') }}</span>@for (f of k.focus; track f) { <span class="chip" [class]="k.status === 'attention' ? 'tone-danger' : 'tone-primary'">{{ f }}</span> } @empty { <strong>{{ t('none') }}</strong> }</p>
           </li>
         }

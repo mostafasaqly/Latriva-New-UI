@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
+import { Pagination } from '@shared/components/pagination/pagination';
 import { Select, SelectOption } from '@shared/components/select/select';
 
 interface Entry { who: string; role: string; action: string; target: string; ip: string; when: string; kind: string }
@@ -18,7 +19,7 @@ const TONE: Record<string, string> = { create: 'success', update: 'primary', del
 /** Stitch: "Audit Log": who changed what and when, filterable. */
 @Component({
   selector: 'app-admin-audit-log',
-  imports: [Button, Icon, Select, SelectOption, TranslocoDirective],
+  imports: [Button, Icon, Pagination, Select, SelectOption, TranslocoDirective],
   providers: [provideTranslocoScope('admin')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -26,18 +27,20 @@ const TONE: Record<string, string> = { create: 'success', update: 'primary', del
       <header class="cp-head"><div><h1 class="page-intro__title">{{ t('title') }}</h1><p class="page-intro__text">{{ t('subtitle') }}</p></div>
         <div class="cp-head__actions"><button appButton variant="outline" type="button" (click)="exportCsv()"><app-icon name="download" [size]="18" />{{ t('export') }}</button></div></header>
       <div class="filters">
-        <div class="search-field filters__field filters__field--wide"><app-icon name="search" [size]="18" /><input class="input" type="search" [placeholder]="t('search')" [attr.aria-label]="t('search')" (input)="q.set($any($event.target).value)" /></div>
-        <div class="filters__field"><span class="label" id="au-a">{{ t('action') }}</span><app-select labelledBy="au-a" [value]="action()" (valueChange)="action.set($event)"><app-option value="">{{ t('all') }}</app-option>@for (a of actions; track a) { <app-option [value]="a">{{ t('actions.' + a) }}</app-option> }</app-select></div>
+        <div class="search-field filters__field filters__field--wide"><app-icon name="search" [size]="18" /><input class="input" type="search" [placeholder]="t('search')" [attr.aria-label]="t('search')" (input)="q.set($any($event.target).value); page.set(1)" /></div>
+        <div class="filters__field"><span class="label" id="au-a">{{ t('action') }}</span><app-select labelledBy="au-a" [value]="action()" (valueChange)="action.set($event); page.set(1)"><app-option value="">{{ t('all') }}</app-option>@for (a of actions; track a) { <app-option [value]="a">{{ t('actions.' + a) }}</app-option> }</app-select></div>
       </div>
       <section class="card table-card"><div class="table-scroll"><table class="data-table"><thead><tr><th>{{ t('cols.when') }}</th><th>{{ t('cols.who') }}</th><th>{{ t('cols.action') }}</th><th>{{ t('cols.target') }}</th><th>{{ t('cols.ip') }}</th></tr></thead><tbody>
-        @for (e of shown(); track $index) { <tr><td>{{ e.when }}</td><td><strong>{{ e.who }}</strong></td><td><span class="chip" [class]="'tone-' + tone[e.action]">{{ t('actions.' + e.action) }}</span></td><td>{{ e.target }}</td><td class="cp-meta">{{ e.ip }}</td></tr> } @empty { <tr><td colspan="5" class="empty-state">{{ t('empty') }}</td></tr> }
-      </tbody></table></div></section>
+        @for (e of pageRows(); track $index) { <tr><td>{{ e.when }}</td><td><strong>{{ e.who }}</strong></td><td><span class="chip" [class]="'tone-' + tone[e.action]">{{ t('actions.' + e.action) }}</span></td><td>{{ e.target }}</td><td class="cp-meta">{{ e.ip }}</td></tr> } @empty { <tr><td colspan="5" class="empty-state">{{ t('empty') }}</td></tr> }
+      </tbody></table></div><app-pagination [total]="shown().length" [pageSize]="size" [(page)]="page" /></section>
     </ng-container>`,
   styles: ':host { display: flex; flex-direction: column; gap: 24px; container: page / inline-size; }',
 })
 export class AuditLog {
   protected readonly tone = TONE; protected readonly actions = ['create', 'update', 'delete', 'login'];
   protected readonly q = signal(''); protected readonly action = signal('');
+  protected readonly size = 5; protected readonly page = signal(1);
+  protected readonly pageRows = computed(() => this.shown().slice((this.page() - 1) * this.size, this.page() * this.size));
   protected readonly shown = computed(() => { const q = this.q().trim().toLowerCase(); return DATA.filter((e) => (!this.action() || e.action === this.action()) && (!q || (e.who + e.target).toLowerCase().includes(q))); });
   protected exportCsv(): void {
     const url = URL.createObjectURL(new Blob([['when,who,action,target,ip', ...this.shown().map((e) => [e.when, e.who, e.action, e.target, e.ip].join(','))].join('\n')], { type: 'text/csv' }));

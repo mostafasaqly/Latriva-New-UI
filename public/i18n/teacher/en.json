@@ -319,5 +319,36 @@
     "placeholder": "Type a message…",
     "send": "Send",
     "empty": "Select a conversation."
+  },
+  "classDetail": {
+    "back": "Back to classes",
+    "title": "Grade {{ grade }} · {{ subject }}",
+    "invite": "Invite code:",
+    "assignments": "Assignments",
+    "books": "Assign books",
+    "students": "Students",
+    "accuracy": "Avg. accuracy",
+    "booksCount": "Books",
+    "cols": {
+      "student": "Student",
+      "accuracy": "Accuracy",
+      "streak": "Streak"
+    },
+    "days": "{{ count }} days",
+    "notFound": "Class not found."
+  },
+  "assignmentDetail": {
+    "back": "Back to assignments",
+    "due": "Due {{ date }}",
+    "submitted": "Submitted",
+    "average": "Average score",
+    "cols": {
+      "student": "Student",
+      "status": "Status",
+      "score": "Score"
+    },
+    "pending": "Not submitted",
+    "done": "Submitted",
+    "notFound": "Assignment not found."
   }
 }

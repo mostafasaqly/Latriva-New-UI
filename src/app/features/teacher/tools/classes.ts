@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
 
-interface ClassRoom { id: number; grade: number; subject: string; students: number; accuracy: number; books: string[]; code: string }
-const CLASSES: ClassRoom[] = [
+export interface ClassRoom { id: number; grade: number; subject: string; students: number; accuracy: number; books: string[]; code: string }
+export const CLASSES: ClassRoom[] = [
   { id: 1, grade: 10, subject: 'Chemistry', students: 26, accuracy: 84, books: ['Chemistry Foundations'], code: 'CHE-10-482' },
   { id: 2, grade: 9, subject: 'Biology', students: 28, accuracy: 79, books: ['Cellular Biology', 'Human Anatomy Intro'], code: 'BIO-09-319' },
   { id: 3, grade: 8, subject: 'Mathematics', students: 24, accuracy: 72, books: ['Plane Geometry'], code: 'MAT-08-205' },
@@ -15,7 +15,7 @@ const CLASSES: ClassRoom[] = [
 /** Stitch: "Teacher Classes": class cards with size, accuracy, assigned books and invite code. */
 @Component({
   selector: 'app-teacher-classes',
-  imports: [Button, Icon, TranslocoDirective],
+  imports: [Button, Icon, RouterLink, TranslocoDirective],
   providers: [provideTranslocoScope('teacher')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -52,7 +52,7 @@ const CLASSES: ClassRoom[] = [
             </div>
             <div><p class="cp-muted">{{ t('books') }}</p><p class="books">@for (b of c.books; track b) { <span class="chip tone-primary"><app-icon name="book-open" [size]="14" />{{ b }}</span> }</p></div>
             <p class="code"><span class="cp-muted">{{ t('invite') }}</span><strong dir="ltr">{{ c.code }}</strong><button type="button" class="link copy" (click)="copy(c)"><app-icon [name]="copied() === c.id ? 'check' : 'copy'" [size]="16" />{{ copied() === c.id ? t('copied') : t('copy') }}</button></p>
-            <div class="actions"><button appButton type="button" [block]="true" (click)="open(c)">{{ t('view') }}</button><button appButton variant="soft" type="button" (click)="open(c)">{{ t('manage') }}</button></div>
+            <div class="actions"><a appButton [block]="true" [routerLink]="['/teacher/classes', c.id]">{{ t('view') }}</a><a appButton variant="soft" [routerLink]="['/teacher/classes', c.id]">{{ t('manage') }}</a></div>
           </li>
         } @empty { <li class="card cp-empty">{{ t('empty') }}</li> }
       </ul>

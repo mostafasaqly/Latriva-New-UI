@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { ToastService } from '@shared/components/toast/toast.service';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
@@ -15,8 +16,7 @@ interface Plan { id: string; price: number; students: number; ai: number; featur
   template: `
     <ng-container *transloco="let t; prefix: 'admin.plansEditor'">
       <header class="cp-head"><div><h1 class="page-intro__title">{{ t('title') }}</h1><p class="page-intro__text">{{ t('subtitle') }}</p></div>
-        <div class="cp-head__actions"><button appButton type="button" (click)="saved.set(true)"><app-icon name="check" [size]="18" />{{ t('save') }}</button></div></header>
-      @if (saved()) { <p class="chip tone-success" role="status"><app-icon name="check" [size]="14" />{{ t('saved') }}</p> }
+        <div class="cp-head__actions"><button appButton type="button" (click)="toast.saved()"><app-icon name="check" [size]="18" />{{ t('save') }}</button></div></header>
       <div class="cp-grid" style="--cp-cols: 3">
         @for (p of plans(); track p.id) {
           <section class="card cp-card" [class.is-off]="!p.active">
@@ -35,11 +35,11 @@ interface Plan { id: string; price: number; students: number; ai: number; featur
   `,
 })
 export class PlansEditor {
-  protected readonly saved = signal(false);
+  protected readonly toast = inject(ToastService);
   protected readonly plans = signal<Plan[]>([
     { id: 'free', price: 0, students: 1, ai: 10, features: ['quizzes', 'review'], popular: false, active: true },
     { id: 'premium', price: 12, students: 1, ai: 200, features: ['quizzes', 'review', 'ai', 'analytics'], popular: true, active: true },
     { id: 'family', price: 29, students: 4, ai: 800, features: ['quizzes', 'review', 'ai', 'analytics', 'parent'], popular: false, active: true },
   ]);
-  protected patch(id: string, change: Partial<Plan>): void { this.saved.set(false); this.plans.update((l) => l.map((p) => (p.id === id ? { ...p, ...change } : p))); }
+  protected patch(id: string, change: Partial<Plan>): void { this.plans.update((l) => l.map((p) => (p.id === id ? { ...p, ...change } : p))); }
 }

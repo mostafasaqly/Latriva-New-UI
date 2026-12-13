@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
+import { ConfirmService } from '@shared/components/toast/confirm.service';
+import { ToastService } from '@shared/components/toast/toast.service';
+import { provideTranslocoScope, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
 import { Select, SelectOption } from '@shared/components/select/select';
@@ -59,6 +61,13 @@ const CLASSES = ['Grade 10 - Physics A', 'Grade 11 - Chemistry B'];
   `,
 })
 export class Announcements {
+  private readonly confirm = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
+  private async ok(): Promise<boolean> {
+    const t = (k: string) => this.transloco.translate('common.confirm.' + k);
+    return this.confirm.ask({ heading: t('deleteHeading'), text: t('deleteText'), confirmLabel: t('delete'), danger: true });
+  }
   protected readonly classes = CLASSES;
   protected readonly posts = signal(POSTS);
   protected readonly target = signal('');
@@ -70,7 +79,12 @@ export class Announcements {
   protected post(): void {
     this.posts.update((all) => [{ id: Date.now(), cls: this.target() || 'All Classes', title: this.title().trim(), text: this.text().trim(), when: 'Just now', pinned: this.pin(), seen: 0, total: 28 }, ...all]);
     this.title.set(''); this.text.set(''); this.pin.set(false);
+    this.toast.saved();
   }
   protected togglePin(id: number): void { this.posts.update((all) => all.map((p) => (p.id === id ? { ...p, pinned: !p.pinned } : p))); }
-  protected remove(id: number): void { this.posts.update((all) => all.filter((p) => p.id !== id)); }
+  protected async remove(id: number): Promise<void> {
+    if (!(await this.ok())) return;
+    this.posts.update((all) => all.filter((p) => p.id !== id));
+    this.toast.deleted();
+  }
 }

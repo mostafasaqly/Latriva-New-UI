@@ -39,6 +39,11 @@ export default roleRoutes(
     // Inside the shell, not in the sidebar ("Start Quiz" stays highlighted).
     extra: [
       {
+        path: 'certificates/:id',
+        data: { titleKey: 'nav.certificates', labelKey: 'nav.certificates' },
+        loadComponent: () => import('./tools/certificate-view').then((m) => m.CertificateView),
+      },
+      {
         path: 'quiz/results',
         data: { titleKey: 'nav.quiz', labelKey: 'nav.quiz' },
         loadComponent: () => import('./quiz-results/quiz-results').then((m) => m.QuizResults),

@@ -8,8 +8,8 @@ import { Select, SelectOption } from '@shared/components/select/select';
 import { Tabs } from '@shared/components/tabs/tabs';
 
 type Status = 'active' | 'draft' | 'closed';
-interface A { id: number; title: string; kind: string; cls: string; due: string; done: number; total: number; avg: number | null; status: Status }
-const ITEMS: A[] = [
+export interface A { id: number; title: string; kind: string; cls: string; due: string; done: number; total: number; avg: number | null; status: Status }
+export const ITEMS: A[] = [
   { id: 1, title: 'Newton’s Laws of Motion Quiz', kind: 'Quiz', cls: 'Grade 10 - Physics A', due: 'Oct 24, 2025', done: 24, total: 28, avg: 86, status: 'active' },
   { id: 2, title: 'Chemical Ratios', kind: 'Homework', cls: 'Grade 11 - Chemistry B', due: 'Oct 26, 2025', done: 18, total: 30, avg: 79, status: 'active' },
   { id: 3, title: 'Quadratic Practice Sets', kind: 'Practice', cls: 'Grade 10 - Math Honors', due: 'Oct 28, 2025', done: 12, total: 25, avg: 91, status: 'active' },
@@ -17,7 +17,7 @@ const ITEMS: A[] = [
   { id: 5, title: 'Kinematics Worksheet', kind: 'Worksheet', cls: 'Grade 10 - Physics A', due: 'Oct 15, 2025', done: 28, total: 28, avg: 88, status: 'closed' },
   { id: 6, title: 'Periodic Trends', kind: 'Quiz', cls: 'Grade 11 - Chemistry B', due: 'Oct 10, 2025', done: 29, total: 30, avg: 82, status: 'closed' },
 ];
-const TONE: Record<Status, string> = { active: 'success', draft: 'warning', closed: 'neutral' };
+export const TONE: Record<Status, string> = { active: 'success', draft: 'warning', closed: 'neutral' };
 
 /** Stitch: "Teacher Assignments": homework and quizzes across classes with submissions and averages. */
 @Component({
@@ -46,7 +46,7 @@ const TONE: Record<Status, string> = { active: 'success', draft: 'warning', clos
                 <td><div class="sub"><app-progress-bar [value]="(a.done / a.total) * 100" [tone]="a.done === a.total ? 'success' : 'primary'" [label]="a.title" /><span>{{ a.done }}/{{ a.total }}</span></div></td>
                 <td class="is-strong">{{ a.avg === null ? '—' : a.avg + '%' }}</td>
                 <td><span class="chip" [class]="'tone-' + tone[a.status]">{{ t('statuses.' + a.status) }}</span></td>
-                <td class="is-end">@if (a.status === 'draft') { <a appButton size="sm" variant="ghost" routerLink="/teacher/quiz-builder">{{ t('editDraft') }}</a> } @else { <button appButton size="sm" variant="soft" type="button">{{ t('view') }}</button> }</td>
+                <td class="is-end">@if (a.status === 'draft') { <a appButton size="sm" variant="ghost" routerLink="/teacher/quiz-builder">{{ t('editDraft') }}</a> } @else { <a appButton size="sm" variant="soft" [routerLink]="['/teacher/assignments', a.id]">{{ t('view') }}</a> }</td>
               </tr>
             } @empty { <tr><td colspan="7" class="cp-empty">{{ t('empty') }}</td></tr> }
           </tbody>

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { ToastService } from '@shared/components/toast/toast.service';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
@@ -18,8 +19,7 @@ const USED: Record<string, number> = { omar: 95, layla: 60, yusuf: 30 };
   template: `
     <ng-container *transloco="let t; prefix: 'parent.time'">
       <header class="cp-head"><div><h1 class="page-intro__title">{{ t('title') }}</h1><p class="page-intro__text">{{ t('subtitle') }}</p></div>
-        <div class="cp-head__actions"><button appButton type="button" (click)="saved.set(true)"><app-icon name="check" [size]="18" />{{ t('save') }}</button></div></header>
-      @if (saved()) { <p class="chip tone-success" role="status"><app-icon name="check" [size]="14" />{{ t('saved') }}</p> }
+        <div class="cp-head__actions"><button appButton type="button" (click)="toast.saved()"><app-icon name="check" [size]="18" />{{ t('save') }}</button></div></header>
       <app-segmented [items]="seg(t, 'kids', kidKeys)" [value]="kid()" (valueChange)="kid.set($event)" />
       <div class="cp-split" style="--cp-side: 380px">
         <div class="cp-stack">
@@ -46,8 +46,9 @@ const USED: Record<string, number> = { omar: 95, layla: 60, yusuf: 30 };
   `,
 })
 export class StudyTimeControls {
+  protected readonly toast = inject(ToastService);
   protected readonly Math = Math; protected readonly seg = segments; protected readonly kidKeys = Object.keys(USED);
-  protected readonly kid = signal('omar'); protected readonly saved = signal(false);
+  protected readonly kid = signal('omar');
   protected readonly limitOn = signal(true); protected readonly quietOn = signal(true); protected readonly remind = signal(true);
   protected readonly limit = signal(120); protected readonly quizzes = signal(3); protected readonly cards = signal(20);
   protected used(): number { return USED[this.kid()]; }

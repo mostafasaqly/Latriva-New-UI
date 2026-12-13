@@ -34,6 +34,16 @@ export default roleRoutes(
     // Inside the shell, under "Students" in the sidebar.
     extra: [
       {
+        path: 'assignments/:id',
+        data: { titleKey: 'nav.assignments', labelKey: 'nav.assignments' },
+        loadComponent: () => import('./tools/assignment-details').then((m) => m.AssignmentDetails),
+      },
+      {
+        path: 'classes/:id',
+        data: { titleKey: 'nav.classes', labelKey: 'nav.classes' },
+        loadComponent: () => import('./tools/class-details').then((m) => m.ClassDetails),
+      },
+      {
         path: 'students/:id',
         data: { titleKey: 'nav.students', labelKey: 'nav.students' },
         loadComponent: () =>

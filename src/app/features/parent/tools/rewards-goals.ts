@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
+import { ToastService } from '@shared/components/toast/toast.service';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
@@ -54,6 +55,7 @@ const GOALS: Goal[] = [
   `,
 })
 export class RewardsGoals {
+  protected readonly toast = inject(ToastService);
   protected readonly goals = signal(GOALS); protected readonly adding = signal(false);
   protected readonly active = computed(() => this.goals().filter((g) => !g.done).length);
   protected readonly earned = computed(() => this.goals().filter((g) => g.done).length);

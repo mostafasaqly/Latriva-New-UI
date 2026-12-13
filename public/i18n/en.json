@@ -6,7 +6,11 @@
     "notFound": "Page not found",
     "forgotPassword": "Reset password",
     "terms": "Terms & Privacy",
-    "onboarding": "Welcome"
+    "onboarding": "Welcome",
+    "accessDenied": "Access denied",
+    "subscriptionExpired": "Plan expired",
+    "serverError": "Something went wrong",
+    "offline": "Offline"
   },
   "language": {
     "switchLabel": "العربية",
@@ -197,6 +201,49 @@
       "mismatch": "The passwords do not match.",
       "save": "Update password",
       "cancel": "Cancel"
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "toast": {
+      "close": "Dismiss"
+    },
+    "confirm": {
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "deleteHeading": "Delete this item?",
+      "deleteText": "This can’t be undone.",
+      "delete": "Delete"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "prev": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ n }}",
+      "showing": "Showing {{ from }}–{{ to }} of {{ total }}"
+    },
+    "saved": "Changes saved.",
+    "deleted": "Deleted."
+  },
+  "status": {
+    "retry": "Try again",
+    "home": "Back to my dashboard",
+    "forbidden": {
+      "title": "Access denied",
+      "text": "You don’t have permission to open this page. Switch account or go back to your dashboard."
+    },
+    "expired": {
+      "title": "Your plan has expired",
+      "text": "Renew your subscription to keep using Latriva’s study tools.",
+      "cta": "Renew plan"
+    },
+    "server": {
+      "title": "Something went wrong",
+      "text": "We couldn’t load this page. Please try again in a moment."
+    },
+    "offline": {
+      "title": "You’re offline",
+      "text": "Check your internet connection and try again."
     }
   }
 }

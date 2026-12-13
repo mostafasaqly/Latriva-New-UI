@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
+import { ConfirmService } from '@shared/components/toast/confirm.service';
+import { ToastService } from '@shared/components/toast/toast.service';
+import { provideTranslocoScope, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
 import { ProgressBar } from '@shared/components/progress-bar/progress-bar';
@@ -46,6 +48,13 @@ const DATA: Assign[] = [
   `,
 })
 export class BookAssignment {
+  private readonly confirm = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
+  private async ok(): Promise<boolean> {
+    const t = (k: string) => this.transloco.translate('common.confirm.' + k);
+    return this.confirm.ask({ heading: t('deleteHeading'), text: t('deleteText'), confirmLabel: t('delete'), danger: true });
+  }
   protected readonly cls = signal('g10');
   protected readonly items = signal(DATA);
   protected readonly shown = computed(() => this.items().filter((a) => a.cls === this.cls()));
@@ -53,6 +62,10 @@ export class BookAssignment {
     return ['g10', 'g11', 'g12'].map((value) => ({ value, label: t('classes.' + value), count: this.items().filter((a) => a.cls === value).length }));
   }
   protected more(id: number): void { this.items.update((l) => l.map((a) => (a.id === id ? { ...a, visible: Math.min(a.total, a.visible + 2) } : a))); }
-  protected unassign(id: number): void { this.items.update((l) => l.filter((a) => a.id !== id)); }
+  protected async unassign(id: number): Promise<void> {
+    if (!(await this.ok())) return;
+    this.items.update((l) => l.filter((a) => a.id !== id));
+    this.toast.deleted();
+  }
   protected assign(): void { this.items.update((l) => [...l, { id: Date.now(), cls: this.cls(), book: 'Physics Fundamentals II', subject: 'Physics', total: 10, visible: 0 }]); }
 }

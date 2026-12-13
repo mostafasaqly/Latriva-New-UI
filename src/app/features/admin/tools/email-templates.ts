@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
+import { ToastService } from '@shared/components/toast/toast.service';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
@@ -24,7 +25,7 @@ const BODY: Record<string, string> = {
           <div><label class="label" for="et-s">{{ t('subject') }}</label><input id="et-s" class="input" [value]="subject()" (input)="subject.set($any($event.target).value)" /></div>
           <div><label class="label" for="et-b">{{ t('body') }}</label><textarea id="et-b" class="input" rows="8" [value]="body()" (input)="body.set($any($event.target).value)"></textarea></div>
           <p class="cp-meta">{{ t('variables') }}</p>
-          <div class="cp-row"><button appButton variant="outline" type="button" (click)="preview.set(!preview())">{{ t('preview') }}</button><button appButton type="button" (click)="saved.set(true)"><app-icon name="check" [size]="16" />{{ t('save') }}</button>@if (saved()) { <span class="chip tone-success" role="status">{{ t('saved') }}</span> }</div>
+          <div class="cp-row"><button appButton variant="outline" type="button" (click)="preview.set(!preview())">{{ t('preview') }}</button><button appButton type="button" (click)="toast.saved()"><app-icon name="check" [size]="16" />{{ t('save') }}</button></div>
           @if (preview()) { <pre class="pv">{{ rendered() }}</pre> }
         </section>
       </div>
@@ -37,8 +38,9 @@ const BODY: Record<string, string> = {
   `,
 })
 export class EmailTemplates {
-  protected readonly keys = KEYS; protected readonly key = signal('welcome'); protected readonly preview = signal(false); protected readonly saved = signal(false);
+  protected readonly toast = inject(ToastService);
+  protected readonly keys = KEYS; protected readonly key = signal('welcome'); protected readonly preview = signal(false);
   protected readonly subject = signal('Welcome to Latriva'); protected readonly body = signal(BODY['welcome']);
   protected readonly rendered = computed(() => this.body().replace(/\{\{name\}\}/g, 'Omar').replace(/\{\{child\}\}/g, 'Layla').replace(/\{\{link\}\}/g, 'https://latriva.app/r/…').replace(/\{\{invoice\}\}/g, 'INV-2026-010'));
-  protected pick(k: string): void { this.key.set(k); this.body.set(BODY[k]); this.saved.set(false); this.preview.set(false); }
+  protected pick(k: string): void { this.key.set(k); this.body.set(BODY[k]); this.preview.set(false); }
 }

@@ -319,5 +319,36 @@
     "placeholder": "اكتب رسالة…",
     "send": "إرسال",
     "empty": "اختر محادثة."
+  },
+  "classDetail": {
+    "back": "العودة إلى الفصول",
+    "title": "الصف {{ grade }} · {{ subject }}",
+    "invite": "رمز الدعوة:",
+    "assignments": "الواجبات",
+    "books": "تعيين الكتب",
+    "students": "الطلاب",
+    "accuracy": "متوسط الدقة",
+    "booksCount": "الكتب",
+    "cols": {
+      "student": "الطالب",
+      "accuracy": "الدقة",
+      "streak": "السلسلة"
+    },
+    "days": "{{ count }} أيام",
+    "notFound": "الفصل غير موجود."
+  },
+  "assignmentDetail": {
+    "back": "العودة إلى الواجبات",
+    "due": "التسليم {{ date }}",
+    "submitted": "تم التسليم",
+    "average": "متوسط الدرجة",
+    "cols": {
+      "student": "الطالب",
+      "status": "الحالة",
+      "score": "الدرجة"
+    },
+    "pending": "لم يُسلَّم",
+    "done": "تم التسليم",
+    "notFound": "الواجب غير موجود."
   }
 }

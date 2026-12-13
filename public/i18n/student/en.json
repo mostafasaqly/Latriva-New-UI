@@ -1038,5 +1038,13 @@
       "refunded": "Refunded"
     },
     "download": "Download PDF"
+  },
+  "certView": {
+    "back": "Back to certificates",
+    "print": "Print / Save as PDF",
+    "heading": "Certificate of achievement",
+    "awardedTo": "Awarded to",
+    "for": "for completing",
+    "notFound": "Certificate not found."
   }
 }

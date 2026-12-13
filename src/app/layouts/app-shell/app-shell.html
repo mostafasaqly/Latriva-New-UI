@@ -104,7 +104,10 @@
       </div>
     </header>
 
-    <main id="main" class="content" tabindex="-1">
+    <main id="main" class="content" [class.is-loading]="navigating()" tabindex="-1">
+      @if (navigating()) {
+        <app-page-skeleton />
+      }
       <router-outlet />
     </main>
   </div>

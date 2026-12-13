@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
+import { ConfirmService } from '@shared/components/toast/confirm.service';
+import { ToastService } from '@shared/components/toast/toast.service';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
@@ -43,6 +45,7 @@ const DATA: Note[] = [
   `,
 })
 export class Notifications {
+  private readonly toast = inject(ToastService);
   protected readonly icon = ICON; protected readonly tone = TONE;
   protected readonly tab = signal<string>('all'); protected readonly items = signal(DATA);
   protected readonly unread = computed(() => this.items().filter((n) => !n.read).length);
@@ -50,5 +53,8 @@ export class Notifications {
   protected tabItems(t: (k: string) => string) { return ['all', 'unread', 'academic', 'billing', 'system'].map((value) => ({ value, label: t('tabs.' + value), count: value === 'unread' ? this.unread() : undefined })); }
   protected read(id: number): void { this.items.update((l) => l.map((n) => (n.id === id ? { ...n, read: true } : n))); }
   protected markAll(): void { this.items.update((l) => l.map((n) => ({ ...n, read: true }))); }
-  protected remove(id: number): void { this.items.update((l) => l.filter((n) => n.id !== id)); }
+  protected remove(id: number): void {
+    this.items.update((l) => l.filter((n) => n.id !== id));
+    this.toast.deleted();
+  }
 }

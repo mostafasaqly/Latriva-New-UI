@@ -48,11 +48,11 @@ const CHATS: Chat[] = [
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: 24px; container: page / inline-size; }
-    .box { display: grid; grid-template-columns: 340px 1fr; min-height: 520px; padding: 0; overflow: hidden; }
-    @container page (width < 760px) { .box { grid-template-columns: 1fr; } }
-    .side { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-inline-end: 1px solid var(--color-border-subtle); }
+    .box { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 520px; padding: 0; overflow: hidden; }
+    @container page (width < 760px) { .box { grid-template-columns: minmax(0, 1fr); min-height: 0; } .side { max-height: 280px; overflow-y: auto; border-inline-end: 0; border-block-end: 1px solid var(--color-border-subtle); } .thread { min-height: 420px; } }
+    .side { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-inline-end: 1px solid var(--color-border-subtle); }
     .list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
-    .item { display: flex; width: 100%; align-items: center; gap: 12px; padding: 10px; border: 0; border-radius: var(--radius-lg); background: transparent; text-align: start; cursor: pointer; color: inherit; }
+    .item { display: flex; width: 100%; min-width: 0; box-sizing: border-box; align-items: center; gap: 12px; padding: 10px; border: 0; border-radius: var(--radius-lg); background: transparent; text-align: start; cursor: pointer; color: inherit; }
     .item:hover, .item.is-active { background: var(--color-surface-muted); }
     .item__main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
     .line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

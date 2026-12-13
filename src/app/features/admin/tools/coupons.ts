@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, computed, signal, inject } from '@angular/core';
+import { ConfirmService } from '@shared/components/toast/confirm.service';
+import { ToastService } from '@shared/components/toast/toast.service';
+import { provideTranslocoScope, TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
 import { StatCard } from '@shared/components/stat-card/stat-card';
@@ -45,6 +47,13 @@ interface Coupon { id: number; code: string; pct: number; used: number; max: num
   `,
 })
 export class Coupons {
+  private readonly confirm = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
+  private async ok(): Promise<boolean> {
+    const t = (k: string) => this.transloco.translate('common.confirm.' + k);
+    return this.confirm.ask({ heading: t('deleteHeading'), text: t('deleteText'), confirmLabel: t('delete'), danger: true });
+  }
   protected readonly adding = signal(false);
   protected readonly list = signal<Coupon[]>([
     { id: 1, code: 'WELCOME20', pct: 20, used: 312, max: 1000, expires: '2027-01-31', active: true },
@@ -55,7 +64,11 @@ export class Coupons {
   protected readonly redemptions = computed(() => this.list().reduce((n, c) => n + c.used, 0));
   protected readonly avg = computed(() => Math.round(this.list().reduce((n, c) => n + c.pct, 0) / (this.list().length || 1)));
   protected toggle(id: number): void { this.list.update((l) => l.map((c) => (c.id === id ? { ...c, active: !c.active } : c))); }
-  protected remove(id: number): void { this.list.update((l) => l.filter((c) => c.id !== id)); }
+  protected async remove(id: number): Promise<void> {
+    if (!(await this.ok())) return;
+    this.list.update((l) => l.filter((c) => c.id !== id));
+    this.toast.deleted();
+  }
   protected add(code: string, pct: string, max: string): void {
     if (!code.trim()) return;
     this.list.update((l) => [{ id: Date.now(), code: code.trim().toUpperCase(), pct: +pct, used: 0, max: +max, expires: '2027-12-31', active: true }, ...l]);

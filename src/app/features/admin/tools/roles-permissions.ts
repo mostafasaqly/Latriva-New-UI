@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
+import { ToastService } from '@shared/components/toast/toast.service';
 import { provideTranslocoScope, TranslocoDirective } from '@jsverse/transloco';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
@@ -24,8 +25,7 @@ const TONE: Record<Level, string> = { none: 'neutral', view: 'primary', edit: 's
   template: `
     <ng-container *transloco="let t; prefix: 'admin.roles'">
       <header class="cp-head"><div><h1 class="page-intro__title">{{ t('title') }}</h1><p class="page-intro__text">{{ t('subtitle') }}</p></div>
-        <div class="cp-head__actions"><button appButton type="button" (click)="saved.set(true)"><app-icon name="check" [size]="18" />{{ t('save') }}</button></div></header>
-      @if (saved()) { <p class="chip tone-success" role="status"><app-icon name="check" [size]="14" />{{ t('saved') }}</p> }
+        <div class="cp-head__actions"><button appButton type="button" (click)="toast.saved()"><app-icon name="check" [size]="18" />{{ t('save') }}</button></div></header>
       <section class="card table-card"><div class="table-scroll"><table class="data-table"><thead><tr><th>{{ t('area') }}</th>@for (r of roles; track r) { <th>{{ t('role.' + r) }}</th> }</tr></thead><tbody>
         @for (a of areas; track a; let i = $index) {
           <tr><td><strong>{{ t('areas.' + a) }}</strong></td>
@@ -39,12 +39,11 @@ const TONE: Record<Level, string> = { none: 'neutral', view: 'primary', edit: 's
   `,
 })
 export class RolesPermissions {
+  protected readonly toast = inject(ToastService);
   protected readonly roles = ROLES; protected readonly areas = AREAS; protected readonly tone = TONE;
-  protected readonly saved = signal(false);
   protected readonly matrix = signal<Record<string, Level[]>>(structuredClone(START));
   protected level(r: string, i: number): Level { return this.matrix()[r][i]; }
   protected cycle(r: string, i: number): void {
-    this.saved.set(false);
     this.matrix.update((m) => ({ ...m, [r]: m[r].map((l, k) => (k === i ? LEVELS[(LEVELS.indexOf(l) + 1) % LEVELS.length] : l)) }));
   }
 }

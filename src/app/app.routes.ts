@@ -37,6 +37,17 @@ export const routes: Routes = [
     ],
   },
 
+  {
+    path: 'terms',
+    data: { titleKey: 'titles.terms' },
+    loadComponent: () => import('@features/shared-pages/terms').then((m) => m.Terms),
+  },
+  {
+    path: 'onboarding',
+    data: { titleKey: 'titles.onboarding' },
+    loadComponent: () => import('@features/shared-pages/onboarding').then((m) => m.Onboarding),
+  },
+
   /* ---------- one area per role (lazy, and only downloaded by that role) ---------- */
   {
     path: 'student',

@@ -1,0 +1,117 @@
+{
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Everything that needs your attention.",
+    "markAll": "Mark all as read",
+    "tabs": {
+      "all": "All",
+      "unread": "Unread",
+      "academic": "Academic",
+      "billing": "Billing",
+      "system": "System"
+    },
+    "markRead": "Mark as read",
+    "delete": "Delete notification",
+    "empty": "You are all caught up."
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Manage your personal details.",
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "parent": "Parent",
+      "admin": "Admin"
+    },
+    "details": "Personal details",
+    "name": "Full name",
+    "email": "Email",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "password": "Password",
+    "newPassword": "New password",
+    "update": "Update password"
+  },
+  "help": {
+    "title": "Help & FAQ",
+    "subtitle": "Find quick answers or contact our support team.",
+    "search": "Search help articles…",
+    "empty": "No answers match your search.",
+    "faq": {
+      "start": {
+        "q": "How do I get started?",
+        "a": "Sign in, pick your subject book and start with a short quiz. Latriva builds your daily review from your answers."
+      },
+      "link": {
+        "q": "How do I link a child or a student?",
+        "a": "Send a link request from the Link requests page. The other side approves it and the accounts are connected."
+      },
+      "plan": {
+        "q": "How do I change my plan?",
+        "a": "Open Subscription, choose a plan and confirm. The change applies from your next billing date."
+      },
+      "ai": {
+        "q": "Are the AI answers always correct?",
+        "a": "The AI tutor is based on your books but can make mistakes. You can report an answer and our team reviews it."
+      },
+      "password": {
+        "q": "I forgot my password",
+        "a": "Use “Forgot password” on the sign-in page and follow the email link to set a new one."
+      },
+      "grades": {
+        "q": "How is my overall grade calculated?",
+        "a": "Overall score = quizzes (60%) + daily review (40%). See Grading System for the full scale."
+      }
+    },
+    "contactTitle": "Still need help?",
+    "contactText": "Our support team replies within one working day.",
+    "contact": "Contact support"
+  },
+  "terms": {
+    "back": "Back to home",
+    "title": "Terms & Privacy",
+    "updated": "Last updated: December 2026",
+    "s": {
+      "use": {
+        "h": "Using Latriva",
+        "p": "Latriva is a learning platform for students, teachers and parents. You agree to use it for lawful, educational purposes and to keep your sign-in details private."
+      },
+      "data": {
+        "h": "Your data",
+        "p": "We store only what we need to run your account and learning progress. Parents see their linked children’s progress; teachers see students in their classes. We never sell personal data."
+      },
+      "ai": {
+        "h": "AI features",
+        "p": "AI answers are generated from your curriculum books and may contain mistakes. Please check important facts and report anything that looks wrong."
+      },
+      "payments": {
+        "h": "Payments & plans",
+        "p": "Paid plans renew each month until cancelled. You can change or cancel a plan any time from Subscription; the change applies at the next billing date."
+      },
+      "contact": {
+        "h": "Contact us",
+        "p": "Questions about these terms or your data? Write to support@latriva.app."
+      }
+    }
+  },
+  "onboarding": {
+    "title": "Onboarding",
+    "step": "Step {{ n }} of {{ total }}",
+    "q0": "Which grade are you in?",
+    "q1": "Which subjects do you study?",
+    "q2": "How long do you want to study each day?",
+    "grade": "Grade {{ n }}",
+    "subjects": {
+      "math": "Mathematics",
+      "physics": "Physics",
+      "chemistry": "Chemistry",
+      "biology": "Biology",
+      "english": "English",
+      "arabic": "Arabic"
+    },
+    "minutes": "{{ n }} minutes",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Get started"
+  }
+}

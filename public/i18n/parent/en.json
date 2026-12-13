@@ -1,0 +1,157 @@
+{
+  "reportCard": {
+    "title": "Grades & Report Card",
+    "year": "Academic year 2026–2027",
+    "download": "Download Official Report Card (PDF)",
+    "kids": {
+      "omar": "Omar Hassan · Grade 10",
+      "layla": "Layla Hassan · Grade 8"
+    },
+    "gpa": "Overall Grade",
+    "mastery": "Overall Mastery",
+    "graded": "Graded Assessments",
+    "breakdown": "Subject Breakdown",
+    "formula": "Overall = Quizzes Avg (60%) + Daily Review (40%)",
+    "updated": "Updated today",
+    "cols": {
+      "subject": "Subject",
+      "teacher": "Teacher",
+      "quiz": "Quizzes Avg",
+      "review": "Daily Review",
+      "overall": "Overall Score",
+      "grade": "Letter Grade",
+      "tier": "Mastery Tier",
+      "trend": "Trend"
+    },
+    "tiers": {
+      "distinction": "Distinction",
+      "mastered": "Mastered",
+      "proficient": "Proficient",
+      "developing": "Developing",
+      "competent": "Competent",
+      "foundational": "Foundational",
+      "review": "Needs Review"
+    },
+    "comments": "Teacher Comments & Term Summary",
+    "commentsText": "Notes from subject educators"
+  },
+  "weekly": {
+    "title": "Weekly Reports",
+    "subtitle": "Automated weekly summaries of your children’s study time, accuracy, and weak chapters.",
+    "child": "Child",
+    "all": "All Children",
+    "email": "Email Report",
+    "pdf": "Download All PDF",
+    "sent": "Report emailed.",
+    "studyTime": "Total Study Time",
+    "vsLast": "+{{ pct }}% vs last week",
+    "accuracy": "Avg Accuracy",
+    "quizzes": "Quizzes Completed",
+    "acrossN": "Across {{ count }} children",
+    "streaks": "Active Streaks",
+    "children": "children",
+    "grade": "Grade {{ n }}",
+    "status": {
+      "excelling": "Excelling",
+      "onTrack": "On track",
+      "attention": "Needs attention"
+    },
+    "accuracyShort": "accuracy",
+    "studied": "studied",
+    "streak": "{{ count }}-day streak",
+    "view": "View Full Report",
+    "send": "Send to Email",
+    "strengths": "Strengths:",
+    "focus": "Focus areas:",
+    "none": "None"
+  },
+  "time": {
+    "title": "Study Time Controls & Goals",
+    "subtitle": "Set healthy limits and daily goals for each child.",
+    "save": "Save Changes",
+    "saved": "Settings saved.",
+    "kids": {
+      "omar": "Omar",
+      "layla": "Layla",
+      "yusuf": "Yusuf"
+    },
+    "limit": "Daily Time Limit",
+    "limitText": "Pause the app once the limit is reached.",
+    "minutes": "Minutes per day",
+    "minutesN": "{{ count }} min",
+    "today": "Used today",
+    "quiet": "Quiet Hours",
+    "quietText": "No studying during these hours.",
+    "from": "From",
+    "to": "To",
+    "goals": "Daily Goals",
+    "goalQuizzes": "Quizzes per day",
+    "goalCards": "Review cards per day",
+    "remind": "Send reminders when goals are missed"
+  },
+  "rewards": {
+    "title": "Rewards & Goals",
+    "subtitle": "Motivate your children with goals and rewards.",
+    "add": "New Goal",
+    "form": {
+      "goal": "Goal",
+      "reward": "Reward",
+      "save": "Create goal"
+    },
+    "active": "Active goals",
+    "earned": "Goals achieved",
+    "total": "All goals",
+    "done": "Achieved",
+    "reward": "Reward",
+    "grant": "Mark reward given"
+  },
+  "billing": {
+    "title": "Billing & Family Plan",
+    "subtitle": "Manage your plan, children seats, and payment details.",
+    "plan": "Family Plan",
+    "renews": "Renews on {{ date }}",
+    "active": "Active",
+    "perMonth": "per month",
+    "seats": "Child seats used",
+    "change": "Change Plan",
+    "cancel": "Cancel Plan",
+    "invoices": "Invoice History",
+    "cols": {
+      "id": "Invoice",
+      "date": "Date",
+      "amount": "Amount"
+    },
+    "download": "Download invoice",
+    "children": "Children on plan",
+    "grade": "Grade {{ n }}",
+    "addChild": "Add a child",
+    "payment": "Payment Method",
+    "expires": "Expires {{ date }}",
+    "updateCard": "Update card"
+  },
+  "calendar": {
+    "title": "Calendar",
+    "subtitle": "Exams and deadlines across all your children.",
+    "kinds": {
+      "exam": "Exam",
+      "quiz": "Quiz",
+      "deadline": "Deadline"
+    },
+    "prev": "Previous month",
+    "next": "Next month",
+    "upcoming": "Upcoming",
+    "day": "Day {{ n }}"
+  },
+  "compare": {
+    "title": "Compare Children",
+    "subtitle": "This week’s performance side by side.",
+    "grade": "Grade {{ n }}",
+    "metrics": {
+      "acc": "Accuracy",
+      "mastery": "Mastery",
+      "time": "Study time (minutes)",
+      "quizzes": "Quizzes completed",
+      "streak": "Streak (days)"
+    }
+  }
+}

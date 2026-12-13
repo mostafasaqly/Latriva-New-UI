@@ -12,19 +12,39 @@
       <app-brand-logo class="sidebar__brand" />
 
       <nav class="nav">
-        @for (item of nav; track item.path) {
-          <a
-            class="nav__link"
-            [routerLink]="[home, item.path]"
-            routerLinkActive="is-active"
-            ariaCurrentWhenActive="page"
-          >
-            <app-icon [name]="item.icon" />
-            <span class="nav__label">{{ t(item.labelKey) }}</span>
-            @if (item.badge && badges.count(item.badge); as count) {
-              <span class="nav__badge">{{ count }}</span>
+        @for (section of sections; track section.key) {
+          <div class="nav__section" role="group" [attr.aria-labelledby]="'nav-' + $index">
+            <button
+              type="button"
+              class="nav__heading"
+              [id]="'nav-' + $index"
+              [attr.aria-expanded]="!isCollapsed(section.key)"
+              [attr.aria-controls]="'nav-items-' + $index"
+              (click)="toggleSection(section.key)"
+            >
+              <span>{{ t(section.key) }}</span>
+              <app-icon class="nav__chevron" [class.is-collapsed]="isCollapsed(section.key)" name="chevron-down" [size]="14" />
+            </button>
+            @if (!isCollapsed(section.key)) {
+            <div class="nav__items" [id]="'nav-items-' + $index">
+            @for (item of section.items; track item.path) {
+              <a
+                class="nav__link"
+                [routerLink]="[home, item.path]"
+                [attr.title]="t(item.labelKey)"
+                routerLinkActive="is-active"
+                ariaCurrentWhenActive="page"
+              >
+                <app-icon [name]="item.icon" />
+                <span class="nav__label">{{ t(item.labelKey) }}</span>
+                @if (item.badge && badges.count(item.badge); as count) {
+                  <span class="nav__badge">{{ count }}</span>
+                }
+              </a>
             }
-          </a>
+            </div>
+            }
+          </div>
         }
       </nav>
     </div>

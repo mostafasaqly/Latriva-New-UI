@@ -46,6 +46,10 @@ export interface SegmentedItem {
 
     :host {
       display: flex;
+      flex-shrink: 0;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
       padding: 6px;
       border-radius: var(--radius-lg);
       background: var(--color-surface-sunken);
@@ -53,8 +57,9 @@ export interface SegmentedItem {
 
     .segment {
       @include mx.type(sm, semibold);
-      flex: 1;
-      padding: 8px 12px;
+      flex: 1 0 auto;
+      padding: 8px 16px;
+      white-space: nowrap;
       border: 0;
       border-radius: var(--radius-md);
       background: transparent;

@@ -660,5 +660,383 @@
       "signOut": "Sign out",
       "changed": "Your password was changed."
     }
+  },
+  "grading": {
+    "title": "Grading System",
+    "subtitle": "See how your marks, mastery levels, and GPA are calculated.",
+    "startQuiz": "Start Quiz",
+    "kpis": "Grade summary",
+    "gpa": "Current GPA",
+    "gpaTrend": "+0.15 this term",
+    "mastery": "Overall Mastery",
+    "masteryNote": "Strong standing",
+    "graded": "Total Graded Quizzes",
+    "acrossSubjects": "Across {{ count }} subjects",
+    "breakdown": "Subject Breakdown",
+    "breakdownText": "Enrolled Grade 10 courses",
+    "term": "Term {{ n }}",
+    "weights": "How your mastery is weighted",
+    "weightsTotal": "Total: 100%",
+    "weightValue": "{{ value }}% weight",
+    "weight": {
+      "quizzes": "Quiz Performance",
+      "review": "Daily Review",
+      "weak": "Weak Chapter Practice"
+    },
+    "scale": "Grading Scale & Mastery Tiers",
+    "scaleText": "Standard 4.0 GPA conversion and mastery thresholds",
+    "cols": {
+      "grade": "Grade",
+      "range": "Score Range",
+      "points": "GPA Points",
+      "tier": "Mastery Tier"
+    },
+    "needsAttention": "Needs Attention",
+    "tier": {
+      "distinction": "Distinction",
+      "mastered": "Mastered",
+      "proficient": "Proficient",
+      "developing": "Developing",
+      "competent": "Competent",
+      "foundational": "Foundational",
+      "review": "Review Needed"
+    },
+    "note": "Your current overall mastery of {{ score }}% places you in the {{ grade }} ({{ tier }}) tier. Complete 3 more Daily Reviews to reach {{ next }} (Mastered)."
+  },
+  "achievements": {
+    "title": "Achievements & Badges",
+    "subtitle": "Track the milestones you earn as you study, review, and master chapters.",
+    "top": "Top 10% of Students",
+    "earned": "Badges Earned",
+    "ofTotal": "of {{ total }}",
+    "level": "Current Level",
+    "levelName": "Level 8 · Scholar",
+    "nextTier": "Next tier: Level 9 · Sage",
+    "xp": "XP Points",
+    "xpLeft": "{{ xp }} XP to Level 9",
+    "streak": "Longest Streak",
+    "days": "days",
+    "filter": "Filter badges",
+    "filters": {
+      "all": "All",
+      "earned": "Earned",
+      "locked": "Locked",
+      "streaks": "Streaks",
+      "quizzes": "Quizzes",
+      "mastery": "Mastery"
+    },
+    "unlocked": "Unlocked",
+    "earnedOn": "Earned {{ date }}",
+    "progress": "Progress",
+    "items": {
+      "firstStep": {
+        "name": "First Flame",
+        "text": "Study on 7 days in a row."
+      },
+      "biologyMaster": {
+        "name": "Biology Master",
+        "text": "Achieved 90%+ mastery across all Biology chapters."
+      },
+      "q100": {
+        "name": "100 Questions Answered",
+        "text": "Answered 100 practice quiz questions across subjects."
+      },
+      "nightOwl": {
+        "name": "Night Owl Reviewer",
+        "text": "Completed 5 Last Night Review sessions before sleep."
+      },
+      "perfect": {
+        "name": "Perfect Score",
+        "text": "Scored 100% on a quiz of 10 or more questions."
+      },
+      "aiExplorer": {
+        "name": "AI Explorer",
+        "text": "Asked 25+ deep-dive questions in AI Chat."
+      },
+      "streak30": {
+        "name": "30-Day Streak",
+        "text": "Maintain your daily study habit for 30 consecutive days."
+      },
+      "physics": {
+        "name": "Physics Champion",
+        "text": "Reach 90% overall mastery across all Physics chapters."
+      },
+      "q500": {
+        "name": "500 Questions Answered",
+        "text": "Complete 500 quiz questions with an 80%+ accuracy rate."
+      },
+      "math": {
+        "name": "Math Virtuoso",
+        "text": "Master 10 consecutive Mathematics chapters without hints."
+      }
+    }
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "subtitle": "See how you rank against classmates in your grade and weekly study challenges.",
+    "rank": "Your Rank: #{{ rank }} in Grade 10",
+    "scopes": {
+      "class": "My Class",
+      "grade": "Grade",
+      "global": "Global"
+    },
+    "periods": {
+      "week": "This Week",
+      "month": "This Month",
+      "all": "All Time"
+    },
+    "subject": "Subject",
+    "subjects": {
+      "all": "All Subjects",
+      "biology": "Biology",
+      "chemistry": "Chemistry",
+      "math": "Mathematics",
+      "physics": "Physics"
+    },
+    "podium": "Top three students",
+    "first": "1st Place",
+    "you": "You",
+    "gradeSection": "Grade 10 · Section {{ section }}",
+    "section": "Section {{ section }}",
+    "totalXp": "Total XP",
+    "avgScore": "Avg Score",
+    "showing": "Showing #{{ from }} – #{{ to }}",
+    "cols": {
+      "rank": "Rank",
+      "student": "Student",
+      "streak": "Streak",
+      "quizzes": "Quizzes Completed",
+      "accuracy": "Accuracy",
+      "xp": "Total XP"
+    },
+    "daysN": "{{ count }} days"
+  },
+  "planner": {
+    "title": "Study Planner & Calendar",
+    "subtitle": "Plan your study sessions, quizzes, and exam prep.",
+    "add": "Add Study Session",
+    "views": {
+      "week": "Week",
+      "month": "Month"
+    },
+    "prev": "Previous",
+    "next": "Next",
+    "today": "Today",
+    "todayShort": "Today",
+    "kinds": {
+      "quiz": "Quiz",
+      "review": "Daily Review",
+      "weak": "Weak Chapters",
+      "chat": "AI Chat"
+    },
+    "questions": "{{ count }} questions",
+    "form": {
+      "title": "Session title",
+      "titlePlaceholder": "e.g. Chemistry revision",
+      "day": "Day",
+      "time": "Time",
+      "save": "Add session"
+    },
+    "tasks": "Today's Tasks",
+    "doneOf": "{{ done }} of {{ total }} done",
+    "goal": "Weekly Goal Progress",
+    "studied": "studied this week",
+    "remaining": "{{ time }} remaining",
+    "onTrack": "On track",
+    "deadlines": "Upcoming Deadlines",
+    "viewAll": "View all"
+  },
+  "mistakes": {
+    "title": "Mistakes Notebook",
+    "subtitle": "Review what you got wrong, understand why, and turn weak spots into strengths.",
+    "practice": "Practice All Unresolved",
+    "total": "Total Mistakes",
+    "masteredKpi": "Mastered After Review",
+    "cleared": "{{ pct }}% cleared",
+    "needs": "Needs Practice",
+    "priority": "Priority review",
+    "search": "Search",
+    "searchPlaceholder": "Search questions or chapters",
+    "book": "Book",
+    "allBooks": "All Books",
+    "status": {
+      "all": "All",
+      "unresolved": "Unresolved",
+      "mastered": "Mastered"
+    },
+    "mastered": "Mastered",
+    "needsPractice": "Needs Practice",
+    "yourAnswer": "Your answer",
+    "correctAnswer": "Correct answer",
+    "why": "Why",
+    "similar": "Practice Similar",
+    "markMastered": "Mark as Mastered",
+    "reopen": "Reopen",
+    "empty": "No mistakes match your filters."
+  },
+  "bookmarks": {
+    "title": "Bookmarks & Saved Answers",
+    "subtitle": "Quickly access your saved AI explanations, key definitions, and bookmarked quiz questions.",
+    "count": "{{ count }} saved items",
+    "search": "Search bookmarks",
+    "searchPlaceholder": "Search bookmarks, topics, or chapters",
+    "filter": "Type",
+    "filters": {
+      "all": "All Saved",
+      "answer": "AI Answers",
+      "quiz": "Quiz Questions",
+      "definition": "Definitions"
+    },
+    "kinds": {
+      "answer": "AI Answer",
+      "quiz": "Quiz Question",
+      "definition": "Definition"
+    },
+    "book": "Book",
+    "allBooks": "All Books",
+    "page": "p. {{ page }}",
+    "saved": "Saved {{ date }}",
+    "openChat": "Open in AI Chat",
+    "copy": "Copy",
+    "remove": "Remove bookmark",
+    "empty": "Nothing saved here yet."
+  },
+  "history": {
+    "title": "Quiz History",
+    "subtitle": "Review every quiz you have taken, with scores and time spent.",
+    "newQuiz": "New Quiz",
+    "total": "Total Quizzes",
+    "thisMonth": "{{ count }} this month",
+    "average": "Average Score",
+    "vsLastWeek": "+{{ pct }}% vs last week",
+    "best": "Best Subject",
+    "completed": "{{ count }} quizzes completed",
+    "time": "Total Time",
+    "avgPer": "Avg. {{ time }} per quiz",
+    "search": "Search",
+    "searchPlaceholder": "Search by quiz title or chapter…",
+    "subject": "Subject",
+    "allSubjects": "All Subjects",
+    "difficulty": "Difficulty",
+    "allLevels": "All",
+    "levels": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "showing": "Showing {{ shown }} of {{ total }} quizzes",
+    "cols": {
+      "quiz": "Quiz",
+      "date": "Date & Time",
+      "questions": "Questions",
+      "difficulty": "Difficulty",
+      "score": "Score",
+      "duration": "Duration",
+      "actions": "Actions"
+    },
+    "view": "View Results",
+    "retake": "Retake",
+    "empty": "No quizzes match your filters."
+  },
+  "notes": {
+    "title": "Study Notes",
+    "subtitle": "Create, organize, and review your personal study notes alongside your books.",
+    "new": "New Note",
+    "list": "List",
+    "search": "Search notes…",
+    "all": "All",
+    "empty": "No notes found.",
+    "noteTitle": "Note title",
+    "format": "Formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "highlight": "Highlight",
+    "summarize": "Ask AI to Summarize",
+    "body": "Note text",
+    "saved": "Saved just now",
+    "savedAgo": "Last saved {{ ago }}"
+  },
+  "exams": {
+    "title": "Exam Countdown",
+    "subtitle": "Stay on top of upcoming exams and track your readiness for each subject.",
+    "add": "Add Exam",
+    "form": {
+      "name": "Exam name",
+      "namePlaceholder": "e.g. Chemistry Final",
+      "date": "Date",
+      "save": "Add exam"
+    },
+    "next": "Next exam",
+    "nextUp": "Next Up",
+    "covers": "Covers {{ count }} chapters.",
+    "coverage": "Syllabus Coverage",
+    "ready": "{{ pct }}% ready",
+    "targeted": "Start Targeted Review",
+    "remaining": "Time Remaining",
+    "units": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes"
+    },
+    "upcoming": "Upcoming Exams",
+    "scheduled": "{{ count }} scheduled",
+    "inDays": "In {{ count }} days",
+    "covered": "{{ done }} of {{ total }} chapters covered",
+    "practice": "Practice Now"
+  },
+  "certificates": {
+    "title": "Certificates",
+    "subtitle": "View, download and share your completion and mastery certificates.",
+    "earned": "Earned",
+    "inProgress": "In Progress",
+    "verified": "Verified IDs",
+    "active": "{{ count }} Active",
+    "mine": "My Certificates",
+    "showing": "Showing {{ count }} verified credentials",
+    "seal": "Latriva Official Seal",
+    "kinds": {
+      "mastery": "Certificate of Mastery",
+      "consistency": "Certificate of Consistency",
+      "excellence": "Certificate of Excellence"
+    },
+    "issued": "Issue Date",
+    "verificationId": "Verification ID",
+    "download": "Download PDF",
+    "share": "Share Link",
+    "copied": "Link copied",
+    "upcoming": "Almost There",
+    "hint": "Complete remaining modules to unlock",
+    "complete": "{{ pct }}% complete · {{ left }} chapters remaining"
+  },
+  "invoices": {
+    "title": "Invoices & Billing History",
+    "subtitle": "View your past payments, download receipts, and manage your billing details.",
+    "manage": "Manage Subscription",
+    "plan": "Current Plan",
+    "active": "Active",
+    "planValue": "Basic · $5/month",
+    "planNote": "Billed monthly · Auto-renew enabled",
+    "next": "Next Billing Date",
+    "nextNote": "Scheduled charge of {{ amount }}",
+    "method": "Payment Method",
+    "update": "Update",
+    "expires": "Expires {{ date }}",
+    "history": "Billing History",
+    "historyText": "All receipts are available in PDF format for your records.",
+    "count": "{{ count }} invoices",
+    "cols": {
+      "id": "Invoice ID",
+      "date": "Date",
+      "description": "Description",
+      "amount": "Amount",
+      "status": "Status",
+      "action": "Action"
+    },
+    "desc": "Latriva Basic Plan — Monthly",
+    "statuses": {
+      "paid": "Paid",
+      "refunded": "Refunded"
+    },
+    "download": "Download PDF"
   }
 }

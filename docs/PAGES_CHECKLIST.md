@@ -239,3 +239,20 @@ Recorded here so later pages reuse them instead of rebuilding.
 - **Admin Payments:** the first KPI is “Revenue, last 30 days” (Stitch: “this month”, which would read $0 early in a month with relative mock dates). Refund only for paid payments (confirm); the receipt downloads as a text file until the API exists. Processing fee = 2.9% + $0.30.
 - **Admin Settings:** platform form validates email and URL; preferences save on change; language segmented switches the UI language; security reuses the shared password form.
 - **All roles — full width:** the shell content is no longer capped at 1280px (nor Link Requests 1040px / Last Night Review 1152px): pages fill wide screens and adapt with container queries. Reading widths stay where they help (chat messages, flashcards, quiz question).
+
+## Round 2 (Stitch "new pages for all roles", 53 screens + grouped sidebars)
+
+All built from the Stitch screens (built 2026-12-13, mock data, not yet committed). Nav is grouped (`nav.groups.*`, `NavItem.group`).
+
+- **Student** (`features/student/tools`): Grading System, Achievements, Leaderboard, Study Planner, Mistakes Notebook, Bookmarks, Quiz History, Study Notes, Exam Countdown, Certificates, Invoices; Profile / Notifications / Help Center from `features/shared-pages`.
+- **Teacher** (`features/teacher/tools`): Classes, Question Bank, Gradebook, Assignments, Class Reports, Quiz Builder, Announcements, Calendar & Schedule, Public Profile, Book Assignment, At-Risk Students, Messages; Weak Chapters reuses the student page; Notifications / Help from shared-pages.
+- **Parent** (`features/parent/tools`, scope `parent`): Grades & Report Card, Weekly Reports, Study Time Controls, Rewards & Goals, Billing & Family Plan, Calendar, Compare Children, Messages with Teachers (same component as teacher Messages); Weak Chapters / Subscription / Quiz Results reuse the student pages; Profile / Notifications / Help from shared-pages.
+- **Admin** (`features/admin/tools`): Audit Log, Coupons, Roles & Permissions, Plans Editor, Grading Policies, Announcements Center, Support Tickets, Content Moderation, AI Usage & Costs, Reports & Exports, Schools, Email Templates, System Health.
+- **Shared** (`features/shared-pages`, scope `pages`): Notifications, Profile, Help & FAQ, Terms & Privacy (`/terms`), Onboarding wizard (`/onboarding`). 404 uses the existing not-found page.
+
+Notes / deviations:
+- Screens 59–69 and 70–88 were built from the screen titles and the few screenshots viewed (report card, weekly reports, teacher screens 55–60), not pixel-matched one by one — compare against Stitch and adjust.
+- Teacher/parent/admin data is mock and local (no API). The 404/Access-denied variant of Stitch is not separate.
+- Study Planner and Teacher Calendar use native `<select>` in their inline add forms (should become `app-select`); Calendar's add form keeps a "Today" panel with sample events.
+- Parent Messages shares the teacher Messages component and detects the role from the URL.
+- Not visually / responsively / RTL checked in a browser yet.

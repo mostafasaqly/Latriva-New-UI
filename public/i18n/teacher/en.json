@@ -1,0 +1,323 @@
+{
+  "classes": {
+    "title": "Classes",
+    "subtitle": "Manage your classes, invite codes, and assigned books.",
+    "new": "New Class",
+    "form": {
+      "subject": "Subject",
+      "subjectPlaceholder": "e.g. Chemistry",
+      "grade": "Grade",
+      "create": "Create class"
+    },
+    "search": "Search classes",
+    "searchPlaceholder": "Search by class, subject, or join code…",
+    "grade": "Grade",
+    "allGrades": "All Grades",
+    "gradeN": "Grade {{ n }}",
+    "more": "More actions",
+    "students": "Students",
+    "accuracy": "Avg. Accuracy",
+    "books": "Assigned Books",
+    "invite": "Invite code:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "view": "View Class",
+    "manage": "Manage",
+    "empty": "No classes found."
+  },
+  "bank": {
+    "title": "Question Bank",
+    "subtitle": "Browse, edit and reuse questions from your curriculum books.",
+    "add": "Add Question",
+    "form": {
+      "question": "Question",
+      "answer": "Correct answer",
+      "save": "Save question"
+    },
+    "search": "Search questions",
+    "searchPlaceholder": "Search by keyword or topic…",
+    "book": "Book",
+    "allBooks": "All Books",
+    "levels": {
+      "all": "All",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "showing": "Showing {{ count }} questions",
+    "correct": "Correct Answer:",
+    "edit": "Edit",
+    "addToQuiz": "Add to Quiz",
+    "added": "Added",
+    "empty": "No questions match your filters."
+  },
+  "gradebook": {
+    "title": "Gradebook",
+    "subtitle": "Monitor student assessments, averages, and mastery across your class.",
+    "class": "Class",
+    "search": "Search student…",
+    "export": "Export CSV",
+    "average": "Class Average",
+    "vsTerm": "+{{ pct }}% vs last term",
+    "highest": "Highest",
+    "lowest": "Lowest",
+    "needsSupport": "Needs support",
+    "graded": "Graded Items",
+    "synced": "All synced",
+    "grades": "Student Grades",
+    "students": "{{ count }} students",
+    "legend": {
+      "mastery": "Mastery (≥85%)",
+      "track": "On Track (70–84%)",
+      "review": "Needs Review (<70%)"
+    },
+    "cols": {
+      "name": "Student Name",
+      "quiz1": "Quiz 1",
+      "quiz2": "Quiz 2",
+      "midterm": "Midterm",
+      "homework": "Homework",
+      "overall": "Overall Average"
+    },
+    "empty": "No students found."
+  },
+  "assignments": {
+    "title": "Assignments",
+    "subtitle": "Track homework and quizzes across your classes.",
+    "create": "Create Assignment",
+    "class": "Class",
+    "allClasses": "All Classes",
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "draft": "Drafts",
+      "closed": "Closed"
+    },
+    "cols": {
+      "assignment": "Assignment",
+      "class": "Class",
+      "due": "Due Date",
+      "submissions": "Submissions",
+      "average": "Average Score",
+      "status": "Status",
+      "action": "Action"
+    },
+    "kinds": {
+      "Quiz": "Quiz",
+      "Homework": "Homework",
+      "Practice": "Practice",
+      "Worksheet": "Worksheet"
+    },
+    "statuses": {
+      "active": "Active",
+      "draft": "Draft",
+      "closed": "Closed"
+    },
+    "view": "View Submissions",
+    "editDraft": "Edit Draft",
+    "empty": "No assignments here."
+  },
+  "reports": {
+    "title": "Class Reports",
+    "subtitle": "Insights into performance, engagement, and chapter-level mastery.",
+    "class": "Class",
+    "range": "Period",
+    "days": "Last {{ count }} days",
+    "pdf": "Download PDF",
+    "accuracy": "Avg Accuracy",
+    "accuracyTrend": "+{{ pct }}%",
+    "completion": "Completion Rate",
+    "completionNote": "{{ done }} of {{ total }} assignments submitted",
+    "studyTime": "Avg Study Time",
+    "studyNote": "+25m per student this week",
+    "active": "Active Students",
+    "inactive": "{{ count }} students inactive > 5 days",
+    "progress": "Class Progress",
+    "progressText": "Average accuracy over 6 weeks",
+    "mastery": "Chapter Mastery",
+    "masteryText": "Average mastery score across current curriculum",
+    "viewWeak": "View weak chapters",
+    "chapter": "Ch {{ n }}",
+    "attention": "Students Needing Attention",
+    "attentionText": "Top performers and targeted intervention in Grade 10 · Science A",
+    "top": "Top Performing",
+    "needs": "Needs Attention",
+    "cols": {
+      "student": "Student",
+      "status": "Status",
+      "accuracy": "Accuracy",
+      "completed": "Completed",
+      "weakest": "Weakest Chapter",
+      "action": "Action"
+    },
+    "lastActive": "Last active {{ time }} ago",
+    "profile": "View profile",
+    "assign": "Assign review"
+  },
+  "builder": {
+    "title": "Quiz Builder",
+    "subtitle": "Design assessments, configure timing, and assign questions to your classes.",
+    "saveDraft": "Save Draft",
+    "publish": "Publish Quiz",
+    "savedDraft": "Draft saved.",
+    "published": "Quiz published to the class.",
+    "details": "Quiz Details",
+    "quizTitle": "Title",
+    "target": "Target Class",
+    "limit": "Time Limit (minutes)",
+    "shuffle": "Shuffle Questions",
+    "shuffleText": "Randomize question order for each student attempt",
+    "questions": "Questions Builder",
+    "count": "{{ count }} Questions",
+    "mcq": "Multiple Choice",
+    "levels": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "points": "Points:",
+    "remove": "Remove question",
+    "questionText": "Question text",
+    "options": "Answer options",
+    "option": "Option {{ letter }}",
+    "difficulty": "Difficulty",
+    "addQuestion": "Add Question",
+    "import": "Import from Bank",
+    "summary": "Quiz Summary",
+    "draft": "Draft",
+    "totalQuestions": "Total Questions",
+    "totalPoints": "Total Points",
+    "estimated": "Estimated Time",
+    "mins": "{{ count }} mins",
+    "mix": "Difficulty Mix"
+  },
+  "announcements": {
+    "title": "Announcements",
+    "subtitle": "Post updates for your classes and see who has read them.",
+    "target": "Target Class",
+    "allClasses": "All Classes",
+    "titleLabel": "Title",
+    "titlePlaceholder": "e.g. Midterm schedule",
+    "message": "Message",
+    "messagePlaceholder": "Write your announcement…",
+    "pin": "Pin to top",
+    "post": "Post Announcement",
+    "recent": "Recent Announcements",
+    "all": "All",
+    "pinned": "Pinned",
+    "pinnedChip": "Pinned",
+    "pinToggle": "Pin or unpin",
+    "delete": "Delete announcement",
+    "seen": "Seen by {{ seen }} of {{ total }}",
+    "empty": "No announcements yet."
+  },
+  "schedule": {
+    "title": "Calendar & Schedule",
+    "subtitle": "Week of {{ range }}",
+    "views": {
+      "week": "Week",
+      "month": "Month"
+    },
+    "today": "Today",
+    "add": "Add Event",
+    "form": {
+      "title": "Title",
+      "day": "Day",
+      "time": "Time",
+      "kind": "Type",
+      "save": "Save event"
+    },
+    "kinds": {
+      "live": "Live Class",
+      "quiz": "Quiz Deadline",
+      "review": "Review Session"
+    },
+    "grid": "Weekly schedule",
+    "prev": "Previous week",
+    "next": "Next week",
+    "legends": {
+      "live": "Live Classes",
+      "quiz": "Quiz Deadlines",
+      "review": "Review Sessions"
+    },
+    "deadlines": "Upcoming Deadlines",
+    "viewAll": "View all",
+    "submitted": "{{ done }}/{{ total }} submitted",
+    "tags": {
+      "live": "Live",
+      "quiz": "Quiz",
+      "review": "Review"
+    }
+  },
+  "profile": {
+    "role": "Science Teacher · Biology & Life Sciences",
+    "bio": "Bio",
+    "done": "Done",
+    "edit": "Edit Profile",
+    "classes": "Classes",
+    "students": "Students",
+    "rating": "Rating",
+    "years": "Experience",
+    "yearsValue": "{{ count }} years",
+    "subjects": "Subjects & Classes",
+    "public": "{{ count }} public classes",
+    "studentsN": "{{ count }} students",
+    "viewClass": "View class",
+    "office": "Office Hours",
+    "officeText": "When students and parents can reach me",
+    "days1": "Sunday & Tuesday",
+    "days2": "Wednesday",
+    "online": "Online",
+    "room": "Room {{ n }}",
+    "officeNote": "Book a slot through Messages and I will confirm within a day."
+  },
+  "bookAssign": {
+    "title": "Book Assignment",
+    "subtitle": "Choose which books each class can open and how many chapters are visible.",
+    "assign": "Assign Book",
+    "classes": {
+      "g10": "Grade 10",
+      "g11": "Grade 11",
+      "g12": "Grade 12"
+    },
+    "active": "Active",
+    "partial": "Partial",
+    "chapters": "{{ visible }} of {{ total }} chapters visible",
+    "manage": "Manage Chapters",
+    "unassign": "Unassign",
+    "empty": "No books assigned to this class."
+  },
+  "atRisk": {
+    "title": "At-Risk Students",
+    "subtitle": "Students who are falling behind and need a follow-up.",
+    "export": "Export CSV",
+    "total": "At-risk students",
+    "avg": "Average accuracy",
+    "missed": "Missed quizzes",
+    "search": "Search students",
+    "sort": "Sort by",
+    "sorts": {
+      "acc": "Lowest accuracy",
+      "missed": "Most missed quizzes"
+    },
+    "missedN": "{{ count }} missed quizzes",
+    "streakN": "{{ count }} day streak",
+    "weak": "Weak chapters",
+    "practice": "Assign Practice",
+    "message": "Message Student",
+    "notify": "Notify Parent",
+    "empty": "No students match your search."
+  },
+  "messages": {
+    "title": "Messages",
+    "subtitle": "Talk with parents and students.",
+    "subtitleParent": "Talk with your children’s teachers.",
+    "tabs": {
+      "parents": "Parents",
+      "students": "Students"
+    },
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "empty": "Select a conversation."
+  }
+}

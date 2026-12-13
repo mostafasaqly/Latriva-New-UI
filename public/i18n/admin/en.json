@@ -574,5 +574,299 @@
       "signOut": "Sign out",
       "changed": "Password changed."
     }
+  },
+  "audit": {
+    "title": "Audit Log",
+    "subtitle": "A record of who changed what, and when.",
+    "export": "Export CSV",
+    "search": "Search by user or target…",
+    "action": "Action",
+    "all": "All actions",
+    "actions": {
+      "create": "Create",
+      "update": "Update",
+      "delete": "Delete",
+      "login": "Login"
+    },
+    "cols": {
+      "when": "Time",
+      "who": "User",
+      "action": "Action",
+      "target": "Target",
+      "ip": "IP address"
+    },
+    "empty": "No log entries match."
+  },
+  "coupons": {
+    "title": "Coupons & Discounts",
+    "subtitle": "Create promo codes and track how they are used.",
+    "new": "New Coupon",
+    "form": {
+      "code": "Code",
+      "percent": "Discount (%)",
+      "max": "Max redemptions",
+      "save": "Create coupon"
+    },
+    "active": "Active coupons",
+    "redemptions": "Total redemptions",
+    "avg": "Average discount",
+    "cols": {
+      "code": "Code",
+      "discount": "Discount",
+      "usage": "Usage",
+      "expires": "Expires",
+      "status": "Active"
+    },
+    "delete": "Delete coupon",
+    "empty": "No coupons yet."
+  },
+  "roles": {
+    "title": "Roles & Permissions",
+    "subtitle": "Control what each role can see and change. Click a cell to cycle the access level.",
+    "save": "Save Changes",
+    "saved": "Permissions saved.",
+    "area": "Area",
+    "role": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "parent": "Parent",
+      "admin": "Admin"
+    },
+    "areas": {
+      "users": "Users",
+      "books": "Books",
+      "courses": "Courses",
+      "payments": "Payments",
+      "reports": "Reports",
+      "settings": "Settings"
+    },
+    "levels": {
+      "none": "No access",
+      "view": "View",
+      "edit": "Edit"
+    },
+    "hint": "Admin permissions cannot be changed."
+  },
+  "plansEditor": {
+    "title": "Plans Editor",
+    "subtitle": "Edit pricing, limits and features of each subscription plan.",
+    "save": "Save Plans",
+    "saved": "Plans saved.",
+    "popular": "Most popular",
+    "names": {
+      "free": "Free",
+      "premium": "Premium",
+      "family": "Family"
+    },
+    "price": "Price per month (USD)",
+    "students": "Student seats",
+    "ai": "AI requests per month",
+    "features": {
+      "quizzes": "Unlimited quizzes",
+      "review": "Daily review",
+      "ai": "AI tutor",
+      "analytics": "Advanced analytics",
+      "parent": "Parent portal"
+    }
+  },
+  "policies": {
+    "title": "Grading Policies",
+    "subtitle": "Define the grade scale and how overall scores are calculated.",
+    "save": "Save Policy",
+    "saved": "Policy saved.",
+    "scale": "Grade Scale",
+    "cols": {
+      "grade": "Grade",
+      "range": "Range",
+      "points": "Points",
+      "tier": "Mastery tier"
+    },
+    "tiers": {
+      "distinction": "Distinction",
+      "mastered": "Mastered",
+      "proficient": "Proficient",
+      "developing": "Developing",
+      "competent": "Competent",
+      "foundational": "Foundational",
+      "review": "Needs Review"
+    },
+    "weights": "Score Weights",
+    "weightsText": "Overall score = quizzes + daily review. Weights must total 100%.",
+    "quizWeight": "Quizzes",
+    "reviewWeight": "Daily review",
+    "total": "Total: {{ pct }}%",
+    "passMark": "Pass mark (%)"
+  },
+  "announce": {
+    "title": "Announcements Center",
+    "subtitle": "Send platform-wide messages to a chosen audience.",
+    "compose": "Compose",
+    "audience": "Audience",
+    "audiences": {
+      "all": "Everyone",
+      "students": "Students",
+      "teachers": "Teachers",
+      "parents": "Parents"
+    },
+    "titleLabel": "Title",
+    "message": "Message",
+    "draft": "Save Draft",
+    "send": "Send Now",
+    "history": "History",
+    "status": {
+      "sent": "Sent",
+      "scheduled": "Scheduled",
+      "draft": "Draft"
+    },
+    "empty": "No announcements yet."
+  },
+  "tickets": {
+    "title": "Support Tickets",
+    "subtitle": "Triage and answer requests from students, parents and teachers.",
+    "status": {
+      "open": "Open",
+      "pending": "Pending",
+      "resolved": "Resolved"
+    },
+    "priority": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "parent": "Parent"
+    },
+    "reply": "Reply",
+    "send": "Send reply",
+    "resolve": "Mark resolved",
+    "empty": "No tickets here."
+  },
+  "moderation": {
+    "title": "Content Moderation",
+    "subtitle": "Review AI answers that students reported.",
+    "tabs": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "removed": "Removed"
+    },
+    "flags": {
+      "inaccurate": "Inaccurate",
+      "offtopic": "Off-topic",
+      "unsafe": "Unsafe"
+    },
+    "question": "Student question",
+    "answer": "AI answer",
+    "approve": "Approve",
+    "remove": "Remove",
+    "empty": "Nothing to review."
+  },
+  "aiUsage": {
+    "title": "AI Usage & Costs",
+    "subtitle": "Track AI spend and requests against the monthly budget.",
+    "spend": "Spend this month",
+    "requests": "Requests",
+    "tokens": "Tokens",
+    "latency": "Avg latency",
+    "daily": "Daily spend (USD)",
+    "budget": "Monthly budget",
+    "byFeature": "Cost by feature",
+    "features": {
+      "chat": "AI chat",
+      "quiz": "Quiz generation",
+      "review": "Daily review",
+      "explain": "Explanations"
+    }
+  },
+  "exports": {
+    "title": "Reports & Exports",
+    "subtitle": "Generate reports and download them as CSV or PDF.",
+    "reports": {
+      "users": "Users",
+      "usersText": "Signups, roles and activity.",
+      "revenue": "Revenue",
+      "revenueText": "Payments, refunds and subscriptions.",
+      "engagement": "Engagement",
+      "engagementText": "Active learners and session time.",
+      "learning": "Learning outcomes",
+      "learningText": "Accuracy and mastery by subject.",
+      "ai": "AI usage",
+      "aiText": "Requests, tokens and cost.",
+      "tickets": "Support",
+      "ticketsText": "Ticket volume and response time."
+    },
+    "recent": "Recent exports",
+    "cols": {
+      "report": "Report",
+      "format": "Format",
+      "when": "Generated"
+    },
+    "empty": "No exports yet."
+  },
+  "schools": {
+    "title": "Schools & Organizations",
+    "subtitle": "Partner schools using Latriva.",
+    "add": "Add School",
+    "form": {
+      "name": "School name",
+      "city": "City",
+      "save": "Add school"
+    },
+    "schools": "Schools",
+    "teachers": "Teachers",
+    "students": "Students",
+    "cols": {
+      "name": "School",
+      "city": "City",
+      "teachers": "Teachers",
+      "students": "Students",
+      "plan": "Plan",
+      "status": "Status"
+    },
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "templates": {
+    "title": "Email & Notification Templates",
+    "subtitle": "Edit the messages the platform sends.",
+    "names": {
+      "welcome": "Welcome",
+      "reset": "Password reset",
+      "weekly": "Weekly report",
+      "invoice": "Invoice",
+      "linkRequest": "Link request"
+    },
+    "subject": "Subject",
+    "body": "Body",
+    "variables": "Variables: name, child, link, invoice",
+    "preview": "Preview",
+    "save": "Save template",
+    "saved": "Saved."
+  },
+  "health": {
+    "title": "System Health",
+    "subtitle": "Live status of the platform and its services.",
+    "uptime": "Uptime (30 days)",
+    "latency": "API latency",
+    "errors": "Error rate",
+    "sessions": "Active sessions",
+    "services": "Services",
+    "names": {
+      "api": "API",
+      "ai": "AI service",
+      "db": "Database",
+      "mail": "Email delivery",
+      "storage": "File storage"
+    },
+    "status": {
+      "ok": "Operational",
+      "degraded": "Degraded"
+    },
+    "latencyChart": "API latency (ms)",
+    "resources": "Resources",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "disk": "Disk"
   }
 }

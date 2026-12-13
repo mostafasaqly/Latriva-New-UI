@@ -1,0 +1,173 @@
+// Building blocks for the "tool" pages of every role (planner, notebook, gradebook, reports…):
+// page head, KPI row, two-column layout, filter pills, item cards. Pages add only what is theirs.
+// A page host sets `container: page / inline-size` (see `.cp-page`) so layouts follow the content width.
+@use 'mixins' as mx;
+
+.cp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  container: page / inline-size;
+}
+
+/// Title + subtitle on the start side, actions on the end side.
+.cp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cp-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.cp-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/// Main column + side column (side below on narrow pages). `--cp-side` sets the side width.
+.cp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--cp-side, 360px);
+  gap: 24px;
+  align-items: start;
+
+  @container page (width < 1000px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/// Equal columns that collapse: `style="--cp-cols: 3"`.
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cp-cols, 2), minmax(0, 1fr));
+  gap: 20px;
+
+  @container page (width < 1000px) {
+    grid-template-columns: repeat(min(var(--cp-cols, 2), 2), minmax(0, 1fr));
+  }
+
+  @container page (width < 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+/// Row of filter pills (single choice).
+.cp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cp-pill {
+  @include mx.type(sm, medium);
+  padding: 7px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-surface-muted);
+  }
+
+  &.is-active {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+}
+
+/// Plain list of rows inside a card, divided by hairlines.
+.cp-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li + li {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  > li {
+    padding-block: 14px;
+  }
+}
+
+.cp-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cp-row__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cp-title {
+  @include mx.type(sm, semibold);
+  color: var(--color-text);
+}
+
+.cp-meta {
+  @include mx.type(xs);
+  color: var(--color-text-muted);
+}
+
+.cp-muted {
+  @include mx.type(sm);
+  color: var(--color-text-muted);
+}
+
+/// Small label above a figure.
+.cp-label {
+  @include mx.type(xs, semibold);
+  color: var(--color-text-muted);
+}
+
+.cp-figure {
+  @include mx.type(2xl, bold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-empty {
+  @include mx.type(sm);
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/// Left accent bar card used for sessions, events, notes (`tone-*` sets the colour).
+.cp-event {
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--tone);
+  border-radius: var(--radius-md);
+  background: var(--tone-soft);
+  color: var(--tone-text);
+}

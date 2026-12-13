@@ -14,7 +14,7 @@ import { AuthService } from '@core/auth/auth.service';
 import { Role, ROLE_HOME } from '@core/auth/role';
 import { SubscriptionService } from '@core/data/subscription.service';
 import { NavBadges } from '@core/navigation/nav-badges';
-import { NAV_BY_ROLE } from '@core/navigation/nav.config';
+import { NAV_BY_ROLE, NavItem } from '@core/navigation/nav.config';
 import { BrandLogo } from '@shared/components/brand-logo/brand-logo';
 import { Button } from '@shared/components/button/button';
 import { Icon } from '@shared/components/icon/icon';
@@ -28,6 +28,16 @@ import { ShellSearch } from './shell-search';
  * Signed-in layout shared by every role: sidebar + topbar + page.
  * The role comes from the route (`data.role`, set by `roleRoutes`), the nav from NAV_BY_ROLE.
  */
+const COLLAPSED_KEY = 'latriva.nav.collapsed';
+function readCollapsed(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? '[]');
+    return Array.isArray(v) ? v.filter((k) => typeof k === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
 @Component({
   selector: 'app-app-shell',
   imports: [
@@ -55,6 +65,13 @@ export class AppShell {
   protected readonly role: Role = inject(ActivatedRoute).snapshot.data['role'];
   protected readonly home = ROLE_HOME[this.role];
   protected readonly nav = NAV_BY_ROLE[this.role];
+  /** The nav split into its sections, in order (a new section starts where `group` changes). */
+  protected readonly sections = this.nav.reduce<{ key: string; items: NavItem[] }[]>((all, item) => {
+    const last = all.at(-1);
+    if (last?.key === item.group) last.items.push(item);
+    else all.push({ key: item.group, items: [item] });
+    return all;
+  }, []);
 
   protected readonly badges = inject(NavBadges);
   /** Plan named on the sidebar card (students only). */
@@ -63,6 +80,21 @@ export class AppShell {
   /** Below `md` the sidebar becomes an off-canvas drawer. */
   protected readonly isCompact = injectIsDown('md');
   protected readonly sidebarOpen = signal(false);
+
+  /** Sections the user folded away; remembered between visits. */
+  private readonly collapsed = signal<readonly string[]>(readCollapsed());
+  protected isCollapsed(key: string): boolean {
+    return this.collapsed().includes(key);
+  }
+  protected toggleSection(key: string): void {
+    const next = this.isCollapsed(key) ? this.collapsed().filter((k) => k !== key) : [...this.collapsed(), key];
+    this.collapsed.set(next);
+    try {
+      localStorage.setItem(COLLAPSED_KEY, JSON.stringify(next));
+    } catch {
+      /* storage unavailable: the choice just lasts for this visit */
+    }
+  }
 
   constructor() {
     // Close the drawer after navigating and when the screen grows back to desktop.

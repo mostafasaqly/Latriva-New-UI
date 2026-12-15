@@ -5,4 +5,5 @@ export const environment: Environment = {
   aiApiUrl: '/ai-api',
   aiTimeoutMs: 120_000,
   aiStreamIdleMs: 60_000,
+  demoLogin: true,
 };

@@ -9,4 +9,6 @@ export const environment: Environment = {
   aiApiUrl: '/ai-api',
   aiTimeoutMs: 120_000,
   aiStreamIdleMs: 60_000,
+  // No real back end yet, so the hosted demo keeps the quick role sign-in.
+  demoLogin: true,
 };

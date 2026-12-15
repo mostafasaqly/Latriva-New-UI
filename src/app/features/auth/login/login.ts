@@ -13,6 +13,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthService } from '@core/auth/auth.service';
 import { homeAfterSignIn, mockRoleFor, Role, ROLES } from '@core/auth/role';
+import { environment } from '../../../../environments/environment';
 import { Button } from '@shared/components/button/button';
 import { PasswordInput } from '@shared/components/password-input/password-input';
 
@@ -31,8 +32,8 @@ export class Login {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
 
-  /** One-click sign-in per role, only in development builds. */
-  protected readonly devMode = isDevMode();
+  /** One-click sign-in per role (dev builds and the hosted demo). */
+  protected readonly devMode = isDevMode() || environment.demoLogin;
   protected readonly roles = ROLES;
   protected readonly submitted = signal(false);
 

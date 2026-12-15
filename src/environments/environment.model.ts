@@ -10,4 +10,6 @@ export interface Environment {
   readonly aiTimeoutMs: number;
   /** Longest pause between two parts of a streamed chat answer. */
   readonly aiStreamIdleMs: number;
+  /** Shows the "Development: sign in as" role buttons on the login page (demo/dev only). */
+  readonly demoLogin: boolean;
 }

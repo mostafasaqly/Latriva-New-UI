@@ -577,296 +577,668 @@
   },
   "audit": {
     "title": "Audit Log",
-    "subtitle": "A record of who changed what, and when.",
+    "subtitle": "Chronological record of administrative actions, security events, and policy changes.",
     "export": "Export CSV",
-    "search": "Search by user or target…",
-    "action": "Action",
+    "exported": "Audit log exported to CSV.",
+    "search": "Search by actor or target…",
+    "action": "Action type",
     "all": "All actions",
-    "actions": {
-      "create": "Create",
-      "update": "Update",
-      "delete": "Delete",
+    "range": "Date range",
+    "roleFilter": "Actor role",
+    "allRoles": "All roles",
+    "ranges": {
+      "24h": "Last 24 hours",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days"
+    },
+    "types": {
+      "role": "Role change",
+      "content": "Content edit",
+      "billing": "Billing",
       "login": "Login"
     },
+    "roles": {
+      "super": "Super Admin",
+      "content": "Content Admin",
+      "billing": "Billing Ops",
+      "support": "Support Lead"
+    },
+    "status": {
+      "success": "Success",
+      "warning": "Warning",
+      "failed": "Failed"
+    },
     "cols": {
-      "when": "Time",
-      "who": "User",
+      "when": "Timestamp",
+      "who": "Actor",
       "action": "Action",
       "target": "Target",
-      "ip": "IP address"
+      "ip": "IP address",
+      "status": "Status",
+      "details": "Details"
     },
-    "empty": "No log entries match."
+    "viewDetails": "View details",
+    "modal": {
+      "title": "Audit event details",
+      "id": "Event ID",
+      "when": "Timestamp",
+      "who": "Actor",
+      "ip": "IP address",
+      "actionTarget": "Action & target",
+      "summary": "Summary",
+      "done": "Done",
+      "close": "Close"
+    },
+    "showing": "Showing {{ from }} to {{ to }} of {{ total }} entries",
+    "none": "Showing 0 entries",
+    "emptyTitle": "No matching audit entries",
+    "empty": "Try adjusting your search query or filter criteria.",
+    "prev": "Previous",
+    "next": "Next"
   },
   "coupons": {
     "title": "Coupons & Discounts",
-    "subtitle": "Create promo codes and track how they are used.",
-    "new": "New Coupon",
-    "form": {
-      "code": "Code",
-      "percent": "Discount (%)",
-      "max": "Max redemptions",
-      "save": "Create coupon"
+    "subtitle": "Create and manage promotional codes, school discounts, and seasonal campaigns.",
+    "new": "Create Coupon",
+    "kpi": {
+      "active": "Active coupons",
+      "activeTrend": "+2 this month",
+      "redemptions": "Total redemptions",
+      "redemptionsTrend": "+18.4%",
+      "revenue": "Discounted revenue",
+      "revenueTrend": "Net attributed",
+      "avg": "Avg discount",
+      "avgTrend": "Across {{ n }} active"
     },
-    "active": "Active coupons",
-    "redemptions": "Total redemptions",
-    "avg": "Average discount",
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "scheduled": "Scheduled",
+      "expired": "Expired"
+    },
+    "search": "Search coupon code or plan…",
     "cols": {
       "code": "Code",
       "discount": "Discount",
-      "usage": "Usage",
-      "expires": "Expires",
-      "status": "Active"
+      "plans": "Applicable plans",
+      "redemptions": "Redemptions",
+      "until": "Valid until",
+      "status": "Status",
+      "actions": "Actions"
     },
-    "delete": "Delete coupon",
-    "empty": "No coupons yet."
+    "off": "{{ v }} off",
+    "offMonth": "${{ v }}/mo off",
+    "allPlans": "All plans",
+    "noExpiry": "No expiry",
+    "status": {
+      "active": "Active",
+      "scheduled": "Scheduled",
+      "expired": "Expired",
+      "inactive": "Inactive"
+    },
+    "edit": "Edit",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "emptyTitle": "No coupons found",
+    "empty": "Try adjusting your search query or status filter.",
+    "modal": {
+      "create": "Create Coupon",
+      "edit": "Edit Coupon",
+      "code": "Coupon code",
+      "codeHint": "e.g., SPRING25",
+      "discount": "Discount",
+      "discountHint": "e.g., 25% off",
+      "max": "Max redemptions",
+      "plans": "Applicable plans",
+      "save": "Save Coupon",
+      "cancel": "Cancel"
+    }
   },
   "roles": {
     "title": "Roles & Permissions",
-    "subtitle": "Control what each role can see and change. Click a cell to cycle the access level.",
-    "save": "Save Changes",
-    "saved": "Permissions saved.",
-    "area": "Area",
-    "role": {
-      "student": "Student",
+    "subtitle": "Define role-based access control across students, teachers, parents, and platform admins.",
+    "create": "Create Role",
+    "summary": "Summary metrics",
+    "kpi": {
+      "total": "Total roles",
+      "admins": "Active admins",
+      "granular": "Granular permissions",
+      "updated": "Last policy update"
+    },
+    "list": "System roles",
+    "count": "{{ n }} roles",
+    "users": "{{ n }} users",
+    "selected": "Selected",
+    "names": {
+      "super": "Super Admin",
+      "content": "Content Admin",
+      "support": "Support Moderator",
       "teacher": "Teacher",
       "parent": "Parent",
-      "admin": "Admin"
+      "student": "Student"
     },
-    "areas": {
-      "users": "Users",
-      "books": "Books",
-      "courses": "Courses",
-      "payments": "Payments",
-      "reports": "Reports",
-      "settings": "Settings"
+    "descs": {
+      "super": "Full platform & billing authority",
+      "content": "Curriculum, books & AI moderation",
+      "support": "User assistance & link requests",
+      "teacher": "Classroom courses & student progress",
+      "parent": "Linked student oversight & billing",
+      "student": "Learning modules & AI study tools"
     },
-    "levels": {
-      "none": "No access",
+    "matrix": {
+      "title": "Permission matrix",
+      "text": "Configure granular module capabilities for the selected role.",
+      "save": "Save permissions",
+      "module": "Module / category"
+    },
+    "actions": {
       "view": "View",
-      "edit": "Edit"
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
     },
-    "hint": "Admin permissions cannot be changed."
+    "modules": {
+      "users": "User management",
+      "usersText": "Accounts, profiles & link requests",
+      "curriculum": "Curriculum & books",
+      "curriculumText": "Courses, digital textbooks & quizzes",
+      "ai": "AI & moderation",
+      "aiText": "Adaptive study prompts & safety filters",
+      "billing": "Billing & subscriptions",
+      "billingText": "Plans, invoices & payment logs",
+      "system": "System settings",
+      "systemText": "Security policies, SSO & audit logs"
+    },
+    "saved": "Permissions saved for {{ role }}",
+    "modal": {
+      "title": "Create role",
+      "name": "Role name",
+      "desc": "Description",
+      "save": "Create role",
+      "cancel": "Cancel"
+    }
   },
   "plansEditor": {
     "title": "Plans Editor",
-    "subtitle": "Edit pricing, limits and features of each subscription plan.",
-    "save": "Save Plans",
-    "saved": "Plans saved.",
-    "popular": "Most popular",
-    "names": {
-      "free": "Free",
-      "premium": "Premium",
-      "family": "Family"
+    "subtitle": "Configure subscription tiers, monthly/yearly pricing, AI usage quotas, and feature flags.",
+    "add": "Add Plan",
+    "publish": "Publish Changes",
+    "plans": "Subscription plans",
+    "planName": "Plan name",
+    "recommended": "Recommended",
+    "price": "Monthly price ($)",
+    "discount": "Yearly discount (%)",
+    "quotas": "Usage quotas",
+    "quota": {
+      "quizzes": "Quizzes / month",
+      "chat": "AI chat msgs / mo",
+      "books": "Max books",
+      "seats": "Linked child seats"
     },
-    "price": "Price per month (USD)",
-    "students": "Student seats",
-    "ai": "AI requests per month",
-    "features": {
-      "quizzes": "Unlimited quizzes",
-      "review": "Daily review",
-      "ai": "AI tutor",
-      "analytics": "Advanced analytics",
-      "parent": "Parent portal"
-    }
+    "flags": "Feature flags",
+    "flag": {
+      "review": "Last Night Review",
+      "pdf": "PDF uploads in chat",
+      "sharing": "Parent/Teacher sharing",
+      "support": "Priority support"
+    },
+    "compare": {
+      "title": "Feature comparison preview",
+      "text": "Live preview of how subscribers will see tier differences.",
+      "live": "Live sync",
+      "feature": "Feature / quota",
+      "price": "Monthly price",
+      "perMonth": "/mo",
+      "quota": "Quizzes / AI chat",
+      "quotaValue": "{{ quizzes }} quizzes · {{ chat }} msgs"
+    },
+    "newName": "New plan {{ n }}",
+    "draftCreated": "New plan draft created.",
+    "published": "All plan changes published."
   },
   "policies": {
     "title": "Grading Policies",
-    "subtitle": "Define the grade scale and how overall scores are calculated.",
-    "save": "Save Policy",
-    "saved": "Policy saved.",
-    "scale": "Grade Scale",
+    "subtitle": "Configure platform-wide letter grade scales, mastery thresholds, and assessment weights.",
+    "save": "Save Policies",
+    "saved": "Grading policies saved successfully.",
+    "totalError": "Weights must total 100% (now {{ pct }}%).",
+    "scale": "Letter Grade Scale",
+    "scaleText": "Define percentage ranges for each letter grade tier.",
+    "tiers": "{{ n }} Tiers",
+    "needsSupport": "Needs Support",
     "cols": {
       "grade": "Grade",
-      "range": "Range",
-      "points": "Points",
-      "tier": "Mastery tier"
+      "min": "Min (%)",
+      "max": "Max (%)",
+      "badge": "Badge preview"
     },
-    "tiers": {
-      "distinction": "Distinction",
+    "mastery": "Mastery Tier Thresholds",
+    "masteryText": "Benchmarks for student concept mastery.",
+    "tiersNames": {
       "mastered": "Mastered",
       "proficient": "Proficient",
-      "developing": "Developing",
-      "competent": "Competent",
-      "foundational": "Foundational",
-      "review": "Needs Review"
+      "developing": "Developing"
     },
-    "weights": "Score Weights",
-    "weightsText": "Overall score = quizzes + daily review. Weights must total 100%.",
-    "quizWeight": "Quizzes",
-    "reviewWeight": "Daily review",
+    "weights": "Assessment Weighting",
+    "weightsText": "Distribution of overall course grade.",
+    "weight": {
+      "quizzes": "Quizzes",
+      "flashcards": "Daily Flashcard Review",
+      "practice": "Practice Assignments"
+    },
     "total": "Total: {{ pct }}%",
-    "passMark": "Pass mark (%)"
+    "trigger": "Weak Chapter Trigger",
+    "triggerText": "Automatically flag chapters below {{ pct }}% accuracy for targeted review."
   },
   "announce": {
     "title": "Announcements Center",
-    "subtitle": "Send platform-wide messages to a chosen audience.",
-    "compose": "Compose",
-    "audience": "Audience",
-    "audiences": {
-      "all": "Everyone",
-      "students": "Students",
-      "teachers": "Teachers",
-      "parents": "Parents"
-    },
+    "subtitle": "Broadcast platform updates, maintenance notices, and feature launches to users.",
+    "compose": "Compose Announcement",
+    "editTitle": "Edit Announcement",
+    "composeText": "Create and target a new platform-wide message",
     "titleLabel": "Title",
-    "message": "Message",
-    "draft": "Save Draft",
-    "send": "Send Now",
-    "history": "History",
-    "status": {
-      "sent": "Sent",
-      "scheduled": "Scheduled",
-      "draft": "Draft"
+    "titleHint": "e.g., Scheduled Maintenance Window — Sunday 2:00 AM UTC",
+    "audience": "Target audience",
+    "audiences": {
+      "all": "All Users",
+      "students": "Students Only",
+      "teachers": "Teachers Only",
+      "parents": "Parents Only",
+      "school": "Specific School"
     },
+    "kind": "Priority / type",
+    "kinds": {
+      "info": "Info",
+      "feature": "Feature Update",
+      "maintenance": "Maintenance",
+      "urgent": "Urgent"
+    },
+    "channels": "Delivery channels",
+    "channel": {
+      "inapp": "In-App Banner",
+      "push": "Push Notification",
+      "email": "Email Digest"
+    },
+    "message": "Message",
+    "messageHint": "Write a clear, concise message for your selected audience…",
+    "schedule": "Schedule",
+    "sendNow": "Send Now",
+    "scheduleBtn": "Schedule",
+    "date": "Date",
+    "time": "Time",
+    "publish": "Publish Announcement",
+    "scheduleAction": "Schedule Announcement",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "published": "Announcement published.",
+    "scheduledToast": "Announcement scheduled.",
+    "updated": "Announcement updated.",
+    "recent": "Recent Broadcasts",
+    "recentText": "Track delivery reach and manage active notices",
+    "activeCount": "{{ n }} Active",
+    "justNow": "Just now",
+    "seen": "Seen by {{ seen }} / {{ total }} users",
+    "edit": "Edit",
+    "archive": "Archive",
     "empty": "No announcements yet."
   },
   "tickets": {
     "title": "Support Tickets",
-    "subtitle": "Triage and answer requests from students, parents and teachers.",
+    "subtitle": "Manage and resolve user inquiries from students, parents, and teachers.",
+    "export": "Export CSV",
+    "kpi": {
+      "label": "Support ticket KPIs",
+      "open": "Open tickets",
+      "urgent": "{{ n }} urgent",
+      "response": "Avg first response",
+      "faster": "18% faster",
+      "resolved": "Resolved this week",
+      "vsLast": "+12 vs last week",
+      "csat": "CSAT score",
+      "ratings": "Based on {{ n }} ratings"
+    },
+    "statusFilter": "Ticket status filter",
+    "all": "All",
     "status": {
       "open": "Open",
-      "pending": "Pending",
+      "progress": "In Progress",
+      "waiting": "Waiting on User",
       "resolved": "Resolved"
     },
+    "search": "Search ticket ID or user…",
+    "priorityLabel": "Priority:",
+    "allPriorities": "All priorities",
     "priority": {
+      "urgent": "Urgent",
       "high": "High",
-      "medium": "Medium",
-      "low": "Low"
+      "normal": "Normal"
     },
     "roles": {
       "student": "Student",
       "teacher": "Teacher",
       "parent": "Parent"
     },
+    "cols": {
+      "ticket": "Ticket",
+      "requester": "Requester",
+      "priority": "Priority",
+      "assigned": "Assigned to",
+      "updated": "Updated",
+      "status": "Status"
+    },
+    "emptyTitle": "No matching tickets",
+    "empty": "Try adjusting your search or filter criteria.",
+    "replyLabel": "Reply to requester",
+    "replyHint": "Write your response…",
     "reply": "Reply",
-    "send": "Send reply",
-    "resolve": "Mark resolved",
-    "empty": "No tickets here."
+    "resolve": "Resolve",
+    "resolvedToast": "Ticket marked as resolved.",
+    "you": "Admin",
+    "justNow": "Just now"
   },
   "moderation": {
-    "title": "Content Moderation",
-    "subtitle": "Review AI answers that students reported.",
+    "title": "Content Moderation · AI Answers",
+    "subtitle": "Review flagged AI tutor responses, verify textbook citations, and maintain academic accuracy.",
+    "export": "Export Log",
+    "kpi": {
+      "label": "Moderation KPIs",
+      "flagged": "Flagged responses",
+      "last7": "Last 7 days",
+      "pending": "Pending review",
+      "action": "Action needed",
+      "accuracy": "Accuracy rate",
+      "accuracyTrend": "+0.4% vs last wk",
+      "time": "Avg review time",
+      "target": "Target < 30m"
+    },
+    "filters": "Moderation status filters",
     "tabs": {
-      "pending": "Pending",
+      "pending": "Pending Review",
       "approved": "Approved",
-      "removed": "Removed"
+      "corrected": "Corrected",
+      "dismissed": "Dismissed"
     },
-    "flags": {
-      "inaccurate": "Inaccurate",
-      "offtopic": "Off-topic",
-      "unsafe": "Unsafe"
+    "sorted": "Sorted by:",
+    "newest": "Newest flagged",
+    "queue": "Moderation queue",
+    "kinds": {
+      "formula": "Incorrect Formula",
+      "syllabus": "Off-Syllabus",
+      "hallucination": "Hallucination"
     },
-    "question": "Student question",
-    "answer": "AI answer",
-    "approve": "Approve",
-    "remove": "Remove",
-    "empty": "Nothing to review."
+    "flaggedAgo": "Flagged {{ when }}",
+    "prompt": "Student prompt",
+    "response": "AI response excerpt",
+    "cited": "Cited source: p. {{ p }}",
+    "citationOff": "Citation disabled",
+    "reportedBy": "Reported by:",
+    "reporters": {
+      "guard": "Automated Syllabus Guard"
+    },
+    "approve": "Approve as Accurate",
+    "edit": "Edit & Correct Response",
+    "disable": "Disable Citation",
+    "emptyTitle": "No responses in this category",
+    "empty": "All flagged AI tutor responses in this status have been processed. Switch tabs to view other moderation items.",
+    "toast": {
+      "approved": "Response approved as accurate.",
+      "citation": "Citation disabled for this response.",
+      "corrected": "Response corrected and saved."
+    },
+    "modal": {
+      "title": "Edit & Correct AI Response",
+      "text": "Update the AI tutor response below. Saving will mark this item as <strong>Corrected</strong> and update the cached answer for students.",
+      "cancel": "Cancel",
+      "save": "Save Correction"
+    }
   },
   "aiUsage": {
     "title": "AI Usage & Costs",
-    "subtitle": "Track AI spend and requests against the monthly budget.",
-    "spend": "Spend this month",
-    "requests": "Requests",
-    "tokens": "Tokens",
-    "latency": "Avg latency",
-    "daily": "Daily spend (USD)",
-    "budget": "Monthly budget",
-    "byFeature": "Cost by feature",
+    "subtitle": "Monitor LLM token consumption, API spend, and per-feature cost efficiency.",
+    "range": "Date range",
+    "ranges": {
+      "30d": "Last 30 days",
+      "14d": "Last 14 days",
+      "7d": "Last 7 days",
+      "quarter": "This quarter"
+    },
+    "export": "Export Report",
+    "exported": "AI usage report exported.",
+    "kpiLabel": "Key performance indicators",
+    "spend": "Total AI spend",
+    "tokens": "Total tokens",
+    "inOut": "Input & Output",
+    "perStudent": "Avg cost per student",
+    "active": "{{ n }} active",
+    "cache": "Cache hit rate",
+    "optimal": "Optimal",
+    "daily": "Daily AI Spend & Token Volume",
+    "dailyText": "Daily spend ($) — hover a bar for spend and tokens",
+    "legendSpend": "Spend ($)",
+    "legendTokens": "Tokens (M)",
+    "byFeature": "Cost Breakdown by Feature",
+    "byFeatureText": "Share of total {{ total }} API spend across learning workflows",
     "features": {
-      "chat": "AI chat",
-      "quiz": "Quiz generation",
-      "review": "Daily review",
-      "explain": "Explanations"
+      "chat": "AI Book Chat",
+      "quiz": "Quiz Generation",
+      "review": "Last Night Review",
+      "flash": "Flashcard Extraction"
+    },
+    "table": {
+      "title": "Top Usage by Plan Tier & Model",
+      "text": "Breakdown of API requests, token volume, and cost by subscription tier and LLM",
+      "models": "{{ n }} Active Models",
+      "plan": "Plan tier",
+      "model": "Model",
+      "requests": "Requests",
+      "tokens": "Tokens",
+      "cost": "Cost"
+    },
+    "plans": {
+      "pro": "Pro Student",
+      "school": "School District",
+      "free": "Free & Trial"
     }
   },
   "exports": {
     "title": "Reports & Exports",
-    "subtitle": "Generate reports and download them as CSV or PDF.",
-    "reports": {
-      "users": "Users",
-      "usersText": "Signups, roles and activity.",
-      "revenue": "Revenue",
-      "revenueText": "Payments, refunds and subscriptions.",
-      "engagement": "Engagement",
-      "engagementText": "Active learners and session time.",
-      "learning": "Learning outcomes",
-      "learningText": "Accuracy and mastery by subject.",
-      "ai": "AI usage",
-      "aiText": "Requests, tokens and cost.",
-      "tickets": "Support",
-      "ticketsText": "Ticket volume and response time."
+    "subtitle": "Generate, schedule, and download platform-wide academic, financial, and engagement reports.",
+    "builder": "Quick Report Builder",
+    "instant": "Instant Generation",
+    "type": "Report Type",
+    "types": {
+      "growth": "User Growth",
+      "revenue": "Revenue & Churn",
+      "mastery": "Academic Mastery",
+      "ai": "AI Usage"
     },
-    "recent": "Recent exports",
+    "range": "Date Range",
+    "ranges": {
+      "7d": "Last 7 Days",
+      "30d": "Last 30 Days",
+      "qtd": "Quarter to Date",
+      "ytd": "Year to Date"
+    },
+    "format": "Format",
+    "generate": "Generate Export",
+    "queued": "Export queued. It will appear below when ready.",
+    "scheduled": "Scheduled Reports",
+    "scheduledHint": "Automated delivery to admin inbox",
+    "next": "Next run",
+    "toggle": "Toggle {{ name }}",
+    "sched": {
+      "1": {
+        "name": "Weekly Executive Summary",
+        "when": "Every Monday 8:00 AM",
+        "next": "Mon, 8:00 AM"
+      },
+      "2": {
+        "name": "Monthly Billing & Tax Ledger",
+        "when": "1st of Month",
+        "next": "1st, 6:00 AM"
+      }
+    },
+    "recent": "Recent Exports",
+    "recentHint": "Download generated reports from the last 30 days",
     "cols": {
-      "report": "Report",
+      "name": "Report Name",
+      "by": "Generated By",
+      "date": "Date",
       "format": "Format",
-      "when": "Generated"
+      "size": "File Size",
+      "status": "Status",
+      "action": "Action"
     },
-    "empty": "No exports yet."
+    "status": {
+      "ready": "Ready",
+      "processing": "Processing"
+    },
+    "download": "Download",
+    "downloaded": "Download started.",
+    "justNow": "Just now"
   },
   "schools": {
-    "title": "Schools & Organizations",
-    "subtitle": "Partner schools using Latriva.",
+    "title": "Schools / Organizations",
+    "subtitle": "Manage institutional partners, cohort licenses, and school-wide admin accounts.",
     "add": "Add School",
-    "form": {
-      "name": "School name",
-      "city": "City",
-      "save": "Add school"
+    "kpiLabel": "Key performance indicators",
+    "kpi": {
+      "schools": "Partner schools",
+      "schoolsTrend": "+2 this quarter",
+      "students": "Institutional students",
+      "seats": "Active seats",
+      "teachers": "Institutional teachers",
+      "campuses": "Across {{ n }} campuses",
+      "licenses": "Active licenses",
+      "healthy": "Healthy"
     },
-    "schools": "Schools",
-    "teachers": "Teachers",
-    "students": "Students",
+    "search": "Search schools, cities, or plans…",
+    "statusFilter": "Filter by status",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "trial": "Trial",
+      "expiring": "Expiring Soon"
+    },
     "cols": {
-      "name": "School",
-      "city": "City",
-      "teachers": "Teachers",
-      "students": "Students",
+      "name": "School name",
+      "place": "Country / city",
       "plan": "Plan",
-      "status": "Status"
+      "seats": "Seats used",
+      "renewal": "Renewal date",
+      "status": "Status",
+      "action": "Action"
     },
-    "active": "Active",
-    "inactive": "Inactive"
+    "plans": {
+      "enterprise": "Enterprise",
+      "custom": "School Custom"
+    },
+    "status": {
+      "active": "Active",
+      "trial": "Trial",
+      "expiring": "Expiring Soon"
+    },
+    "manage": "Manage",
+    "empty": "No schools match these filters.",
+    "modal": {
+      "add": "Add school",
+      "manage": "Manage school",
+      "name": "School name",
+      "place": "Country / city",
+      "seats": "Total seats",
+      "save": "Save",
+      "cancel": "Cancel"
+    }
   },
   "templates": {
     "title": "Email & Notification Templates",
-    "subtitle": "Edit the messages the platform sends.",
-    "names": {
-      "welcome": "Welcome",
-      "reset": "Password reset",
-      "weekly": "Weekly report",
-      "invoice": "Invoice",
-      "linkRequest": "Link request"
+    "subtitle": "Customize automated transactional emails, weekly parent digests, and in-app alerts.",
+    "listLabel": "Templates",
+    "list": "Templates",
+    "total": "{{ n }} total",
+    "groups": {
+      "onboarding": "Onboarding",
+      "academic": "Academic",
+      "billing": "Billing"
     },
-    "subject": "Subject",
-    "body": "Body",
-    "variables": "Variables: name, child, link, invoice",
-    "preview": "Preview",
-    "save": "Save template",
-    "saved": "Saved."
+    "names": {
+      "welcome": "Welcome Email",
+      "verify": "Verify Account",
+      "weekly_parent": "Weekly Parent Report",
+      "weak_chapter": "Weak Chapter Alert",
+      "receipt": "Payment Receipt",
+      "renewal": "Subscription Renewal"
+    },
+    "editor": "Template Editor",
+    "editing": "Editing: {{ name }}",
+    "language": "Template language",
+    "subject": "Subject Line",
+    "variables": "Dynamic Variables",
+    "variablesHint": "Click to insert into body",
+    "bodyLabel": "Email Body",
+    "mode": "Editor mode",
+    "rich": "Rich Text",
+    "html": "HTML",
+    "format": "Formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "bullet": "Bulleted list",
+    "link": "Insert link",
+    "sendTest": "Send Test Email",
+    "save": "Save Template",
+    "testSent": "Test email sent to {{ email }}"
   },
   "health": {
     "title": "System Health",
-    "subtitle": "Live status of the platform and its services.",
-    "uptime": "Uptime (30 days)",
-    "latency": "API latency",
+    "subtitle": "Real-time infrastructure status, API latency, background job queues, and uptime metrics.",
+    "allOk": "All Systems Operational",
+    "refresh": "Refresh",
+    "kpiLabel": "Key performance indicators",
+    "uptime": "Overall uptime",
+    "sla": "30d SLA",
+    "latency": "API avg latency",
     "errors": "Error rate",
-    "sessions": "Active sessions",
-    "services": "Services",
-    "names": {
-      "api": "API",
-      "ai": "AI service",
-      "db": "Database",
-      "mail": "Email delivery",
-      "storage": "File storage"
+    "last24": "Last 24h",
+    "sockets": "Active WebSockets",
+    "live": "Live",
+    "services": "Core Services Status",
+    "checked": "Last checked: {{ when }}",
+    "justNow": "Just now",
+    "operational": "Operational",
+    "responseLatency": "Response latency",
+    "svc": {
+      "web": "Web App & Auth",
+      "webText": "Edge Gateway & SSO",
+      "ai": "AI Tutor Engine",
+      "aiText": "LLM Inference Cluster",
+      "pdf": "PDF Ingestion & OCR",
+      "pdfText": "Document Pipeline",
+      "quiz": "Quiz & Grading API",
+      "quizText": "Assessment Scoring",
+      "pay": "Payment Gateway",
+      "payText": "Billing & Webhooks",
+      "mail": "Email & Push Worker",
+      "mailText": "Notification Dispatch"
     },
-    "status": {
-      "ok": "Operational",
-      "degraded": "Degraded"
+    "queues": "Background Job Queues",
+    "queuesText": "Asynchronous worker pools and current queue depth",
+    "pools": "{{ n }} Active Pools",
+    "queue": {
+      "ocr": "PDF OCR & Chunking",
+      "embed": "AI Vector Embeddings",
+      "notify": "Email & Push Notifications"
     },
-    "latencyChart": "API latency (ms)",
-    "resources": "Resources",
-    "cpu": "CPU",
-    "memory": "Memory",
-    "disk": "Disk"
+    "workers": "{{ n }} workers active • 0 failed",
+    "depth": "Depth:",
+    "healthy": "Healthy",
+    "incidents": "Recent Incidents",
+    "incidentsText": "System-wide incident & maintenance log",
+    "activeIncidents": "{{ n }} active incidents",
+    "noIncidents": "All Latriva services and background workers are operating normally with zero reported disruptions.",
+    "lastResolved": "Last resolved incident",
+    "lastResolvedValue": "14 days ago (Scheduled DB Maintenance)"
   }
 }

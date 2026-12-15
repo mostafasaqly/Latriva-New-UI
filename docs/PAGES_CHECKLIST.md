@@ -77,6 +77,10 @@ Legend: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ needs a decisi
 | 11 | Admin Payment Details | Admin Payment Details Drawer | `/admin/payments/:id` (drawer) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 12 | Admin Settings | Admin Settings | `/admin/settings` | ✅ | ✅ | ✅ | ✅ | ✅ |
 
+### Admin tool pages (rebuilt 2026-12-15 from the Stitch HTML)
+
+Plans, Audit Log, Coupons, Roles & Permissions, Grading Policies, Support Tickets, Content Moderation, AI Usage, System Health, Schools, Announcements, Email Templates, Reports & Exports (`features/admin/tools/`). Build, i18n check and unit tests pass; browser / RTL / responsive comparison still to do. System Health has no latency chart because the Stitch design has none. Uses the shared `app-modal`.
+
 ## Shared components created along the way
 
 Recorded here so later pages reuse them instead of rebuilding.

@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:pages": "ng build --base-href /Latriva-New-UI/ && node scripts/prepare-pages.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "i18n:check": "node scripts/check-i18n.mjs"
